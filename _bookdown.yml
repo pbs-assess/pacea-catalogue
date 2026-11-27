@@ -1,9 +1,28 @@
-book_filename: "arcea-catalogue-demo"
-before_chapter_script: _common.R
-delete_merged_file: true
-language:
-  ui:
-    chapter_name: "Chapter "
+book_filename: "pacea-catalogue"
 rmd_files:
   - "index.Rmd"
-  - "chapters/greenland-halibut.Rmd"
+  # Climate indices section ===================================
+  - "chapters/climate-indices/climate-indices.Rmd" # section heading
+
+  # Buoys section ===================================
+  # - "chapters/buoys/buoys.Rmd" # section heading
+
+  # Environmental spatial data section ==================================
+  # - "chapters/spatial-data/spatial-data.Rmd" # section heading
+
+  # Ecological data section ===================================
+  # - "chapters/ecological-indicators/ecological-indicators.Rmd" #section heading
+
+  # section ===================================
+
+  # References ======================================================
+  - "chapters/references.Rmd"
+
+before_chapter_script: global.R
+delete_merged_file: false
+output_dir: "docs"
+output: bookdown::bs4_book
+language:
+  ui:
+    chapter_name: ""
+
