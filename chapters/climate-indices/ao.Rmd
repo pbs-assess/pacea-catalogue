@@ -1,0 +1,70 @@
+## Arctic Oscillation (AO)
+
+```{r setup-ao, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="ao") %>% slice(1)
+index_data <- ao; value_column <- "anomaly"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Monthly tabular atmospheric index
+
+**Spatial Scope:** Northern Hemisphere, 20° N–90° N
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** NOAA Climate Prediction Center
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The Arctic Oscillation describes shifting atmospheric pressure between the Arctic and middle latitudes, influencing jet-stream position and cold-air outbreaks.
+
+### View Data
+
+```{r plot-ao, fig.cap="Arctic Oscillation monthly anomaly.", echo=TRUE}
+plot(ao)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+AO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the monthly value | Year |
+| `month` | Month number, 1–12 | Month |
+| `anomaly` | Normalized 1000 hPa geopotential-height anomaly | Normalized anomaly |
+
+### Additional Data
+
+The complete AO object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-ao, echo=TRUE, eval=FALSE}
+library(pacea)
+ao
+plot(ao)
+help("ao", package="pacea")
+```

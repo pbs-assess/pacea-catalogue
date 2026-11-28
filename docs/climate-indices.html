@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>2 Climate Indices | pacea Catalogue</title>
+<meta name="author" content="Travis Tai">
+<meta name="description" content="pacea provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the...">
+<meta name="generator" content="bookdown 0.45 with bs4_book()">
+<meta property="og:title" content="2 Climate Indices | pacea Catalogue">
+<meta property="og:type" content="book">
+<meta property="og:description" content="pacea provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2 Climate Indices | pacea Catalogue">
+<meta name="twitter:description" content="pacea provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.7.0/transition.js"></script><script src="libs/bs3compat-0.7.0/tabs.js"></script><script src="libs/bs3compat-0.7.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">pacea Catalogue</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html"><span class="header-section-number">1</span> Introduction</a></li>
+<li><a class="active" href="climate-indices.html"><span class="header-section-number">2</span> Climate Indices</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/MarEcosystemApproaches/pacea-catalogue">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="climate-indices" class="section level1" number="2">
+<h1>
+<span class="header-section-number">2</span> Climate Indices<a class="anchor" aria-label="anchor" href="#climate-indices"><i class="fas fa-link"></i></a>
+</h1>
+<p><code>pacea</code> provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the built-in <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> method.</p>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:climate-indices-summary">Table 2.1: </span>Climate indices available in pacea</caption>
+<colgroup>
+<col width="9%">
+<col width="32%">
+<col width="7%">
+<col width="7%">
+<col width="6%">
+<col width="36%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">pacea object</th>
+<th align="left">Description</th>
+<th align="left">Resolution</th>
+<th align="right">Start year</th>
+<th align="right">End year</th>
+<th align="left">Index</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>pdo</code></td>
+<td align="left">Pacific Decadal Oscillation</td>
+<td align="left">monthly</td>
+<td align="right">1854</td>
+<td align="right">2026</td>
+<td align="left">Pacific Decadal Oscillation (PDO)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>npi_monthly</code></td>
+<td align="left">North Pacific Index (monthly)</td>
+<td align="left">monthly</td>
+<td align="right">1899</td>
+<td align="right">2026</td>
+<td align="left">North Pacific Index (Monthly) (NPI)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>npi_annual</code></td>
+<td align="left">North Pacific Index (annual)</td>
+<td align="left">annual</td>
+<td align="right">1899</td>
+<td align="right">2026</td>
+<td align="left">North Pacific Index (Annual) (NPI)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>alpi</code></td>
+<td align="left">Aleutian Low Pressure Index</td>
+<td align="left">annual</td>
+<td align="right">1900</td>
+<td align="right">2022</td>
+<td align="left">Aleutian Low Pressure Index (ALPI)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>oni</code></td>
+<td align="left">Oceanic Niño Index</td>
+<td align="left">monthly</td>
+<td align="right">1950</td>
+<td align="right">2026</td>
+<td align="left">Oceanic Niño Index (ONI)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>npgo</code></td>
+<td align="left">North Pacific Gyre Oscillation</td>
+<td align="left">monthly</td>
+<td align="right">1950</td>
+<td align="right">2025</td>
+<td align="left">North Pacific Gyre Oscillation (NPGO)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>ao</code></td>
+<td align="left">Arctic Oscillation</td>
+<td align="left">monthly</td>
+<td align="right">1950</td>
+<td align="right">2026</td>
+<td align="left">Arctic Oscillation (AO)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>soi</code></td>
+<td align="left">Southern Oscillation Index</td>
+<td align="left">monthly</td>
+<td align="right">1951</td>
+<td align="right">2026</td>
+<td align="left">Southern Oscillation Index (SOI)</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>bi</code></td>
+<td align="left">North Pacific Bifurcation Index</td>
+<td align="left">annual</td>
+<td align="right">1967</td>
+<td align="right">2024</td>
+<td align="left">North Pacific Bifurcation Index (BI)</td>
+</tr>
+<tr class="even">
+<td align="left"><code>mei</code></td>
+<td align="left">Multivariate El Niño Southern Oscillation Index</td>
+<td align="left">monthly</td>
+<td align="right">1979</td>
+<td align="right">2026</td>
+<td align="left">Multivariate El Niño-Southern Oscillation Index (MEI)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The index-specific pages document the source, interpretation, variable names, plotting options, and R commands for retrieving the data.</p>
+
+<div id="pacific-decadal-oscillation-pdo" class="section level2" number="2.1">
+<h2>
+<span class="header-section-number">2.1</span> Pacific Decadal Oscillation (PDO)<a class="anchor" aria-label="anchor" href="#pacific-decadal-oscillation-pdo"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular climate index</p>
+<p><strong>Spatial Scope:</strong> North Pacific, poleward of 20° N</p>
+<p><strong>Duration:</strong> 1854–2026</p>
+<p><strong>Source:</strong> Adapted from the University of Washington PDO page</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-1" class="section level3" number="2.1.1">
+<h3>
+<span class="header-section-number">2.1.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Pacific Decadal Oscillation (PDO) is a long-lived pattern of Pacific climate variability similar to El Niño–Southern Oscillation in spatial pattern but different in duration and behavior. PDO events can persist for 20–30 years. Major changes in northeast Pacific marine ecosystems have been correlated with PDO phase changes.</p>
+</div>
+<div id="view-data" class="section level3" number="2.1.2">
+<h3>
+<span class="header-section-number">2.1.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">pdo</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-pdo"></span>
+<img src="pacea-catalogue_files/figure-html/plot-pdo-1.png" alt="Pacific Decadal Oscillation monthly anomaly." width="672"><p class="caption">
+Figure 2.1: Pacific Decadal Oscillation monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends" class="section level3" number="2.1.3">
+<h3>
+<span class="header-section-number">2.1.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is -1.75 (2026). The recent trend is <strong>decreasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">-1.75</td>
+<td align="left">Latest available anomaly value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Linear trend over the latest 10-year period</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Linear trend across the full time series</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">3.84 (1869)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-4.21 (2025)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments" class="section level3" number="2.1.4">
+<h3>
+<span class="header-section-number">2.1.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments"><i class="fas fa-link"></i></a>
+</h3>
+<p>PDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.</p>
+</div>
+<div id="variable-definitions" class="section level3" number="2.1.5">
+<h3>
+<span class="header-section-number">2.1.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the monthly value</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Month number, 1–12</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Leading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies</td>
+<td align="left">Standardized anomaly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data" class="section level3" number="2.1.6">
+<h3>
+<span class="header-section-number">2.1.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete PDO object is distributed with pacea and can be viewed or exported directly from R.</p>
+</div>
+<div id="get-the-data" class="section level3" number="2.1.7">
+<h3>
+<span class="header-section-number">2.1.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">pdo</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">pdo</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"pdo"</span>, package <span class="op">=</span> <span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="north-pacific-index-monthly-npi" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> North Pacific Index (Monthly) (NPI)<a class="anchor" aria-label="anchor" href="#north-pacific-index-monthly-npi"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular atmospheric index</p>
+<p><strong>Spatial Scope:</strong> North Pacific, 30° N–65° N and 160° E–140° W</p>
+<p><strong>Duration:</strong> 1899–2026</p>
+<p><strong>Source:</strong> Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-2" class="section level3" number="2.2.1">
+<h3>
+<span class="header-section-number">2.2.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>The North Pacific Index measures interannual-to-decadal variations in atmospheric circulation across the North Pacific and helps describe the intensity and extent of the Aleutian Low.</p>
+</div>
+<div id="view-data-1" class="section level3" number="2.2.2">
+<h3>
+<span class="header-section-number">2.2.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_monthly</span>, value<span class="op">=</span><span class="st">"value"</span>, style<span class="op">=</span><span class="st">"plain"</span>, ylab<span class="op">=</span><span class="st">"North Pacific Index (hPa)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-npi-monthly"></span>
+<img src="pacea-catalogue_files/figure-html/plot-npi-monthly-1.png" alt="Monthly North Pacific Index absolute values." width="672"><p class="caption">
+Figure 2.2: Monthly North Pacific Index absolute values.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-1" class="section level3" number="2.2.3">
+<h3>
+<span class="header-section-number">2.2.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 1018.9 (2026). The recent trend is <strong>increasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">1018.9</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">increasing</td>
+<td align="left">Linear trend over the latest 10-year period</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Linear trend across the full time series</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">1021.53 (1922)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">996.44 (1981)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-1" class="section level3" number="2.2.4">
+<h3>
+<span class="header-section-number">2.2.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>The North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.</p>
+</div>
+<div id="variable-definitions-1" class="section level3" number="2.2.5">
+<h3>
+<span class="header-section-number">2.2.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the monthly value</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Month number, 1–12</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>value</code></td>
+<td align="left">Area-weighted North Pacific sea-level pressure</td>
+<td align="left">hPa</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-1" class="section level3" number="2.2.6">
+<h3>
+<span class="header-section-number">2.2.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.</p>
+</div>
+<div id="get-the-data-1" class="section level3" number="2.2.7">
+<h3>
+<span class="header-section-number">2.2.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">npi_monthly</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_monthly</span>, value<span class="op">=</span><span class="st">"value"</span>, style<span class="op">=</span><span class="st">"plain"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"npi_monthly"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="north-pacific-index-annual-npi" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> North Pacific Index (Annual) (NPI)<a class="anchor" aria-label="anchor" href="#north-pacific-index-annual-npi"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Annual winter tabular atmospheric index</p>
+<p><strong>Spatial Scope:</strong> North Pacific, 30° N–65° N and 160° E–140° W</p>
+<p><strong>Duration:</strong> 1899–2026</p>
+<p><strong>Source:</strong> Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-3" class="section level3" number="2.3.1">
+<h3>
+<span class="header-section-number">2.3.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-3"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>npi_annual</code> contains annual average winter values calculated from November through March, plus anomalies relative to the 1925–1989 mean.</p>
+</div>
+<div id="view-data-2" class="section level3" number="2.3.2">
+<h3>
+<span class="header-section-number">2.3.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-2"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_annual</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-npi-annual"></span>
+<img src="pacea-catalogue_files/figure-html/plot-npi-annual-1.png" alt="Annual North Pacific Index anomaly." width="672"><p class="caption">
+Figure 2.3: Annual North Pacific Index anomaly.
+</p>
+</div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_annual</span>, value<span class="op">=</span><span class="st">"value"</span>, style<span class="op">=</span><span class="st">"plain"</span>, ylab<span class="op">=</span><span class="st">"North Pacific Index (hPa)"</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-npi-annual-value"></span>
+<img src="pacea-catalogue_files/figure-html/plot-npi-annual-value-1.png" alt="Annual North Pacific Index absolute winter values." width="672"><p class="caption">
+Figure 2.4: Annual North Pacific Index absolute winter values.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-2" class="section level3" number="2.3.3">
+<h3>
+<span class="header-section-number">2.3.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 3.95 (2026). The recent trend is <strong>increasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">3.95</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">increasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">5.24 (1907)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-5.44 (1983)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-2" class="section level3" number="2.3.4">
+<h3>
+<span class="header-section-number">2.3.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>The annual winter NPI summarizes atmospheric circulation across the North Pacific and may explain variation in winter climate forcing, growth, survival, recruitment, or ecosystem productivity.</p>
+</div>
+<div id="variable-definitions-2" class="section level3" number="2.3.5">
+<h3>
+<span class="header-section-number">2.3.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-2"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Annual period year</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>value</code></td>
+<td align="left">Average winter sea-level pressure, November–March</td>
+<td align="left">hPa</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Winter value relative to the 1925–1989 mean</td>
+<td align="left">hPa</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-2" class="section level3" number="2.3.6">
+<h3>
+<span class="header-section-number">2.3.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete annual NPI object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-2" class="section level3" number="2.3.7">
+<h3>
+<span class="header-section-number">2.3.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-2"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">npi_annual</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_annual</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"npi_annual"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="aleutian-low-pressure-index-alpi" class="section level2" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> Aleutian Low Pressure Index (ALPI)<a class="anchor" aria-label="anchor" href="#aleutian-low-pressure-index-alpi"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Annual tabular atmospheric index</p>
+<p><strong>Spatial Scope:</strong> North Pacific</p>
+<p><strong>Duration:</strong> 1900–2022</p>
+<p><strong>Source:</strong> Fisheries and Oceans Canada; Surry and King (2015)</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-4" class="section level3" number="2.4.1">
+<h3>
+<span class="header-section-number">2.4.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-4"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Aleutian Low Pressure Index describes decadal-scale changes in North Pacific climate and ocean conditions. Positive values indicate an Aleutian Low intense relative to the 1950–1997 mean.</p>
+</div>
+<div id="view-data-3" class="section level3" number="2.4.2">
+<h3>
+<span class="header-section-number">2.4.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-3"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">alpi</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-alpi"></span>
+<img src="pacea-catalogue_files/figure-html/plot-alpi-1.png" alt="Aleutian Low Pressure Index anomaly." width="672"><p class="caption">
+Figure 2.5: Aleutian Low Pressure Index anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-3" class="section level3" number="2.4.3">
+<h3>
+<span class="header-section-number">2.4.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-3"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is -0.47 (2022). The recent trend is <strong>decreasing</strong> and the overall trend is <strong>increasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">-0.47</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">increasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">6.69 (1983)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-5.46 (1907)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-3" class="section level3" number="2.4.4">
+<h3>
+<span class="header-section-number">2.4.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-3"><i class="fas fa-link"></i></a>
+</h3>
+<p>ALPI reflects variation in Aleutian Low intensity and position, affecting atmospheric circulation, storm activity, marine productivity, and recruitment analyses.</p>
+</div>
+<div id="variable-definitions-3" class="section level3" number="2.4.5">
+<h3>
+<span class="header-section-number">2.4.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-3"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year associated with December–March conditions</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Area anomaly relative to the 1950–1997 mean</td>
+<td align="left">
+<span class="math inline">\(10^6\)</span> km²</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-3" class="section level3" number="2.4.6">
+<h3>
+<span class="header-section-number">2.4.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-3"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete ALPI object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-3" class="section level3" number="2.4.7">
+<h3>
+<span class="header-section-number">2.4.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-3"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">alpi</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">alpi</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"alpi"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="oceanic-niño-index-oni" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> Oceanic Niño Index (ONI)<a class="anchor" aria-label="anchor" href="#oceanic-ni%C3%B1o-index-oni"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular El Niño–Southern Oscillation index</p>
+<p><strong>Spatial Scope:</strong> Niño 3.4 region, 5° N–5° S and 120° W–170° W</p>
+<p><strong>Duration:</strong> 1950–2026</p>
+<p><strong>Source:</strong> NOAA National Weather Service, Climate Prediction Center</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-5" class="section level3" number="2.5.1">
+<h3>
+<span class="header-section-number">2.5.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-5"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Oceanic Niño Index is a three-month running mean of sea-surface-temperature anomalies in the Niño 3.4 region. Recent values may change as NOAA updates observations and baselines.</p>
+</div>
+<div id="view-data-4" class="section level3" number="2.5.2">
+<h3>
+<span class="header-section-number">2.5.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-4"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">oni</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-oni"></span>
+<img src="pacea-catalogue_files/figure-html/plot-oni-1.png" alt="Oceanic Niño Index monthly anomaly." width="672"><p class="caption">
+Figure 2.6: Oceanic Niño Index monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-4" class="section level3" number="2.5.3">
+<h3>
+<span class="header-section-number">2.5.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-4"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 0.98 (2026). The recent trend is <strong>decreasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">0.98</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">2.75 (2015)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-2.03 (1973)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-4" class="section level3" number="2.5.4">
+<h3>
+<span class="header-section-number">2.5.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-4"><i class="fas fa-link"></i></a>
+</h3>
+<p>ONI provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.</p>
+</div>
+<div id="variable-definitions-4" class="section level3" number="2.5.5">
+<h3>
+<span class="header-section-number">2.5.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-4"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the three-month mean</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Centre month of the running mean</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>value</code></td>
+<td align="left">Absolute three-month sea-surface-temperature value</td>
+<td align="left">°C</td>
+</tr>
+<tr class="even">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Sea-surface-temperature anomaly</td>
+<td align="left">°C</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-4" class="section level3" number="2.5.6">
+<h3>
+<span class="header-section-number">2.5.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-4"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete ONI object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-4" class="section level3" number="2.5.7">
+<h3>
+<span class="header-section-number">2.5.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-4"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">oni</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">oni</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"oni"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="north-pacific-gyre-oscillation-npgo" class="section level2" number="2.6">
+<h2>
+<span class="header-section-number">2.6</span> North Pacific Gyre Oscillation (NPGO)<a class="anchor" aria-label="anchor" href="#north-pacific-gyre-oscillation-npgo"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular ocean climate index</p>
+<p><strong>Spatial Scope:</strong> Northeast Pacific, 180° W–100° W and 25° N–62° N</p>
+<p><strong>Duration:</strong> 1950–2025</p>
+<p><strong>Source:</strong> Di Lorenzo et al. (2008); NPGO project data</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-6" class="section level3" number="2.6.1">
+<h3>
+<span class="header-section-number">2.6.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-6"><i class="fas fa-link"></i></a>
+</h3>
+<p>The North Pacific Gyre Oscillation reflects a dominant mode of sea-surface-height variability and is associated with salinity, nutrient, chlorophyll-a, and ecosystem dynamics.</p>
+</div>
+<div id="view-data-5" class="section level3" number="2.6.2">
+<h3>
+<span class="header-section-number">2.6.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-5"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npgo</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-npgo"></span>
+<img src="pacea-catalogue_files/figure-html/plot-npgo-1.png" alt="North Pacific Gyre Oscillation monthly anomaly." width="672"><p class="caption">
+Figure 2.7: North Pacific Gyre Oscillation monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-5" class="section level3" number="2.6.3">
+<h3>
+<span class="header-section-number">2.6.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-5"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is -2.945 (2025). The recent trend is <strong>decreasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">-2.945</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">2.956 (2001)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-3.423 (2019)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-5" class="section level3" number="2.6.4">
+<h3>
+<span class="header-section-number">2.6.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-5"><i class="fas fa-link"></i></a>
+</h3>
+<p>NPGO variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.</p>
+</div>
+<div id="variable-definitions-5" class="section level3" number="2.6.5">
+<h3>
+<span class="header-section-number">2.6.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-5"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the monthly value</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Month number, 1–12</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Sea-surface-height anomaly corresponding to NPGO</td>
+<td align="left">Standard deviation units</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-5" class="section level3" number="2.6.6">
+<h3>
+<span class="header-section-number">2.6.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-5"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete NPGO object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-5" class="section level3" number="2.6.7">
+<h3>
+<span class="header-section-number">2.6.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-5"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">pngo</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npgo</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"npgo"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="arctic-oscillation-ao" class="section level2" number="2.7">
+<h2>
+<span class="header-section-number">2.7</span> Arctic Oscillation (AO)<a class="anchor" aria-label="anchor" href="#arctic-oscillation-ao"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular atmospheric index</p>
+<p><strong>Spatial Scope:</strong> Northern Hemisphere, 20° N–90° N</p>
+<p><strong>Duration:</strong> 1950–2026</p>
+<p><strong>Source:</strong> NOAA Climate Prediction Center</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-7" class="section level3" number="2.7.1">
+<h3>
+<span class="header-section-number">2.7.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Arctic Oscillation describes shifting atmospheric pressure between the Arctic and middle latitudes, influencing jet-stream position and cold-air outbreaks.</p>
+</div>
+<div id="view-data-6" class="section level3" number="2.7.2">
+<h3>
+<span class="header-section-number">2.7.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-6"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">ao</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-ao"></span>
+<img src="pacea-catalogue_files/figure-html/plot-ao-1.png" alt="Arctic Oscillation monthly anomaly." width="672"><p class="caption">
+Figure 2.8: Arctic Oscillation monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-6" class="section level3" number="2.7.3">
+<h3>
+<span class="header-section-number">2.7.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-6"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 0.66 (2026). The recent trend is <strong>increasing</strong> and the overall trend is <strong>increasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">0.66</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">increasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">increasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">3.495 (1993)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-4.266 (2010)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-6" class="section level3" number="2.7.4">
+<h3>
+<span class="header-section-number">2.7.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-6"><i class="fas fa-link"></i></a>
+</h3>
+<p>AO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.</p>
+</div>
+<div id="variable-definitions-6" class="section level3" number="2.7.5">
+<h3>
+<span class="header-section-number">2.7.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-6"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the monthly value</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Month number, 1–12</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Normalized 1000 hPa geopotential-height anomaly</td>
+<td align="left">Normalized anomaly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-6" class="section level3" number="2.7.6">
+<h3>
+<span class="header-section-number">2.7.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-6"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete AO object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-6" class="section level3" number="2.7.7">
+<h3>
+<span class="header-section-number">2.7.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-6"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">ao</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">ao</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"ao"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="southern-oscillation-index-soi" class="section level2" number="2.8">
+<h2>
+<span class="header-section-number">2.8</span> Southern Oscillation Index (SOI)<a class="anchor" aria-label="anchor" href="#southern-oscillation-index-soi"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Monthly tabular atmospheric El Niño–Southern Oscillation index</p>
+<p><strong>Spatial Scope:</strong> Pacific Ocean atmospheric pressure stations</p>
+<p><strong>Duration:</strong> 1951–2026</p>
+<p><strong>Source:</strong> pacea climate-index data collection</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-8" class="section level3" number="2.8.1">
+<h3>
+<span class="header-section-number">2.8.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Southern Oscillation Index measures standardized atmospheric pressure differences associated with El Niño–Southern Oscillation. Negative values are associated with El Niño conditions and positive values with La Niña conditions.</p>
+</div>
+<div id="view-data-7" class="section level3" number="2.8.2">
+<h3>
+<span class="header-section-number">2.8.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-7"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">soi</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-soi"></span>
+<img src="pacea-catalogue_files/figure-html/plot-soi-1.png" alt="Southern Oscillation Index monthly anomaly." width="672"><p class="caption">
+Figure 2.9: Southern Oscillation Index monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-7" class="section level3" number="2.8.3">
+<h3>
+<span class="header-section-number">2.8.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is -2.4 (2026). The recent trend is <strong>increasing</strong> and the overall trend is <strong>increasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">-2.4</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">increasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">increasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">4.8 (2010)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-6 (1983)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-7" class="section level3" number="2.8.4">
+<h3>
+<span class="header-section-number">2.8.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>SOI is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.</p>
+</div>
+<div id="variable-definitions-7" class="section level3" number="2.8.5">
+<h3>
+<span class="header-section-number">2.8.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-7"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the monthly value</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Month number, 1–12</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Standardized Southern Oscillation pressure index</td>
+<td align="left">Standardized anomaly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-7" class="section level3" number="2.8.6">
+<h3>
+<span class="header-section-number">2.8.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>SOI has no standalone pacea help topic. The complete object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-7" class="section level3" number="2.8.7">
+<h3>
+<span class="header-section-number">2.8.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-7"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">soi</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">soi</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="north-pacific-bifurcation-index-bi" class="section level2" number="2.9">
+<h2>
+<span class="header-section-number">2.9</span> North Pacific Bifurcation Index (BI)<a class="anchor" aria-label="anchor" href="#north-pacific-bifurcation-index-bi"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Annual tabular ocean circulation index</p>
+<p><strong>Spatial Scope:</strong> North Pacific Current</p>
+<p><strong>Duration:</strong> 1967–2024</p>
+<p><strong>Source:</strong> Malick et al. (2017)</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-9" class="section level3" number="2.9.1">
+<h3>
+<span class="header-section-number">2.9.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>The North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.</p>
+</div>
+<div id="view-data-8" class="section level3" number="2.9.2">
+<h3>
+<span class="header-section-number">2.9.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-8"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bi</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-bi"></span>
+<img src="pacea-catalogue_files/figure-html/plot-bi-1.png" alt="North Pacific Bifurcation Index standardized anomaly." width="672"><p class="caption">
+Figure 2.10: North Pacific Bifurcation Index standardized anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-8" class="section level3" number="2.9.3">
+<h3>
+<span class="header-section-number">2.9.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 1.249 (2024). The recent trend is <strong>increasing</strong> and the overall trend is <strong>increasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">1.249</td>
+<td align="left">Latest available fixed 2024 baseline value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">increasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">increasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">2.232 (2019)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-2.262 (1993)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-8" class="section level3" number="2.9.4">
+<h3>
+<span class="header-section-number">2.9.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>BI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.</p>
+</div>
+<div id="variable-definitions-8" class="section level3" number="2.9.5">
+<h3>
+<span class="header-section-number">2.9.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-8"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Release year</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>value</code></td>
+<td align="left">Proportion of drifters ending south</td>
+<td align="left">Proportion</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">Full time-series standardized anomaly</td>
+<td align="left">Standardized anomaly</td>
+</tr>
+<tr class="even">
+<td align="left"><code>anomaly_2024</code></td>
+<td align="left">Fixed-baseline standardized anomaly</td>
+<td align="left">Standardized anomaly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-8" class="section level3" number="2.9.6">
+<h3>
+<span class="header-section-number">2.9.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete BI object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-8" class="section level3" number="2.9.7">
+<h3>
+<span class="header-section-number">2.9.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-8"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">bi</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bi</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"bi"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+<div id="multivariate-el-niño-southern-oscillation-index-mei" class="section level2" number="2.10">
+<h2>
+<span class="header-section-number">2.10</span> Multivariate El Niño-Southern Oscillation Index (MEI)<a class="anchor" aria-label="anchor" href="#multivariate-el-ni%C3%B1o-southern-oscillation-index-mei"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Data Type:</strong> Bi-monthly tabular El Niño–Southern Oscillation index</p>
+<p><strong>Spatial Scope:</strong> Tropical Pacific and global ENSO fields</p>
+<p><strong>Duration:</strong> 1979–2026</p>
+<p><strong>Source:</strong> NOAA Physical Sciences Laboratory</p>
+<p><strong>Contact:</strong> pacea maintainers</p>
+<div id="introduction-10" class="section level3" number="2.10.1">
+<h3>
+<span class="header-section-number">2.10.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-10"><i class="fas fa-link"></i></a>
+</h3>
+<p>The Multivariate El Niño–Southern Oscillation Index combines sea-level pressure, sea-surface temperature, surface winds, and outgoing longwave radiation.</p>
+</div>
+<div id="view-data-9" class="section level3" number="2.10.2">
+<h3>
+<span class="header-section-number">2.10.2</span> View Data<a class="anchor" aria-label="anchor" href="#view-data-9"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mei</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:plot-mei"></span>
+<img src="pacea-catalogue_files/figure-html/plot-mei-1.png" alt="Multivariate ENSO Index bi-monthly anomaly." width="672"><p class="caption">
+Figure 2.11: Multivariate ENSO Index bi-monthly anomaly.
+</p>
+</div>
+</div>
+<div id="summary-and-trends-9" class="section level3" number="2.10.3">
+<h3>
+<span class="header-section-number">2.10.3</span> Summary and Trends<a class="anchor" aria-label="anchor" href="#summary-and-trends-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>The most recent value is 1.52 (2026). The recent trend is <strong>decreasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Metric</th>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Most Recent Value</td>
+<td align="left">1.52</td>
+<td align="left">Latest available value</td>
+</tr>
+<tr class="even">
+<td align="left">Recent Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Latest 10-year linear trend</td>
+</tr>
+<tr class="odd">
+<td align="left">Overall Trend</td>
+<td align="left">decreasing</td>
+<td align="left">Full-series linear trend</td>
+</tr>
+<tr class="even">
+<td align="left">Highest Value</td>
+<td align="left">2.85 (1983)</td>
+<td align="left">Maximum available value</td>
+</tr>
+<tr class="odd">
+<td align="left">Lowest Value</td>
+<td align="left">-2.42 (2010)</td>
+<td align="left">Minimum available value</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="relevance-to-research-and-stock-assessments-9" class="section level3" number="2.10.4">
+<h3>
+<span class="header-section-number">2.10.4</span> Relevance to Research and Stock Assessments<a class="anchor" aria-label="anchor" href="#relevance-to-research-and-stock-assessments-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>MEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.</p>
+</div>
+<div id="variable-definitions-9" class="section level3" number="2.10.5">
+<h3>
+<span class="header-section-number">2.10.5</span> Variable Definitions<a class="anchor" aria-label="anchor" href="#variable-definitions-9"><i class="fas fa-link"></i></a>
+</h3>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Variable</th>
+<th align="left">Description</th>
+<th align="left">Unit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><code>year</code></td>
+<td align="left">Year of the bi-monthly period</td>
+<td align="left">Year</td>
+</tr>
+<tr class="even">
+<td align="left"><code>month</code></td>
+<td align="left">Ending month of the two-month period</td>
+<td align="left">Month</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>anomaly</code></td>
+<td align="left">MEI anomaly relative to the 1980–2018 reference period</td>
+<td align="left">Standardized anomaly</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="additional-data-9" class="section level3" number="2.10.6">
+<h3>
+<span class="header-section-number">2.10.6</span> Additional Data<a class="anchor" aria-label="anchor" href="#additional-data-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>The complete MEI object is distributed with pacea.</p>
+</div>
+<div id="get-the-data-9" class="section level3" number="2.10.7">
+<h3>
+<span class="header-section-number">2.10.7</span> Get the Data<a class="anchor" aria-label="anchor" href="#get-the-data-9"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">mei</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mei</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"mei"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="index.html"><span class="header-section-number">1</span> Introduction</a></div>
+<div class="empty"></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#climate-indices"><span class="header-section-number">2</span> Climate Indices</a></li>
+<li>
+<a class="nav-link" href="#pacific-decadal-oscillation-pdo"><span class="header-section-number">2.1</span> Pacific Decadal Oscillation (PDO)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-1"><span class="header-section-number">2.1.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data"><span class="header-section-number">2.1.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends"><span class="header-section-number">2.1.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments"><span class="header-section-number">2.1.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions"><span class="header-section-number">2.1.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data"><span class="header-section-number">2.1.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data"><span class="header-section-number">2.1.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#north-pacific-index-monthly-npi"><span class="header-section-number">2.2</span> North Pacific Index (Monthly) (NPI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-2"><span class="header-section-number">2.2.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-1"><span class="header-section-number">2.2.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-1"><span class="header-section-number">2.2.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-1"><span class="header-section-number">2.2.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-1"><span class="header-section-number">2.2.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-1"><span class="header-section-number">2.2.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-1"><span class="header-section-number">2.2.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#north-pacific-index-annual-npi"><span class="header-section-number">2.3</span> North Pacific Index (Annual) (NPI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-3"><span class="header-section-number">2.3.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-2"><span class="header-section-number">2.3.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-2"><span class="header-section-number">2.3.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-2"><span class="header-section-number">2.3.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-2"><span class="header-section-number">2.3.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-2"><span class="header-section-number">2.3.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-2"><span class="header-section-number">2.3.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#aleutian-low-pressure-index-alpi"><span class="header-section-number">2.4</span> Aleutian Low Pressure Index (ALPI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-4"><span class="header-section-number">2.4.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-3"><span class="header-section-number">2.4.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-3"><span class="header-section-number">2.4.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-3"><span class="header-section-number">2.4.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-3"><span class="header-section-number">2.4.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-3"><span class="header-section-number">2.4.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-3"><span class="header-section-number">2.4.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#oceanic-ni%C3%B1o-index-oni"><span class="header-section-number">2.5</span> Oceanic Niño Index (ONI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-5"><span class="header-section-number">2.5.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-4"><span class="header-section-number">2.5.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-4"><span class="header-section-number">2.5.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-4"><span class="header-section-number">2.5.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-4"><span class="header-section-number">2.5.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-4"><span class="header-section-number">2.5.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-4"><span class="header-section-number">2.5.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#north-pacific-gyre-oscillation-npgo"><span class="header-section-number">2.6</span> North Pacific Gyre Oscillation (NPGO)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-6"><span class="header-section-number">2.6.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-5"><span class="header-section-number">2.6.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-5"><span class="header-section-number">2.6.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-5"><span class="header-section-number">2.6.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-5"><span class="header-section-number">2.6.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-5"><span class="header-section-number">2.6.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-5"><span class="header-section-number">2.6.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#arctic-oscillation-ao"><span class="header-section-number">2.7</span> Arctic Oscillation (AO)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-7"><span class="header-section-number">2.7.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-6"><span class="header-section-number">2.7.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-6"><span class="header-section-number">2.7.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-6"><span class="header-section-number">2.7.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-6"><span class="header-section-number">2.7.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-6"><span class="header-section-number">2.7.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-6"><span class="header-section-number">2.7.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#southern-oscillation-index-soi"><span class="header-section-number">2.8</span> Southern Oscillation Index (SOI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-8"><span class="header-section-number">2.8.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-7"><span class="header-section-number">2.8.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-7"><span class="header-section-number">2.8.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-7"><span class="header-section-number">2.8.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-7"><span class="header-section-number">2.8.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-7"><span class="header-section-number">2.8.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-7"><span class="header-section-number">2.8.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#north-pacific-bifurcation-index-bi"><span class="header-section-number">2.9</span> North Pacific Bifurcation Index (BI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-9"><span class="header-section-number">2.9.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-8"><span class="header-section-number">2.9.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-8"><span class="header-section-number">2.9.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-8"><span class="header-section-number">2.9.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-8"><span class="header-section-number">2.9.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-8"><span class="header-section-number">2.9.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-8"><span class="header-section-number">2.9.7</span> Get the Data</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#multivariate-el-ni%C3%B1o-southern-oscillation-index-mei"><span class="header-section-number">2.10</span> Multivariate El Niño-Southern Oscillation Index (MEI)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-10"><span class="header-section-number">2.10.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#view-data-9"><span class="header-section-number">2.10.2</span> View Data</a></li>
+<li><a class="nav-link" href="#summary-and-trends-9"><span class="header-section-number">2.10.3</span> Summary and Trends</a></li>
+<li><a class="nav-link" href="#relevance-to-research-and-stock-assessments-9"><span class="header-section-number">2.10.4</span> Relevance to Research and Stock Assessments</a></li>
+<li><a class="nav-link" href="#variable-definitions-9"><span class="header-section-number">2.10.5</span> Variable Definitions</a></li>
+<li><a class="nav-link" href="#additional-data-9"><span class="header-section-number">2.10.6</span> Additional Data</a></li>
+<li><a class="nav-link" href="#get-the-data-9"><span class="header-section-number">2.10.7</span> Get the Data</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/MarEcosystemApproaches/pacea-catalogue/blob/master/chapters/climate-indices/climate-indices.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/MarEcosystemApproaches/pacea-catalogue/edit/master/chapters/climate-indices/climate-indices.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>pacea Catalogue</strong>" was written by Travis Tai. It was last built on 2026-11-28.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

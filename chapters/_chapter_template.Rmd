@@ -1,114 +1,92 @@
+## FULL INDEX TITLE (OBJECT)
 
-<!-- Indicator Chapter for INDICATOR -->
-
-
-```{r setup-INDICATOR, include=FALSE}
-library(marea)
+```{r setup-OBJECT, include=FALSE}
+library(pacea)
 library(dplyr)
-knitr::opts_chunk$set(echo = F, message = F)
-source("global.R")
-# indicator <- ""
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
-# get metadata & data for this variable
-data <- get(data(list = indicator, package = 'marea'))
+metadata <- pacea_indices %>%
+  filter(Object == "OBJECT") %>%
+  slice(1)
+
+index_data <- OBJECT
+value_column <- if ("anomaly" %in% names(index_data)) "anomaly" else "value"
+values <- index_data[[value_column]]
+valid_values <- values[is.finite(values)]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+recent_year <- recent_row$year
+recent_month <- if ("month" %in% names(recent_row)) recent_row$month else NULL
+
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
+
+max_year <- max(index_data$year, na.rm = TRUE)
+recent_period <- index_data[index_data$year >= max_year - 10, ]
+recent_trend_model <- lm(recent_period[[value_column]] ~ recent_period$year)
+recent_slope <- unname(coef(recent_trend_model)[2])
+recent_trend_direction <- if (is.na(recent_slope)) "undetermined" else if (recent_slope > 0) "increasing" else if (recent_slope < 0) "decreasing" else "unchanged"
+
+overall_trend_model <- lm(index_data[[value_column]] ~ index_data$year)
+overall_slope <- unname(coef(overall_trend_model)[2])
+overall_trend_direction <- if (is.na(overall_slope)) "undetermined" else if (overall_slope > 0) "increasing" else if (overall_slope < 0) "decreasing" else "unchanged"
 ```
 
-
-
-<!------- Header Section -------------->
-<!-- Title -->
-# INDICATOR
-
-<!-- Metadata -->
-**Data Type:** 
+**Data Type:**
 
 **Spatial Scope:**
 
-**Duration** 
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** 
+**Source:**
 
-**Contact:** 
+**Contact:**
 
+### Introduction
 
+<!-- Add the scientific description and interpretation of this index. -->
 
-<!----------- Intro Section -------------->
-## Introduction to Indicator
-<!-- ADD DESCRIPTION -->
+### View Data
 
-
-
-<!----------- Plots Section -------------->
-## View Data
-<!-- USE DEFAULT MAREA PLOT OR REPLACE WITH CUSTOM -->
-```{r plot-INDICATOR, fig.cap="", echo=TRUE}
-
-
+```{r plot-OBJECT, fig.cap="", echo=TRUE}
+plot(OBJECT)
 ```
 
+### Summary and Trends
 
+The most recent value is `r round(recent_value, 3)`. The index has an **`r recent_trend_direction`** recent trend over the latest 10-year period and an **`r overall_trend_direction`** overall trend.
 
-<!----------- Trends Section -------------->
-## Trends
-<!-- ADD SPECIFICATION TO DEFAULTS -->
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` (`r recent_year`) | Latest available `r value_column` value |
+| Recent Trend | `r recent_trend_direction` | Linear trend over the latest 10-year period |
+| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
 
-```{r calc-trends-INDICATOR, include=F}
+### Relevance to Research and Stock Assessments
 
+<!-- Describe ecosystem or stock-assessment relevance. -->
 
-```
+### Variable Definitions
 
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` |  |  |
+| `month` |  |  |
+| `anomaly` / `value` |  |  |
 
+### Additional Data
 
-<!---------- Trends Text ----------->
+The complete object is distributed with pacea and can be viewed or exported directly from R.
 
+### Get the Data
 
+```{r get-data-OBJECT, echo=TRUE, eval=FALSE}
+library(pacea)
 
-<!--------- Trends Table--------->
-### Summary Table
+OBJECT
+plot(OBJECT)
 
-
-|Metric      |Value     |Description          |
-|:-----------|:---------|:--------------------|
-|Most Recent Value  |  | |
-|Recent Trend  |  |   |
-|Overall Trend  |  |  |
-|Highest Value |  | |
-|Lowest Value |  |  |
-
-
-
-<!----------- Relevance Section -------------->
-## Relevance to Research and Stock Assessments
-<!-- ADD RELEVANCE-->
-
-
-<!----------- Column Definitions Section -------------->
-## Variable Definitions
-
-
-
-|variable   |description |unit |
-|:----------|:-----------|:----|
-|year       |            |     |
-|region     |            |     |
-|mean_value |            |     |
-
-<!----------- Additional Data Section -------------->
-## Additional Data
-
-
-
-
-<!----------- Data Access Section -------------->
-## Get the Data
-```{r get-data-INDICATOR, include=T, echo=T, eval=F}
-library(marea)
-data('INDICATOR')
-plot(INDICATOR)
-```
-
-
-```{r}
-# remove all created objects
-rm(list = ls())
+help("OBJECT", package = "pacea")
 ```

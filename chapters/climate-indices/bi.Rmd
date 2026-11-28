@@ -1,0 +1,71 @@
+## North Pacific Bifurcation Index (BI)
+
+```{r setup-bi, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="bi") %>% slice(1)
+index_data <- bi; value_column <- "anomaly_2024"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Annual tabular ocean circulation index
+
+**Spatial Scope:** North Pacific Current
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** Malick et al. (2017)
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.
+
+### View Data
+
+```{r plot-bi, fig.cap="North Pacific Bifurcation Index standardized anomaly.", echo=TRUE}
+plot(bi)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available fixed 2024 baseline value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+BI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Release year | Year |
+| `value` | Proportion of drifters ending south | Proportion |
+| `anomaly` | Full time-series standardized anomaly | Standardized anomaly |
+| `anomaly_2024` | Fixed-baseline standardized anomaly | Standardized anomaly |
+
+### Additional Data
+
+The complete BI object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-bi, echo=TRUE, eval=FALSE}
+library(pacea)
+bi
+plot(bi)
+help("bi", package="pacea")
+```

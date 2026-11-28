@@ -1,0 +1,79 @@
+## Pacific Decadal Oscillation (PDO)
+
+```{r setup-pdo, include=FALSE}
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+metadata <- pacea_indices %>% filter(Object == "pdo") %>% slice(1)
+index_data <- pdo
+value_column <- if ("anomaly" %in% names(index_data)) "anomaly" else "value"
+values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
+max_year <- max(index_data$year, na.rm = TRUE)
+recent_period <- index_data[index_data$year >= max_year - 10, ]
+recent_slope <- tryCatch(unname(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2]), error = function(e) NA)
+overall_slope <- tryCatch(unname(coef(lm(index_data[[value_column]] ~ index_data$year))[2]), error = function(e) NA)
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(recent_slope)
+overall_trend_direction <- trend_direction(overall_slope)
+```
+
+**Data Type:** Monthly tabular climate index
+
+**Spatial Scope:** North Pacific, poleward of 20° N
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** Adapted from the University of Washington PDO page
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The Pacific Decadal Oscillation (PDO) is a long-lived pattern of Pacific climate variability similar to El Niño–Southern Oscillation in spatial pattern but different in duration and behavior. PDO events can persist for 20–30 years. Major changes in northeast Pacific marine ecosystems have been correlated with PDO phase changes.
+
+### View Data
+
+```{r plot-pdo, fig.cap="Pacific Decadal Oscillation monthly anomaly.", echo=TRUE}
+plot(pdo)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available `r value_column` value |
+| Recent Trend | `r recent_trend_direction` | Linear trend over the latest 10-year period |
+| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+PDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the monthly value | Year |
+| `month` | Month number, 1–12 | Month |
+| `anomaly` | Leading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies | Standardized anomaly |
+
+### Additional Data
+
+The complete PDO object is distributed with pacea and can be viewed or exported directly from R.
+
+### Get the Data
+
+```{r get-data-pdo, echo=TRUE, eval=FALSE}
+library(pacea)
+pdo
+plot(pdo)
+help("pdo", package = "pacea")
+```

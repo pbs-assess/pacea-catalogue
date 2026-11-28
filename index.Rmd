@@ -1,32 +1,22 @@
 ---
-title: "Arcea Catalogue Template"
-author: "Jake Lawlor"
+title: "pacea Catalogue"
+author: "Travis Tai"
 date: "`r Sys.Date()`"
 site: bookdown::bookdown_site
 documentclass: book
 bibliography: [book.bib, packages.bib]
-# url: your book url like https://bookdown.org/yihui/bookdown
-# cover-image: path to the social sharing image like images/cover.jpg
 description: |
-  This is an example catalogue structure for EA data from the Arctic region.
+  A catalogue of data and analytical resources provided by the pacea R package.
 biblio-style: apalike
-csl: chicago-fullnote-bibliography.csl
 ---
 
-# About {.unnumbered}
+# Introduction
 
-This is a demonstration bookdown page for the `arcea` R package. Here, the bookdown would be organized into separate chapters for each indicator or group of similar indicators, and files for each chapter would be stored in the chapters/ folder. Individual chapter folders would need to be explicitly listed in \_bookdown.yml to appear in the rendered book.
+<img src="images/pacea-logo.png" alt="pacea logo" class="pacea-logo" />
 
-```{r general-setup, echo=F, warning=FALSE, echo=FALSE}
-knitr::opts_chunk$set(echo = F, message = F, warning = F)
-library(arcea)
-library(ggplot2)
-```
+This catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. Each index or data product is presented with a description, built-in plotting example, variable definitions, and code for retrieving the data.
 
-```{r}
-can <- rnaturalearth::ne_countries(country = "Canada")
-ggplot(data = can) + geom_sf() + theme_void()
-
-## add EEZ from new breakout room R package here ##
-
+```{r general-setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(pacea)
 ```

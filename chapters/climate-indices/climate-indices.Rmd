@@ -1,0 +1,37 @@
+# Climate Indices
+
+`pacea` provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the built-in `plot()` method.
+
+```{r climate-indices-summary, echo=FALSE, message=FALSE, warning=FALSE}
+library(pacea)
+library(dplyr)
+library(knitr)
+
+pacea_indices %>%
+  mutate(
+    Chapter = case_when(
+      Object == "pdo" ~ "Pacific Decadal Oscillation (PDO)",
+      Object == "npi_monthly" ~ "North Pacific Index (Monthly) (NPI)",
+      Object == "npi_annual" ~ "North Pacific Index (Annual) (NPI)",
+      Object == "alpi" ~ "Aleutian Low Pressure Index (ALPI)",
+      Object == "oni" ~ "Oceanic Niño Index (ONI)",
+      Object == "npgo" ~ "North Pacific Gyre Oscillation (NPGO)",
+      Object == "ao" ~ "Arctic Oscillation (AO)",
+      Object == "soi" ~ "Southern Oscillation Index (SOI)",
+      Object == "bi" ~ "North Pacific Bifurcation Index (BI)",
+      Object == "mei" ~ "Multivariate El Niño-Southern Oscillation Index (MEI)",
+      TRUE ~ Object
+    ),
+    Object = paste0("`", Object, "`")
+  ) %>%
+  rename(
+    `pacea object` = Object,
+    Index = Chapter,
+    Resolution = Resolution,
+    `Start year` = `Start year`,
+    `End year` = `End year`
+  ) %>%
+  kable(caption = "Climate indices available in pacea")
+```
+
+The index-specific pages document the source, interpretation, variable names, plotting options, and R commands for retrieving the data.

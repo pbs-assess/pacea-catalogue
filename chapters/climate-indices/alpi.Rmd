@@ -1,0 +1,70 @@
+## Aleutian Low Pressure Index (ALPI)
+
+```{r setup-alpi, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="alpi") %>% slice(1)
+index_data <- alpi; value_column <- "anomaly"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA))
+overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Annual tabular atmospheric index
+
+**Spatial Scope:** North Pacific
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** Fisheries and Oceans Canada; Surry and King (2015)
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The Aleutian Low Pressure Index describes decadal-scale changes in North Pacific climate and ocean conditions. Positive values indicate an Aleutian Low intense relative to the 1950–1997 mean.
+
+### View Data
+
+```{r plot-alpi, fig.cap="Aleutian Low Pressure Index anomaly.", echo=TRUE}
+plot(alpi)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+ALPI reflects variation in Aleutian Low intensity and position, affecting atmospheric circulation, storm activity, marine productivity, and recruitment analyses.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year associated with December–March conditions | Year |
+| `anomaly` | Area anomaly relative to the 1950–1997 mean | $10^6$ km² |
+
+### Additional Data
+
+The complete ALPI object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-alpi, echo=TRUE, eval=FALSE}
+library(pacea)
+alpi
+plot(alpi)
+help("alpi", package="pacea")
+```

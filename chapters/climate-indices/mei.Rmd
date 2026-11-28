@@ -1,0 +1,70 @@
+## Multivariate El Niño-Southern Oscillation Index (MEI)
+
+```{r setup-mei, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="mei") %>% slice(1)
+index_data <- mei; value_column <- "anomaly"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Bi-monthly tabular El Niño–Southern Oscillation index
+
+**Spatial Scope:** Tropical Pacific and global ENSO fields
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** NOAA Physical Sciences Laboratory
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The Multivariate El Niño–Southern Oscillation Index combines sea-level pressure, sea-surface temperature, surface winds, and outgoing longwave radiation.
+
+### View Data
+
+```{r plot-mei, fig.cap="Multivariate ENSO Index bi-monthly anomaly.", echo=TRUE}
+plot(mei)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+MEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the bi-monthly period | Year |
+| `month` | Ending month of the two-month period | Month |
+| `anomaly` | MEI anomaly relative to the 1980–2018 reference period | Standardized anomaly |
+
+### Additional Data
+
+The complete MEI object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-mei, echo=TRUE, eval=FALSE}
+library(pacea)
+mei
+plot(mei)
+help("mei", package="pacea")
+```

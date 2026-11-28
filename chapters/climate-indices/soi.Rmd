@@ -1,0 +1,69 @@
+## Southern Oscillation Index (SOI)
+
+```{r setup-soi, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="soi") %>% slice(1)
+index_data <- soi; value_column <- "anomaly"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Monthly tabular atmospheric El Niño–Southern Oscillation index
+
+**Spatial Scope:** Pacific Ocean atmospheric pressure stations
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** pacea climate-index data collection
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The Southern Oscillation Index measures standardized atmospheric pressure differences associated with El Niño–Southern Oscillation. Negative values are associated with El Niño conditions and positive values with La Niña conditions.
+
+### View Data
+
+```{r plot-soi, fig.cap="Southern Oscillation Index monthly anomaly.", echo=TRUE}
+plot(soi)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+SOI is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the monthly value | Year |
+| `month` | Month number, 1–12 | Month |
+| `anomaly` | Standardized Southern Oscillation pressure index | Standardized anomaly |
+
+### Additional Data
+
+SOI has no standalone pacea help topic. The complete object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-soi, echo=TRUE, eval=FALSE}
+library(pacea)
+soi
+plot(soi)
+```

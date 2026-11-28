@@ -2,23 +2,19 @@ book_filename: "pacea-catalogue"
 rmd_files:
   - "index.Rmd"
   # Climate indices section ===================================
-  - "chapters/climate-indices/climate-indices.Rmd" # section heading
+  - "chapters/climate-indices/climate-indices.Rmd"
+  - "chapters/climate-indices/pdo.Rmd"
+  - "chapters/climate-indices/npi_monthly.Rmd"
+  - "chapters/climate-indices/npi_annual.Rmd"
+  - "chapters/climate-indices/alpi.Rmd"
+  - "chapters/climate-indices/oni.Rmd"
+  - "chapters/climate-indices/npgo.Rmd"
+  - "chapters/climate-indices/ao.Rmd"
+  - "chapters/climate-indices/soi.Rmd"
+  - "chapters/climate-indices/bi.Rmd"
+  - "chapters/climate-indices/mei.Rmd"
 
-  # Buoys section ===================================
-  # - "chapters/buoys/buoys.Rmd" # section heading
-
-  # Environmental spatial data section ==================================
-  # - "chapters/spatial-data/spatial-data.Rmd" # section heading
-
-  # Ecological data section ===================================
-  # - "chapters/ecological-indicators/ecological-indicators.Rmd" #section heading
-
-  # section ===================================
-
-  # References ======================================================
-  - "chapters/references.Rmd"
-
-before_chapter_script: global.R
+before_chapter_script: globalsettings.R
 delete_merged_file: false
 output_dir: "docs"
 output: bookdown::bs4_book

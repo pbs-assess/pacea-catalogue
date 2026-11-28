@@ -1,0 +1,70 @@
+## North Pacific Gyre Oscillation (NPGO)
+
+```{r setup-npgo, include=FALSE}
+library(pacea); library(dplyr)
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
+metadata <- pacea_indices %>% filter(Object=="npgo") %>% slice(1)
+index_data <- npgo; value_column <- "anomaly"; values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
+trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+```
+
+**Data Type:** Monthly tabular ocean climate index
+
+**Spatial Scope:** Northeast Pacific, 180° W–100° W and 25° N–62° N
+
+**Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
+
+**Source:** Di Lorenzo et al. (2008); NPGO project data
+
+**Contact:** pacea maintainers
+
+### Introduction
+
+The North Pacific Gyre Oscillation reflects a dominant mode of sea-surface-height variability and is associated with salinity, nutrient, chlorophyll-a, and ecosystem dynamics.
+
+### View Data
+
+```{r plot-npgo, fig.cap="North Pacific Gyre Oscillation monthly anomaly.", echo=TRUE}
+plot(npgo)
+```
+
+### Summary and Trends
+
+The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most Recent Value | `r round(recent_value, 3)` | Latest available value |
+| Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
+| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
+| Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
+| Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+
+### Relevance to Research and Stock Assessments
+
+NPGO variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.
+
+### Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the monthly value | Year |
+| `month` | Month number, 1–12 | Month |
+| `anomaly` | Sea-surface-height anomaly corresponding to NPGO | Standard deviation units |
+
+### Additional Data
+
+The complete NPGO object is distributed with pacea.
+
+### Get the Data
+
+```{r get-data-npgo, echo=TRUE, eval=FALSE}
+library(pacea)
+pngo
+plot(npgo)
+help("npgo", package="pacea")
+```
