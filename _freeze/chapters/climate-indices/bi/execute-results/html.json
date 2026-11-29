@@ -1,0 +1,17 @@
+{
+  "hash": "f10e3577d2d35b71c93d2269f7d6f1d8",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## North Pacific Bifurcation Index (BI)\n\n\n\n**Data Type:** Annual tabular ocean circulation index\n\n**Spatial Scope:** North Pacific Current\n\n**Duration:** 1967–2024\n\n**Source:** Malick et al. (2017)\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(bi)\n```\n\n::: {.cell-output-display}\n![North Pacific Bifurcation Index standardized anomaly.](bi_files/figure-html/plot-bi-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is 1.249 (2024). The recent trend is **increasing** and the overall trend is **increasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | 1.249 | Latest available fixed 2024 baseline value |\n| Recent Trend | increasing | Latest 10-year linear trend |\n| Overall Trend | increasing | Full-series linear trend |\n| Highest Value | 2.232 (2019) | Maximum available value |\n| Lowest Value | -2.262 (1993) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nBI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Release year | Year |\n| `value` | Proportion of drifters ending south | Proportion |\n| `anomaly` | Full time-series standardized anomaly | Standardized anomaly |\n| `anomaly_2024` | Fixed-baseline standardized anomaly | Standardized anomaly |\n\n### Additional Data\n\nThe complete BI object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nbi\nplot(bi)\nhelp(\"bi\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "bi_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

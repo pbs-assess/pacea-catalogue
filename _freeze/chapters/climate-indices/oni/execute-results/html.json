@@ -1,0 +1,17 @@
+{
+  "hash": "60f33914195be539bb115d283bb64455",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Oceanic Niño Index (ONI)\n\n\n\n**Data Type:** Monthly tabular El Niño–Southern Oscillation index\n\n**Spatial Scope:** Niño 3.4 region, 5° N–5° S and 120° W–170° W\n\n**Duration:** 1950–2026\n\n**Source:** NOAA National Weather Service, Climate Prediction Center\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Oceanic Niño Index is a three-month running mean of sea-surface-temperature anomalies in the Niño 3.4 region. Recent values may change as NOAA updates observations and baselines.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(oni)\n```\n\n::: {.cell-output-display}\n![Oceanic Niño Index monthly anomaly.](oni_files/figure-html/plot-oni-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is 0.98 (2026). The recent trend is **decreasing** and the overall trend is **decreasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | 0.98 | Latest available value |\n| Recent Trend | decreasing | Latest 10-year linear trend |\n| Overall Trend | decreasing | Full-series linear trend |\n| Highest Value | 2.75 (2015) | Maximum available value |\n| Lowest Value | -2.03 (1973) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nONI provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the three-month mean | Year |\n| `month` | Centre month of the running mean | Month |\n| `value` | Absolute three-month sea-surface-temperature value | °C |\n| `anomaly` | Sea-surface-temperature anomaly | °C |\n\n### Additional Data\n\nThe complete ONI object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\noni\nplot(oni)\nhelp(\"oni\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "oni_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

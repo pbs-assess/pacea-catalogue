@@ -1,0 +1,15 @@
+{
+  "hash": "c3515ebdc8a332e94d133f6097ee9be2",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Ecological Indicators\n\nThis section is reserved for ecological indicators provided by pacea.\n\n## Placeholder\n\nEcological indicator content has not yet been added. This page provides a placeholder in the catalogue structure.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

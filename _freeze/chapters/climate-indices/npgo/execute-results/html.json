@@ -1,0 +1,17 @@
+{
+  "hash": "c66a9f3d6a93a1981dd1cc8b0a28a957",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## North Pacific Gyre Oscillation (NPGO)\n\n\n\n**Data Type:** Monthly tabular ocean climate index\n\n**Spatial Scope:** Northeast Pacific, 180° W–100° W and 25° N–62° N\n\n**Duration:** 1950–2025\n\n**Source:** Di Lorenzo et al. (2008); NPGO project data\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe North Pacific Gyre Oscillation reflects a dominant mode of sea-surface-height variability and is associated with salinity, nutrient, chlorophyll-a, and ecosystem dynamics.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(npgo)\n```\n\n::: {.cell-output-display}\n![North Pacific Gyre Oscillation monthly anomaly.](npgo_files/figure-html/plot-npgo-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is -2.945 (2025). The recent trend is **decreasing** and the overall trend is **decreasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | -2.945 | Latest available value |\n| Recent Trend | decreasing | Latest 10-year linear trend |\n| Overall Trend | decreasing | Full-series linear trend |\n| Highest Value | 2.956 (2001) | Maximum available value |\n| Lowest Value | -3.423 (2019) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nNPGO variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the monthly value | Year |\n| `month` | Month number, 1–12 | Month |\n| `anomaly` | Sea-surface-height anomaly corresponding to NPGO | Standard deviation units |\n\n### Additional Data\n\nThe complete NPGO object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\npngo\nplot(npgo)\nhelp(\"npgo\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "npgo_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

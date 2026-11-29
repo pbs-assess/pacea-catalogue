@@ -1,18 +1,14 @@
 ---
-title: "pacea Catalogue"
-author: "Travis Tai"
-date: "`r Sys.Date()`"
-site: bookdown::bookdown_site
-documentclass: book
+xauthor: "Travis Tai"
+date: "today"
 bibliography: [book.bib, packages.bib]
 description: |
   A catalogue of data and analytical resources provided by the pacea R package.
-biblio-style: apalike
 ---
 
-# Introduction
+# Introduction {.unnumbered}
 
-<img src="images/pacea-logo.png" alt="pacea logo" class="pacea-logo" />
+![pacea logo](images/pacea-logo.png){width=120px}
 
 This catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. Each index or data product is presented with a description, built-in plotting example, variable definitions, and code for retrieving the data.
 

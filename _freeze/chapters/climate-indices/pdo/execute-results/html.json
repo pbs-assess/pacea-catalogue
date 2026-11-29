@@ -1,0 +1,17 @@
+{
+  "hash": "fff5f853f5e63942fafcdbc654e7cdef",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Pacific Decadal Oscillation (PDO)\n\n\n\n**Data Type:** Monthly tabular climate index\n\n**Spatial Scope:** North Pacific, poleward of 20° N\n\n**Duration:** 1854–2026\n\n**Source:** Adapted from the University of Washington PDO page\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Pacific Decadal Oscillation (PDO) is a long-lived pattern of Pacific climate variability similar to El Niño–Southern Oscillation in spatial pattern but different in duration and behavior. PDO events can persist for 20–30 years. Major changes in northeast Pacific marine ecosystems have been correlated with PDO phase changes.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(pdo)\n```\n\n::: {.cell-output-display}\n![Pacific Decadal Oscillation monthly anomaly.](pdo_files/figure-html/plot-pdo-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is -1.75 (2026). The recent trend is **decreasing** and the overall trend is **decreasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | -1.75 | Latest available anomaly value |\n| Recent Trend | decreasing | Linear trend over the latest 10-year period |\n| Overall Trend | decreasing | Linear trend across the full time series |\n| Highest Value | 3.84 (1869) | Maximum available value |\n| Lowest Value | -4.21 (2025) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nPDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the monthly value | Year |\n| `month` | Month number, 1–12 | Month |\n| `anomaly` | Leading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies | Standardized anomaly |\n\n### Additional Data\n\nThe complete PDO object is distributed with pacea and can be viewed or exported directly from R.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\npdo\nplot(pdo)\nhelp(\"pdo\", package = \"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "pdo_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

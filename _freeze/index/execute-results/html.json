@@ -1,0 +1,15 @@
+{
+  "hash": "c632875b248926f98b759c5f2042e0de",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nauthor: \"Travis Tai\"\ndate: \"today\"\nbibliography: [book.bib, packages.bib]\ndescription: |\n  A catalogue of data and analytical resources provided by the pacea R package.\n---\n\n# Introduction {.unnumbered}\n\n![pacea logo](images/pacea-logo.png){width=120px}\n\nThis catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. Each index or data product is presented with a description, built-in plotting example, variable definitions, and code for retrieving the data.\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

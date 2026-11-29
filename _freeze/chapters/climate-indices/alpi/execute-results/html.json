@@ -1,0 +1,17 @@
+{
+  "hash": "af736393e7ee371cbc5e52cc16083140",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Aleutian Low Pressure Index (ALPI)\n\n\n\n**Data Type:** Annual tabular atmospheric index\n\n**Spatial Scope:** North Pacific\n\n**Duration:** 1900–2022\n\n**Source:** Fisheries and Oceans Canada; Surry and King (2015)\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Aleutian Low Pressure Index describes decadal-scale changes in North Pacific climate and ocean conditions. Positive values indicate an Aleutian Low intense relative to the 1950–1997 mean.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(alpi)\n```\n\n::: {.cell-output-display}\n![Aleutian Low Pressure Index anomaly.](alpi_files/figure-html/plot-alpi-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is -0.47 (2022). The recent trend is **decreasing** and the overall trend is **increasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | -0.47 | Latest available value |\n| Recent Trend | decreasing | Latest 10-year linear trend |\n| Overall Trend | increasing | Full-series linear trend |\n| Highest Value | 6.69 (1983) | Maximum available value |\n| Lowest Value | -5.46 (1907) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nALPI reflects variation in Aleutian Low intensity and position, affecting atmospheric circulation, storm activity, marine productivity, and recruitment analyses.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year associated with December–March conditions | Year |\n| `anomaly` | Area anomaly relative to the 1950–1997 mean | $10^6$ km² |\n\n### Additional Data\n\nThe complete ALPI object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nalpi\nplot(alpi)\nhelp(\"alpi\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "alpi_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -9,45 +9,48 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Set-Location $RepoRoot
 
-function Find-Rscript {
-    $command = Get-Command Rscript.exe -ErrorAction SilentlyContinue
+function Find-Quarto {
+    $command = Get-Command quarto -ErrorAction SilentlyContinue
     if ($command) {
         return $command.Source
     }
 
-    $rRoots = @("C:\Program Files\R", "C:\Program Files (x86)\R")
-    foreach ($rRoot in $rRoots) {
-        if (Test-Path $rRoot) {
-            $candidate = Get-ChildItem $rRoot -Filter Rscript.exe -Recurse -File -ErrorAction SilentlyContinue |
-                Sort-Object FullName -Descending |
-                Select-Object -First 1
-            if ($candidate) {
-                return $candidate.FullName
-            }
+    $candidates = @(
+        $env:QUARTO_PATH,
+        "C:\Program Files\Quarto\bin\quarto.exe",
+        "C:\Users\$env:USERNAME\AppData\Local\Programs\Quarto\bin\quarto.exe",
+        "C:\Program Files\RStudio\resources\app\bin\quarto\bin\quarto.exe"
+    ) | Where-Object { $_ }
+
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) {
+            return (Resolve-Path $candidate).Path
         }
     }
 
-    throw "Rscript.exe was not found. Install R and add Rscript.exe to PATH."
+    throw "Quarto CLI was not found. Install Quarto or set QUARTO_PATH."
 }
 
-$Rscript = Find-Rscript
+$Quarto = Find-Quarto
+
+$R43 = "C:\Program Files\R\R-4.3.3"
+if (Test-Path $R43) {
+    $env:R_HOME = $R43
+    $env:QUARTO_R = Join-Path $R43 "bin\Rscript.exe"
+    $env:PATH = (Join-Path $R43 "bin\x64") + ";" + $env:PATH
+}
 
 if ($Clean -and (Test-Path "docs")) {
     Remove-Item "docs" -Recurse -Force
 }
 
-& $Rscript -e "required <- c('pacea', 'bookdown', 'dplyr', 'knitr'); missing <- required[!vapply(required, requireNamespace, logical(1), quietly=TRUE)]; if(length(missing)) stop(paste('Missing R package(s):', paste(missing, collapse=', ')))"
+& $Quarto render
 if ($LASTEXITCODE -ne 0) {
-    throw "Required R packages are missing or could not be loaded."
+    throw "Quarto rendering failed."
 }
 
-& $Rscript -e "bookdown::render_book('.', quiet=FALSE)"
-if ($LASTEXITCODE -ne 0) {
-    throw "Bookdown rendering failed."
-}
-
-Write-Host "Bookdown created in: $(Join-Path $RepoRoot 'docs')"
+Write-Host "Quarto book created in: $(Join-Path $RepoRoot 'docs')"
 
 if ($Serve) {
-    & $Rscript -e "bookdown::serve_book('.')"
+    & $Quarto preview --no-browser
 }

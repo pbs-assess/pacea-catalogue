@@ -1,0 +1,17 @@
+{
+  "hash": "9be49e2c44e2a7946391c904d6c6ba26",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Multivariate El Niño-Southern Oscillation Index (MEI)\n\n\n\n**Data Type:** Bi-monthly tabular El Niño–Southern Oscillation index\n\n**Spatial Scope:** Tropical Pacific and global ENSO fields\n\n**Duration:** 1979–2026\n\n**Source:** NOAA Physical Sciences Laboratory\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Multivariate El Niño–Southern Oscillation Index combines sea-level pressure, sea-surface temperature, surface winds, and outgoing longwave radiation.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(mei)\n```\n\n::: {.cell-output-display}\n![Multivariate ENSO Index bi-monthly anomaly.](mei_files/figure-html/plot-mei-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is 1.52 (2026). The recent trend is **decreasing** and the overall trend is **decreasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | 1.52 | Latest available value |\n| Recent Trend | decreasing | Latest 10-year linear trend |\n| Overall Trend | decreasing | Full-series linear trend |\n| Highest Value | 2.85 (1983) | Maximum available value |\n| Lowest Value | -2.42 (2010) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nMEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the bi-monthly period | Year |\n| `month` | Ending month of the two-month period | Month |\n| `anomaly` | MEI anomaly relative to the 1980–2018 reference period | Standardized anomaly |\n\n### Additional Data\n\nThe complete MEI object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nmei\nplot(mei)\nhelp(\"mei\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "mei_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

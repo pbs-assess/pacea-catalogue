@@ -1,0 +1,45 @@
+project:
+  type: book
+  output-dir: docs
+  execute-dir: project
+
+book:
+  title: "pacea Catalogue"
+  author: "Travis Tai"
+  repo-url: https://github.com/MarEcosystemApproaches/pacea-catalogue
+  chapters:
+    - index.Rmd
+
+    - part: chapters/climate-indices/climate-indices.Rmd
+      chapters:
+        - chapters/climate-indices/pdo.Rmd
+        - chapters/climate-indices/npi_monthly.Rmd
+        - chapters/climate-indices/npi_annual.Rmd
+        - chapters/climate-indices/alpi.Rmd
+        - chapters/climate-indices/oni.Rmd
+        - chapters/climate-indices/npgo.Rmd
+        - chapters/climate-indices/ao.Rmd
+        - chapters/climate-indices/soi.Rmd
+        - chapters/climate-indices/bi.Rmd
+        - chapters/climate-indices/mei.Rmd
+    - part: chapters/ecological-indicators/ecological-indicators.Rmd
+    - part: chapters/spatial-data/spatial-data.Rmd
+
+bibliography:
+  - book.bib
+  - packages.bib
+
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    code-link: true
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto

@@ -1,0 +1,7 @@
+# Spatial Data
+
+This section is reserved for spatial data and mapping resources provided by pacea.
+
+## Placeholder
+
+Spatial data content has not yet been added. This page provides a placeholder in the catalogue structure.

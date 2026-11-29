@@ -1,0 +1,15 @@
+{
+  "hash": "ec5111c0367642c7ea4d4d39bf5e0b09",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Climate Indices\n\n`pacea` provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the built-in `plot()` method.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n\nTable: Climate indices available in pacea\n\n|pacea object  |Description                                     |Resolution | Start year| End year|Index                                                 |\n|:-------------|:-----------------------------------------------|:----------|----------:|--------:|:-----------------------------------------------------|\n|`pdo`         |Pacific Decadal Oscillation                     |monthly    |       1854|     2026|Pacific Decadal Oscillation (PDO)                     |\n|`npi_monthly` |North Pacific Index (monthly)                   |monthly    |       1899|     2026|North Pacific Index (Monthly) (NPI)                   |\n|`npi_annual`  |North Pacific Index (annual)                    |annual     |       1899|     2026|North Pacific Index (Annual) (NPI)                    |\n|`alpi`        |Aleutian Low Pressure Index                     |annual     |       1900|     2022|Aleutian Low Pressure Index (ALPI)                    |\n|`oni`         |Oceanic Niño Index                              |monthly    |       1950|     2026|Oceanic Niño Index (ONI)                              |\n|`npgo`        |North Pacific Gyre Oscillation                  |monthly    |       1950|     2025|North Pacific Gyre Oscillation (NPGO)                 |\n|`ao`          |Arctic Oscillation                              |monthly    |       1950|     2026|Arctic Oscillation (AO)                               |\n|`soi`         |Southern Oscillation Index                      |monthly    |       1951|     2026|Southern Oscillation Index (SOI)                      |\n|`bi`          |North Pacific Bifurcation Index                 |annual     |       1967|     2024|North Pacific Bifurcation Index (BI)                  |\n|`mei`         |Multivariate El Niño Southern Oscillation Index |monthly    |       1979|     2026|Multivariate El Niño-Southern Oscillation Index (MEI) |\n\n\n:::\n:::\n\n\nThe index-specific pages document the source, interpretation, variable names, plotting options, and R commands for retrieving the data.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

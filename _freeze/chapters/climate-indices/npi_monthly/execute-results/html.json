@@ -1,0 +1,17 @@
+{
+  "hash": "91ea42c2d0565f78cc169d21d3e5b5a3",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## North Pacific Index (Monthly) (NPI)\n\n\n\n**Data Type:** Monthly tabular atmospheric index\n\n**Spatial Scope:** North Pacific, 30° N–65° N and 160° E–140° W\n\n**Duration:** 1899–2026\n\n**Source:** Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe North Pacific Index measures interannual-to-decadal variations in atmospheric circulation across the North Pacific and helps describe the intensity and extent of the Aleutian Low.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(npi_monthly, value=\"value\", style=\"plain\", ylab=\"North Pacific Index (hPa)\")\n```\n\n::: {.cell-output-display}\n![Monthly North Pacific Index absolute values.](npi_monthly_files/figure-html/plot-npi-monthly-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is 1018.9 (2026). The recent trend is **increasing** and the overall trend is **decreasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | 1018.9 | Latest available value |\n| Recent Trend | increasing | Linear trend over the latest 10-year period |\n| Overall Trend | decreasing | Linear trend across the full time series |\n| Highest Value | 1021.53 (1922) | Maximum available value |\n| Lowest Value | 996.44 (1981) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nThe North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the monthly value | Year |\n| `month` | Month number, 1–12 | Month |\n| `value` | Area-weighted North Pacific sea-level pressure | hPa |\n\n### Additional Data\n\nThe complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nnpi_monthly\nplot(npi_monthly, value=\"value\", style=\"plain\")\nhelp(\"npi_monthly\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "npi_monthly_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

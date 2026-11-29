@@ -1,0 +1,17 @@
+{
+  "hash": "79fa037a686b3351e2fbda9db48fe70c",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Southern Oscillation Index (SOI)\n\n\n\n**Data Type:** Monthly tabular atmospheric El Niño–Southern Oscillation index\n\n**Spatial Scope:** Pacific Ocean atmospheric pressure stations\n\n**Duration:** 1951–2026\n\n**Source:** pacea climate-index data collection\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Southern Oscillation Index measures standardized atmospheric pressure differences associated with El Niño–Southern Oscillation. Negative values are associated with El Niño conditions and positive values with La Niña conditions.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(soi)\n```\n\n::: {.cell-output-display}\n![Southern Oscillation Index monthly anomaly.](soi_files/figure-html/plot-soi-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is -2.4 (2026). The recent trend is **increasing** and the overall trend is **increasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | -2.4 | Latest available value |\n| Recent Trend | increasing | Latest 10-year linear trend |\n| Overall Trend | increasing | Full-series linear trend |\n| Highest Value | 4.8 (2010) | Maximum available value |\n| Lowest Value | -6 (1983) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nSOI is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the monthly value | Year |\n| `month` | Month number, 1–12 | Month |\n| `anomaly` | Standardized Southern Oscillation pressure index | Standardized anomaly |\n\n### Additional Data\n\nSOI has no standalone pacea help topic. The complete object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nsoi\nplot(soi)\n```\n:::\n\n",
+    "supporting": [
+      "soi_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

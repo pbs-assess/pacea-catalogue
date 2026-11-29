@@ -1,0 +1,17 @@
+{
+  "hash": "8dc9731d7ff20ca0a89adcd76dd5e458",
+  "result": {
+    "engine": "knitr",
+    "markdown": "## Arctic Oscillation (AO)\n\n\n\n**Data Type:** Monthly tabular atmospheric index\n\n**Spatial Scope:** Northern Hemisphere, 20° N–90° N\n\n**Duration:** 1950–2026\n\n**Source:** NOAA Climate Prediction Center\n\n**Contact:** pacea maintainers\n\n### Introduction\n\nThe Arctic Oscillation describes shifting atmospheric pressure between the Arctic and middle latitudes, influencing jet-stream position and cold-air outbreaks.\n\n### View Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(ao)\n```\n\n::: {.cell-output-display}\n![Arctic Oscillation monthly anomaly.](ao_files/figure-html/plot-ao-1.png){width=672}\n:::\n:::\n\n\n### Summary and Trends\n\nThe most recent value is 0.66 (2026). The recent trend is **increasing** and the overall trend is **increasing**.\n\n| Metric | Value | Description |\n|:--|:--|:--|\n| Most Recent Value | 0.66 | Latest available value |\n| Recent Trend | increasing | Latest 10-year linear trend |\n| Overall Trend | increasing | Full-series linear trend |\n| Highest Value | 3.495 (1993) | Maximum available value |\n| Lowest Value | -4.266 (2010) | Minimum available value |\n\n### Relevance to Research and Stock Assessments\n\nAO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.\n\n### Variable Definitions\n\n| Variable | Description | Unit |\n|:--|:--|:--|\n| `year` | Year of the monthly value | Year |\n| `month` | Month number, 1–12 | Month |\n| `anomaly` | Normalized 1000 hPa geopotential-height anomaly | Normalized anomaly |\n\n### Additional Data\n\nThe complete AO object is distributed with pacea.\n\n### Get the Data\n\n\n::: {.cell}\n\n```{.r .cell-code}\nlibrary(pacea)\nao\nplot(ao)\nhelp(\"ao\", package=\"pacea\")\n```\n:::\n\n",
+    "supporting": [
+      "ao_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
