@@ -4,7 +4,7 @@ project:
   execute-dir: project
 
 book:
-  title: "pacea Catalogue"
+  title: "Pacific Ecosystem Indicators Catalogue"
   author: "Travis Tai"
   repo-url: https://github.com/MarEcosystemApproaches/pacea-catalogue
   chapters:

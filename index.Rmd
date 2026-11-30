@@ -1,5 +1,5 @@
 ---
-xauthor: "Travis Tai"
+author: "Travis Tai and Andrew Edwards"
 date: "today"
 bibliography: [book.bib, packages.bib]
 description: |
@@ -8,9 +8,18 @@ description: |
 
 # Introduction {.unnumbered}
 
-![pacea logo](images/pacea-logo.png){width=120px}
+:::: {.columns}
 
-This catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. Each index or data product is presented with a description, built-in plotting example, variable definitions, and code for retrieving the data.
+::: {.column width="75%"}
+The Pacific Ecosystem Indicators Catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. It provides a comprehensive overview of the available indices and data products, along with guidance on their use and interpretation. While the catalogue aims to be thorough, it is intended as a complement to the pacea package documentation and vignettes, and not a replacement.
+:::
+
+::: {.column width="25%"}
+![](images/pacea-logo.png){fig-align="right" width="120px"}
+:::
+
+::::
+
 
 ```{r general-setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)

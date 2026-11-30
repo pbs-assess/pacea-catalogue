@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "pacea Catalogue",
+    "title": "Pacific Ecosystem Indicators Catalogue",
     "section": "",
-    "text": "Introduction\n\n\npacea logo\n\nThis catalogue documents the data sets and analytical resources supplied by the pacea R package. Each index or data product is presented with a description, built-in plotting example, variable definitions, and code for retrieving the data.",
+    "text": "Introduction\n\n\nThe Pacific Ecosystem Indicators Catalogue documents the data sets and analytical resources supplied by the pacea R package. It provides a comprehensive overview of the available indices and data products, along with guidance on their use and interpretation. While the catalogue aims to be thorough, it is intended as a complement to the pacea package documentation and vignettes, and not a replacement.",
     "crumbs": [
       "Introduction"
     ]

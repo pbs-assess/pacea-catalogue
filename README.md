@@ -1,13 +1,6 @@
-Welcome! 
+Welcome to the Pacific Ecosystem Indicators catalogue! 
 
-This is a minimal example of a book based on R Markdown and **bookdown** (https://github.com/rstudio/bookdown). 
+This catalogue was created and designed to complement the [`pacea`](https://github.com/pbs-assess/pacea) R package. It aims to highlight the various data and analytical resources indicators available across the Pacific region of Canada.
 
-This template provides a skeleton file structure that you can edit to create your book. 
-
-The contents inside the .Rmd files provide some pointers to help you get started, but feel free to also delete the content in each file and start fresh.
-
-Additional resources:
-
-The **bookdown** book: https://bookdown.org/yihui/bookdown/
-
-The **bookdown** package reference site: https://pkgs.rstudio.com/bookdown
+Link to the catalogue:
+[**pacea catalogue**](https://pbs-assess.github.io/pacea-catalogue/)
