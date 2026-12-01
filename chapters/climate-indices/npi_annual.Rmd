@@ -51,7 +51,7 @@ In `pacea`, `NPI` data are sourced from the National Center for Atmospheric Rese
 *   `npi_annual`: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following @ross2022).
 For more details see pacea help file in R:
 
-```{r help-npi-annual, echo=TRUE}
+```{r help-npi-annual, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?npi_annual
 ```

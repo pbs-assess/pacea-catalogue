@@ -58,7 +58,7 @@ Run `pacea_installed()` to check when your local version of `pacea` was installe
 
 For more details see pacea help file in R:
 
-```{r help-mei, echo=TRUE}
+```{r help-mei, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?mei
 ```

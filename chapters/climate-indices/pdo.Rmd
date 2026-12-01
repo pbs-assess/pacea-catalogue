@@ -58,7 +58,7 @@ In `pacea`, the monthly `pdo` time series is sourced from NOAA's National Center
 
 For more details see pacea help file in R:
 
-```{r help-pdo, echo=TRUE}
+```{r help-pdo, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?pdo
 ```

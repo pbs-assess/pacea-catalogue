@@ -54,7 +54,7 @@ In `pacea`, the `alpi` object provides the annual time series extending from 190
 
 For more details see pacea help file in R:
 
-```{r help-alpi, echo=TRUE}
+```{r help-alpi, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?alpi
 ```

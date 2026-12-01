@@ -1,6 +1,6 @@
 ---
 author: "Travis Tai and Andrew Edwards"
-date: "today"
+date: "December 1, 2026"
 bibliography: [book.bib, packages.bib]
 description: |
   A catalogue of data and analytical resources provided by the pacea R package.

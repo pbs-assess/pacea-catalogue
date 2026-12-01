@@ -52,7 +52,7 @@ In `pacea`, `NPI` data are sourced from the National Center for Atmospheric Rese
 
 For more details see pacea help file in R:
 
-```{r help-npi-monthly, echo=TRUE}
+```{r help-npi-monthly, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?npi_monthly
 ```

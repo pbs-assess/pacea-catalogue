@@ -47,7 +47,7 @@ In `pacea`, the monthly `ao` time series is sourced from NOAA's National Weather
 
 For more details see pacea help file in R:
 
-```{r help-ao, echo=TRUE}
+```{r help-ao, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?ao
 ```

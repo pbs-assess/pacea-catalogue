@@ -48,7 +48,7 @@ Unlike the ONI—which tracks oceanic SST anomalies in the central equatorial Pa
 <!-- No actual helpfile
 For more details see pacea help file in R:
 
-```{r help-soi, echo=TRUE}
+```{r help-soi, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?soi
 ```

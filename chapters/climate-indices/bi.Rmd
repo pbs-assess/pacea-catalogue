@@ -51,7 +51,7 @@ The `bi` dataset in `pacea` (1967–2024) syncs annually with Michael Malick's [
 
 For more details see pacea help file in R:
 
-```{r help-bi, echo=TRUE}
+```{r help-bi, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?bi
 ```

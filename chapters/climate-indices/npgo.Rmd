@@ -56,7 +56,7 @@ In `pacea`, the monthly `npgo` time series is sourced from Emanuele Di Lorenzo's
 
 For more details see pacea help file in R:
 
-```{r help-npi-annual, echo=TRUE}
+```{r help-npgo, echo=TRUE, eval=FALSE}
 #| code-fold: false
 ?npgo
 ```
