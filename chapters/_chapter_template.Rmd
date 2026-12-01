@@ -1,6 +1,6 @@
-## FULL INDEX TITLE (OBJECT)
+# FULL OBJECT TITLE (OBJECT)
 
-```{r setup-OBJECT, include=FALSE}
+```{r setup-tabulardata-OBJECT, include=FALSE}
 library(pacea)
 library(dplyr)
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
@@ -40,19 +40,26 @@ overall_trend_direction <- if (is.na(overall_slope)) "undetermined" else if (ove
 
 **Source:**
 
-**Contact:**
+**Vignettes:**
 
-### Introduction
+## Introduction
 
 <!-- Add the scientific description and interpretation of this index. -->
 
-### View Data
+For more details see pacea help file in R:
+
+```{r help-OBJECT, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?OBJECT
+```
+
+## View Data
 
 ```{r plot-OBJECT, fig.cap="", echo=TRUE}
 plot(OBJECT)
 ```
 
-### Summary and Trends
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)`. The index has an **`r recent_trend_direction`** recent trend over the latest 10-year period and an **`r overall_trend_direction`** overall trend.
 
@@ -64,11 +71,11 @@ The most recent value is `r round(recent_value, 3)`. The index has an **`r recen
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
 
-### Relevance to Research and Stock Assessments
+## Relevance to Research and Stock Assessments
 
 <!-- Describe ecosystem or stock-assessment relevance. -->
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -76,17 +83,15 @@ The most recent value is `r round(recent_value, 3)`. The index has an **`r recen
 | `month` |  |  |
 | `anomaly` / `value` |  |  |
 
-### Additional Data
+## Additional Data
 
-The complete object is distributed with pacea and can be viewed or exported directly from R.
+<!-- Describe any additional data available in the `pacea` package. -->
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-OBJECT, echo=TRUE, eval=FALSE}
 library(pacea)
-
 OBJECT
-plot(OBJECT)
-
-help("OBJECT", package = "pacea")
 ```
+
+## References {.unnumbered}

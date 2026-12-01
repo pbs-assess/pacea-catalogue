@@ -1,5 +1,0 @@
-# Spatial Data {.unnumbered}
-
-This section is reserved for spatial data and mapping resources provided by pacea.
-
-Coming soon!

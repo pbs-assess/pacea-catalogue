@@ -26,10 +26,12 @@ book:
         - chapters/climate-indices/mei.Rmd
 
     # Ecological indicators section =========================
-    - chapters/ecological-indicators/ecological-indicators.Rmd
+    - chapters/ecological-indicators/_ecological-indicators.Rmd
 
     # Spatial data section =========================
-    - chapters/spatial-data/spatial-data.Rmd
+    - part: chapters/spatial-data/_spatial-data.Rmd
+      chapters:
+        - chapters/spatial-data/oisst.Rmd
 
     # References section =========================
     - chapters/references.Rmd

@@ -1,0 +1,273 @@
+# Optimal Interpolation Sea Surface Temperature (OISST)
+
+```{r setup-oisst, include=FALSE}
+library(pacea)
+library(dplyr)
+library(sf)
+
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+month_data <- oisst_month
+week_data <- oisst_7day
+
+monthly_latest_year <- max(month_data$year, na.rm = TRUE)
+monthly_latest_month <- max(month_data$month[month_data$year == monthly_latest_year], na.rm = TRUE)
+weekly_latest_year <- max(week_data$year, na.rm = TRUE)
+weekly_latest_week <- max(week_data$week[week_data$year == weekly_latest_year], na.rm = TRUE)
+
+monthly_grid_cells <- length(unique(sf::st_geometry(month_data)))
+weekly_grid_cells <- length(unique(sf::st_geometry(week_data)))
+month_name <- month.name[monthly_latest_month]
+```
+
+**Data Type:** Monthly and 7-day gridded sea-surface-temperature fields
+
+**Spatial Scope:** British Columbia Exclusive Economic Zone, $0.25^\circ \times 0.25^\circ$ grid
+
+**Duration:** September 1981 to the previous month
+
+**Source:** [NOAA Optimum Interpolation Sea Surface Temperature (OISST) v2.1](https://www.ncei.noaa.gov/products/optimum-interpolation-sst)
+
+**Vignettes:** [pacea spatial data](https://pbs-assess.github.io/pacea/vignettes/pacea-data.html)
+
+## Introduction
+
+The Optimal Interpolation Sea Surface Temperature (`OISST`) dataset from NOAA provides gap-filled, spatially complete estimates of sea-surface temperature (SST) on a regular grid [@reynolds2007]. It combines observations from several observing platforms, including satellites, ships, buoys, and profiling floats. Satellite and ship observations are bias-adjusted relative to buoy observations to compensate for platform differences and sensor biases. Version 2.1 improves consistency and data-quality treatment compared with earlier OISST analyses [@huang2021].
+
+The `pacea` package distributes two temporal resolutions of these gridded data:
+
+* `oisst_month` contains monthly mean SST.
+* `oisst_7day` contains 7-day mean SST.
+
+Both objects are simple features (`sf`) data frames masked to the British Columbia Exclusive Economic Zone (EEZ). The original NOAA product is global and uses a $0.25^\circ$ grid, whereas the pacea objects retain grid-cell-centroid points for this regional domain. The WGS 84 geographic coordinate system is stored with both objects as EPSG:4326.
+
+### From individual observations to a gridded field
+
+The source data begin on September 1, 1981 and are updated monthly. Optimal interpolation uses observations distributed in space and time to estimate SST values at grid-cell locations while accounting for data gaps. The resulting field is a modelled, spatially complete data product rather than a direct set of in-situ measurements [@reynolds2007].
+
+The gridded fields are especially useful for mapping seasonal and long-term SST patterns, identifying warm or cool anomalies, and supplying environmental covariates to ecosystem models and stock-assessment analyses. Because the data describe absolute water temperature, values from `oisst_month` and `oisst_7day` can be compared directly with a chosen climatological baseline or converted to anomalies.
+
+### pacea temporal coverage and resolution
+
+```{r oisst-object-summary}
+summary_table <- data.frame(
+  Object = c("oisst_month", "oisst_7day"),
+  Temporal_resolution = c("Calendar month", "7-day mean"),
+  Time_variable = c("month", "week"),
+  Rows = c(nrow(month_data), nrow(week_data)),
+  Grid_cells = c(monthly_grid_cells, weekly_grid_cells),
+  SST_range = c(
+    paste0(round(min(month_data$sst, na.rm = TRUE), 2), " to ", round(max(month_data$sst, na.rm = TRUE), 2), " °C"),
+    paste0(round(min(week_data$sst, na.rm = TRUE), 2), " to ", round(max(week_data$sst, na.rm = TRUE), 2), " °C")
+  )
+)
+knitr::kable(summary_table)
+```
+
+The monthly product has more than 496,000 records and the 7-day product more than 2.19 million records in the current pacea package. The large record count reflects the spatial grid repeated across time periods; it does not indicate that every grid point represents an independent in-situ observation.
+
+For more details on either object, consult the pacea help files:
+
+```{r help-oisst, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?pacea::oisst_month
+?pacea::oisst_7day
+```
+
+## Data Structure
+
+Both objects contain a row for each grid-cell-centroid location and time period. The `geometry` column stores WGS 84 point locations. The records within the British Columbia EEZ are restricted to approximately $46.625^\circ$ N–$54.625^\circ$ N and $138.625^\circ$ W–$123.125^\circ$ W.
+
+```{r inspect-oisst, echo=TRUE, eval=FALSE}
+#| code-fold: false
+names(oisst_month)
+class(oisst_month)
+sf::st_crs(oisst_month)
+head(oisst_month)
+
+names(oisst_7day)
+class(oisst_7day)
+sf::st_crs(oisst_7day)
+head(oisst_7day)
+```
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Calendar year of the estimate | Year |
+| `month` | Calendar month in `oisst_month` | 1–12 |
+| `week` | Calendar week in `oisst_7day` | 1–53 |
+| `sst` | Mean sea-surface temperature | °C |
+| `sst_sd` | Standard deviation of the SST estimate within the aggregation period | °C |
+| `sst_n` | Number of source samples contributing to the estimate | Count |
+| `start_date` | First date included in the temporal mean | Date |
+| `end_date` | Last date included in the temporal mean | Date |
+| `geometry` | Grid-cell-centroid point location in WGS 84 | EPSG:4326 |
+
+`sst_sd` and `sst_n` describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.
+
+## View Data
+
+### Monthly SST
+
+The pacea plot method selects a month and year, overlays the British Columbia coastline and EEZ, and draws the grid-centroid values as temperature tiles. The example below displays the most recent complete monthly field currently held by the package.
+
+```{r plot-oisst-month, echo=TRUE}
+#| fig-cap: "Most recent monthly OISST field in pacea."
+plot(oisst_month,
+     months.plot = monthly_latest_month,
+     years.plot = monthly_latest_year,
+     bc = TRUE,
+     eez = TRUE)
+```
+
+Multiple months or years can be placed side by side for comparison:
+
+```{r plot-oisst-month-comparison, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot(oisst_month,
+     months.plot = c("June", "July", "August"),
+     years.plot = c(1982, 1997, 2023),
+     bc = TRUE,
+     eez = TRUE)
+```
+
+### 7-day SST
+
+The 7-day object provides finer temporal resolution and can be useful for examining short-lived warm events, rapid seasonal transitions, or environmental conditions around survey dates.
+
+```{r plot-oisst-7day, echo=TRUE}
+#| fig-cap: "Most recent 7-day OISST field in pacea."
+plot(oisst_7day,
+     weeks.plot = weekly_latest_week,
+     years.plot = weekly_latest_year,
+     bc = TRUE,
+     eez = TRUE)
+```
+
+## Working with the Spatial Data
+
+### Subsetting a month or week
+
+The regular `sf` data frame structure allows either object to be subset by year and time period:
+
+```{r subset-oisst, echo=TRUE, eval=FALSE}
+#| code-fold: false
+# One month
+summer_2023 <- oisst_month %>%
+  dplyr::filter(year == 2023, month %in% c(6, 7, 8))
+
+# One or more weekly fields
+summer_weeks_2023 <- oisst_7day %>%
+  dplyr::filter(year == 2023, week %in% c(23, 26, 30, 34))
+```
+
+### Extracting conditions near a location
+
+For a point or survey location, coordinates can be matched to the nearest grid-centroid point. This approach is often preferable to accidentally selecting a single rectangular polygon or coarse model grid point.
+
+```{r nearest-oisst, echo=TRUE, eval=FALSE}
+#| code-fold: false
+location <- sf::st_as_sf(
+  data.frame(longitude = -126.0, latitude = 50.2),
+  coords = c("longitude", "latitude"),
+  crs = 4326
+)
+
+nearest_index <- sf::st_nearest_feature(location, oisst_month)
+nearest_record <- oisst_month[nearest_index, ]
+nearest_record
+```
+
+The nearest point should be interpreted as the SST estimate for that grid location, not as a direct temperature measurement at the requested coordinates. If a time series is required, retain the nearest index and filter it for all available years:
+
+```{r oisst-time-series, echo=TRUE, eval=FALSE}
+#| code-fold: false
+nearest_location <- oisst_month %>%
+  dplyr::slice(nearest_index)
+
+nearest_geometry <- sf::st_geometry(nearest_location)
+location_series <- oisst_month[
+  sf::st_equals(oisst_month, nearest_geometry, sparse = FALSE)[, 1],
+]
+```
+
+### Spatial summaries
+
+A regional mean or median can summarize the field for a selected period:
+
+```{r oisst-summary, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oisst_month %>%
+  sf::st_drop_geometry() %>%
+  dplyr::filter(year == 2023, month %in% c(6, 7, 8)) %>%
+  dplyr::group_by(month) %>%
+  dplyr::summarise(
+    mean_sst = mean(sst, na.rm = TRUE),
+    median_sst = median(sst, na.rm = TRUE),
+    sd_sst = sd(sst, na.rm = TRUE)
+  )
+```
+
+The mean summarizes the regular grid within the BC EEZ and should not be treated as an area-weighted result unless the grid-cell area is incorporated into the calculation.
+
+## Climatologies and Anomalies
+
+The `pacea` package includes `calc_clim()` and `calc_anom()` helpers for spatial OISST data. By default, climatologies are calculated over 1991–2020 and anomalies can be returned for a selected time period or set of years.
+
+```{r oisst-climatology, echo=TRUE, eval=FALSE}
+#| code-fold: false
+monthly_climatology <- calc_clim(
+  oisst_month,
+  clim_years = 1991:2020,
+  clim_time = "month",
+  time_period_return = "all"
+)
+
+monthly_anomalies <- calc_anom(
+  oisst_month,
+  clim_years = 1991:2020,
+  clim_time = "month",
+  time_period_return = c(6, 7, 8),
+  years_return = c(1982, 1998, 2023)
+)
+
+plot(monthly_anomalies)
+```
+
+An anomaly is the deviation from a reference climatology and therefore depends on the chosen baseline years. Analysts should state the baseline explicitly and avoid comparing anomalies produced against different reference periods.
+
+## Relevance to Research and Stock Assessments
+
+OISST fields can support:
+
+* habitat and species-distribution analyses based on absolute temperature or thermal anomalies;
+* identification of marine heatwaves and unusually warm or cool seasons;
+* environmental covariates in recruitment, growth, survival, and distribution models;
+* spatial summaries aligned with survey strata, fishing areas, or stock-management regions;
+* detection of seasonal warming or cooling and comparison with longer-term climate variability; and
+* comparison of regional SST conditions with climate indices such as the PDO and ONI.
+
+Because spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation. SST is also a physical correlate rather than a mechanistic explanation, so ecological relationships should be assessed with competing processes and appropriate out-of-sample validation.
+
+## Data Interpretation and Caveats
+
+* OISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.
+* The pacea objects cover the British Columbia EEZ rather than the complete global OISST domain.
+* Grid-cell points should not be interpreted as point observations with locations independent of the original $0.25^\circ$ grid.
+* The latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.
+* OISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields [@huang2021].
+* Interannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.
+* Large map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.
+
+## Get the Data
+
+```{r get-data-oisst, echo=TRUE, eval=FALSE}
+library(pacea)
+
+oisst_month
+oisst_7day
+```
+
+Both objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.
+
+## References {.unnumbered}
