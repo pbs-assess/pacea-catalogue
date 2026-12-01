@@ -1038,5 +1038,157 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/_ecological-indicators.html",
+    "href": "chapters/ecological-indicators/_ecological-indicators.html",
+    "title": "Ecological Indicators",
+    "section": "",
+    "text": "This section is reserved for ecological indicators provided by pacea.\nComing soon!",
+    "crumbs": [
+      "Ecological Indicators"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/_spatial-data.html",
+    "href": "chapters/spatial-data/_spatial-data.html",
+    "title": "Spatial Data",
+    "section": "",
+    "text": "This section contains spatial data and mapping resources provided by pacea.\n\n\nObject\nDescription\n\n\n\noisst_month\nMonthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\noisst_7day\n7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid",
+    "crumbs": [
+      "Spatial Data"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html",
+    "href": "chapters/spatial-data/oisst.html",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "",
+    "text": "11.1 Introduction\nData Type: Monthly and 7-day gridded sea-surface-temperature fields\nSpatial Scope: British Columbia Exclusive Economic Zone, \\(0.25^\\circ \\times 0.25^\\circ\\) grid\nDuration: September 1981 to the current previous month\nSource: NOAA Optimum Interpolation Sea Surface Temperature (OISST) v2.1\nVignettes: OISST vignette\nThe Optimal Interpolation Sea Surface Temperature (OISST) dataset from NOAA provides gap-filled, spatially complete estimates of sea-surface temperature (SST) on a regular grid (Reynolds et al. 2007). It combines observations from several observing platforms, including satellites, ships, buoys, and profiling floats. Satellite and ship observations are bias-adjusted relative to buoy observations to compensate for platform differences and sensor biases. The resulting field is a modelled, spatially complete data product rather than a direct set of in-situ measurements.\nThe gridded fields are especially useful for mapping seasonal and long-term SST patterns, identifying warm or cool anomalies, and supplying environmental covariates to ecosystem models and stock-assessment analyses. Because the data describe absolute water temperature, values can be compared directly with a chosen climatological baseline or converted to anomalies.\nVersion 2.1 improves consistency and data-quality treatment compared with earlier OISST analyses (Huang et al. 2021).\nThe pacea package distributes two temporal resolutions of these gridded data:\nBoth objects are simple features (sf) data frames masked to the British Columbia Exclusive Economic Zone (EEZ). The original NOAA product is global and uses a \\(0.25^\\circ\\) grid, whereas the pacea objects retain grid-cell-centroid points for this regional domain. The WGS 84 geographic coordinate system is stored with both objects as EPSG:4326.\nFor more details on either object, consult the pacea help files:\n?pacea::oisst_month\n?pacea::oisst_7day",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#introduction",
+    "href": "chapters/spatial-data/oisst.html#introduction",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "",
+    "text": "oisst_month contains monthly mean SST.\n\noisst_7day contains 7-day mean SST.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#data-structure",
+    "href": "chapters/spatial-data/oisst.html#data-structure",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.2 Data Structure",
+    "text": "11.2 Data Structure\nBoth objects contain a row for each grid-cell-centroid location and time period. The geometry column stores WGS 84 point locations. The records within the British Columbia EEZ are restricted to approximately \\(46.625^\\circ\\) N–\\(54.625^\\circ\\) N and \\(138.625^\\circ\\) W–\\(123.125^\\circ\\) W.\n\nnames(oisst_month)\nclass(oisst_month)\nsf::st_crs(oisst_month)\nhead(oisst_month)\n\nnames(oisst_7day)\nclass(oisst_7day)\nsf::st_crs(oisst_7day)\nhead(oisst_7day)\n\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nCalendar year of the estimate\nYear\n\n\nmonth\nCalendar month in oisst_month\n\n1–12\n\n\nweek\nCalendar week in oisst_7day\n\n1–53\n\n\nsst\nMean sea-surface temperature\n°C\n\n\nsst_sd\nStandard deviation of the SST estimate within the aggregation period\n°C\n\n\nsst_n\nNumber of source samples contributing to the estimate\nCount\n\n\nstart_date\nFirst date included in the temporal mean\nDate\n\n\nend_date\nLast date included in the temporal mean\nDate\n\n\ngeometry\nGrid-cell-centroid point location in WGS 84\nEPSG:4326\n\n\n\nsst_sd and sst_n describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#view-data",
+    "href": "chapters/spatial-data/oisst.html#view-data",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.2 View Data",
+    "text": "11.2 View Data\n\n11.2.1 Monthly SST\nThe pacea plot method selects a month and year, overlays the British Columbia coastline and EEZ, and draws the grid-centroid values as temperature tiles. The example below displays the most recent complete monthly field currently held by the package.\n\nShow codeplot(oisst_month,\n  months.plot = monthly_latest_month,\n  years.plot = monthly_latest_year,\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n\n\n\n\nFigure 11.1: Most recent monthly OISST field in pacea.\n\n\n\n\nMultiple months or years can be placed side by side for comparison:\n\nplot(oisst_month,\n  months.plot = c(\"June\", \"July\", \"August\"),\n  years.plot = c(1982, 1997, 2023),\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n11.2.2 7-day SST\nThe 7-day object provides finer temporal resolution and can be useful for examining short-lived warm events, rapid seasonal transitions, or environmental conditions around survey dates.\n\nShow codeplot(oisst_7day,\n  weeks.plot = weekly_latest_week,\n  years.plot = weekly_latest_year,\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n\n\n\n\nFigure 11.2: Most recent 7-day OISST field in pacea.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#working-with-the-spatial-data",
+    "href": "chapters/spatial-data/oisst.html#working-with-the-spatial-data",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.3 Working with the Spatial Data",
+    "text": "11.3 Working with the Spatial Data\n\n11.3.1 Subsetting a month or week\nThe regular sf data frame structure allows either object to be subset by year and time period:\n\n# One month\nsummer_2023 &lt;- oisst_month %&gt;%\n  dplyr::filter(year == 2023, month %in% c(6, 7, 8))\n\n# One or more weekly fields\nsummer_weeks_2023 &lt;- oisst_7day %&gt;%\n  dplyr::filter(year == 2023, week %in% c(23, 26, 30, 34))\n\n\n11.3.2 Extracting conditions near a location\nFor a point or survey location, coordinates can be matched to the nearest grid-centroid point. This approach is often preferable to accidentally selecting a single rectangular polygon or coarse model grid point.\n\nlocation &lt;- sf::st_as_sf(\n  data.frame(longitude = -126.0, latitude = 50.2),\n  coords = c(\"longitude\", \"latitude\"),\n  crs = 4326\n)\n\nnearest_index &lt;- sf::st_nearest_feature(location, oisst_month)\nnearest_record &lt;- oisst_month[nearest_index, ]\nnearest_record\n\nThe nearest point should be interpreted as the SST estimate for that grid location, not as a direct temperature measurement at the requested coordinates. If a time series is required, retain the nearest index and filter it for all available years:\n\nnearest_location &lt;- oisst_month %&gt;%\n  dplyr::slice(nearest_index)\n\nnearest_geometry &lt;- sf::st_geometry(nearest_location)\nlocation_series &lt;- oisst_month[\n  sf::st_equals(oisst_month, nearest_geometry, sparse = FALSE)[, 1],\n]\n\n\n11.3.3 Spatial summaries\nA regional mean or median can summarize the field for a selected period:\n\noisst_month %&gt;%\n  sf::st_drop_geometry() %&gt;%\n  dplyr::filter(year == 2023, month %in% c(6, 7, 8)) %&gt;%\n  dplyr::group_by(month) %&gt;%\n  dplyr::summarise(\n    mean_sst = mean(sst, na.rm = TRUE),\n    median_sst = median(sst, na.rm = TRUE),\n    sd_sst = sd(sst, na.rm = TRUE)\n  )\n\nThe mean summarizes the regular grid within the BC EEZ and should not be treated as an area-weighted result unless the grid-cell area is incorporated into the calculation.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#climatologies-and-anomalies",
+    "href": "chapters/spatial-data/oisst.html#climatologies-and-anomalies",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.4 Climatologies and Anomalies",
+    "text": "11.4 Climatologies and Anomalies\nThe pacea package includes calc_clim() and calc_anom() helpers for spatial OISST data. By default, climatologies are calculated over 1991–2020 and anomalies can be returned for a selected time period or set of years.\n\nmonthly_climatology &lt;- calc_clim(\n  oisst_month,\n  clim_years = 1991:2020,\n  clim_time = \"month\",\n  time_period_return = \"all\"\n)\n\nmonthly_anomalies &lt;- calc_anom(\n  oisst_month,\n  clim_years = 1991:2020,\n  clim_time = \"month\",\n  time_period_return = c(6, 7, 8),\n  years_return = c(1982, 1998, 2023)\n)\n\nplot(monthly_anomalies)\n\nAn anomaly is the deviation from a reference climatology and therefore depends on the chosen baseline years. Analysts should state the baseline explicitly and avoid comparing anomalies produced against different reference periods.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/spatial-data/oisst.html#relevance-to-research-and-stock-assessments",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.6 Relevance to Research and Stock Assessments",
+    "text": "11.6 Relevance to Research and Stock Assessments\nOISST fields can support:\n\nhabitat and species-distribution analyses based on absolute temperature or thermal anomalies;\nidentification of marine heatwaves and unusually warm or cool seasons;\nenvironmental covariates in recruitment, growth, survival, and distribution models;\nspatial summaries aligned with survey strata, fishing areas, or stock-management regions;\ndetection of seasonal warming or cooling and comparison with longer-term climate variability; and\ncomparison of regional SST conditions with climate indices such as the PDO and ONI.\n\nBecause spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#data-interpretation-and-caveats",
+    "href": "chapters/spatial-data/oisst.html#data-interpretation-and-caveats",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.7 Data Interpretation and Caveats",
+    "text": "11.7 Data Interpretation and Caveats\n\nOISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.\nThe latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.\nOISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields (Huang et al. 2021).\nInterannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.\nLarge map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#get-the-data",
+    "href": "chapters/spatial-data/oisst.html#get-the-data",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.9 Get the Data",
+    "text": "11.9 Get the Data\n\nShow codelibrary(pacea)\n\noisst_month\noisst_7day\n\n\nBoth objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#references",
+    "href": "chapters/spatial-data/oisst.html#references",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#variable-definitions",
+    "href": "chapters/spatial-data/oisst.html#variable-definitions",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.8 Variable Definitions",
+    "text": "11.8 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nCalendar year of the estimate\nYear\n\n\nmonth\nCalendar month in oisst_month\n\n1–12\n\n\nweek\nCalendar week in oisst_7day\n\n1–53\n\n\nsst\nMean sea-surface temperature\n°C\n\n\nsst_sd\nStandard deviation of the SST estimate within the aggregation period\n°C\n\n\nsst_n\nNumber of source samples contributing to the estimate\nCount\n\n\nstart_date\nFirst date included in the temporal mean\nDate\n\n\nend_date\nLast date included in the temporal mean\nDate\n\n\ngeometry\nGrid-cell-centroid point location in WGS 84; 925 grid cells\nEPSG:4326\n\n\n\nsst_sd and sst_n describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/spatial-data/oisst.html#summary-and-trends",
+    "href": "chapters/spatial-data/oisst.html#summary-and-trends",
+    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
+    "section": "\n11.5 Summary and trends",
+    "text": "11.5 Summary and trends",
+    "crumbs": [
+      "Spatial Data",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
   }
 ]
