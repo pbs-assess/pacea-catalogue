@@ -22,6 +22,15 @@ pre code {
   height: auto;
 }
 
+/* Main content and text styling -------------------- */
+/* Horizontal line under chapter titles */
+header#title-block-header {
+  border-bottom: 1.5px solid #E8B49A;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Left side bar styling -------------------- */
 /* 1. Top-level items (Index, Ecological Indicators, Spatial Data) AND the Climate Indices Part heading */
 #quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item > .sidebar-item-container .sidebar-item-text {
   font-size: 1.1rem;
