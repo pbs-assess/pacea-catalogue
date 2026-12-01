@@ -1,10 +1,12 @@
-## Pacific Decadal Oscillation (PDO)
+# Pacific Decadal Oscillation (PDO)
 
 ```{r setup-pdo, include=FALSE}
 library(pacea)
 library(dplyr)
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
-metadata <- pacea_indices %>% filter(Object == "pdo") %>% slice(1)
+metadata <- pacea_indices %>%
+    filter(Object == "pdo") %>%
+    slice(1)
 index_data <- pdo
 value_column <- if ("anomaly" %in% names(index_data)) "anomaly" else "value"
 values <- index_data[[value_column]]
@@ -27,21 +29,50 @@ overall_trend_direction <- trend_direction(overall_slope)
 
 **Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** Adapted from the University of Washington PDO page
+**Source:** [NOAA National Centers for Environmental Information (NCEI PDO Monitoring)](https://www.ncei.noaa.gov/access/monitoring/pdo/)
 
-**Contact:** pacea maintainers
+**Vignettes:** [Climate and oceanographic indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
-### Introduction
+## Introduction
 
-The Pacific Decadal Oscillation (PDO) is a long-lived pattern of Pacific climate variability similar to El Niño–Southern Oscillation in spatial pattern but different in duration and behavior. PDO events can persist for 20–30 years. Major changes in northeast Pacific marine ecosystems have been correlated with PDO phase changes.
+The Pacific Decadal Oscillation (`PDO`) is a recurring, long-lived El Niño-like pattern of ocean-atmosphere climate variability centered over the North Pacific basin (poleward of $20^\circ\text{N}$) [@mantua1997]. Coined by fisheries scientist Steven Hare while investigating salmon production cycles, the `PDO` tracks multi-decadal shifts in sea surface temperature (SST) anomalies that strongly influence coastal weather and marine ecosystems from Alaska to California [@mantua1997].
 
-### View Data
+### Physical Characteristics and Phase Spatial Patterns
+While the `PDO` shares spatial climate fingerprints with the El Niño–Southern Oscillation (ENSO), it differs substantially in its temporal persistence (20–30 years per regime versus 6–18 months for ENSO) and its primary expression in the North Pacific and North American sector rather than the tropics [@mantua1997]. Spectral analyses indicate dominant `PDO` periodicities at 15–25 years and 50–70 years [@minobe1997].
 
-```{r plot-pdo, fig.cap="Pacific Decadal Oscillation monthly anomaly.", echo=TRUE}
+The `PDO` oscillates between two primary phases:
+
+*   **Positive ("Warm") Phase:** Characterized by cooler-than-normal SSTs in the central North Pacific (north of Hawaii) and warmer-than-normal SSTs along the western coast of North America.
+*   **Negative ("Cool") Phase:** Displays the inverse spatial pattern, with anomalously warm waters in the central North Pacific and cooler-than-normal waters along the North American west coast.
+
+### Historical Regimes and Ecosystem Impacts
+Over the instrumental record—and extending back to 1661 via Baja California tree-ring reconstructions [@biondi2001]—the `PDO` has undergone distinct polarity reversals (notably around 1925, 1947, and 1977) [@mantua1997; @hare2000]:
+
+*   **Cool Regimes (e.g., 1890–1924, 1947–1976):** Associated with enhanced coastal biological productivity off the contiguous U.S. west coast and reduced productivity in Alaska.
+*   **Warm Regimes (e.g., 1925–1946, 1977–mid-1990s):** Associated with enhanced marine productivity in Alaska and inhibited productivity further south along the U.S. coast.
+
+### Calculation of index
+In `pacea`, the monthly `pdo` time series is sourced from NOAA's National Centers for Environmental Information ([NCEI PDO Monitoring](https://www.ncei.noaa.gov/access/monitoring/pdo/)):
+
+*   **Methodology:** Derived from NOAA's Extended Reconstructed Sea Surface Temperature dataset (ERSST v5) by regressing North Pacific SST anomalies against the original @mantua1997 `PDO` index over their overlap period to generate a spatial regression map, onto which the ERSST anomalies are projected.
+
+For more details see pacea help file in R:
+
+```{r help-pdo, echo=TRUE}
+#| code-fold: false
+?pdo
+```
+
+## View Data
+
+```{r}
+#| label: fig-pdo
+#| fig.cap: "Pacific Decadal Oscillation monthly anomaly."
+#| echo: true
 plot(pdo)
 ```
 
-### Summary and Trends
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
 
@@ -49,15 +80,15 @@ The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The r
 |:--|:--|:--|
 | Most Recent Value | `r round(recent_value, 3)` | Latest available `r value_column` value |
 | Recent Trend | `r recent_trend_direction` | Linear trend over the latest 10-year period |
-| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+<!--| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |-->
 
-### Relevance to Research and Stock Assessments
+## Relevance to Research and Stock Assessments
 
-PDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.
+`PDO` phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -65,15 +96,15 @@ PDO phase changes are associated with broad shifts in Northeast Pacific marine p
 | `month` | Month number, 1–12 | Month |
 | `anomaly` | Leading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies | Standardized anomaly |
 
-### Additional Data
+## Additional Data
 
-The complete PDO object is distributed with pacea and can be viewed or exported directly from R.
+The complete `PDO` object is distributed with pacea and can be viewed or exported directly from R.
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-pdo, echo=TRUE, eval=FALSE}
 library(pacea)
 pdo
-plot(pdo)
-help("pdo", package = "pacea")
 ```
+
+## References {.unnumbered}

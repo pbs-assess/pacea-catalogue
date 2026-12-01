@@ -1,8 +1,8 @@
 {
-  "hash": "6bb1399895a35c4820f01226c7bed0be",
+  "hash": "283336758acd1af9ad4fba42408df465",
   "result": {
     "engine": "knitr",
-    "markdown": "# Spatial Data\n\nThis section is reserved for spatial data and mapping resources provided by pacea.\n\n## Placeholder\n\nSpatial data content has not yet been added. This page provides a placeholder in the catalogue structure.\n",
+    "markdown": "# Spatial Data {.unnumbered}\n\nThis section is reserved for spatial data and mapping resources provided by pacea.\n\nComing soon!",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"

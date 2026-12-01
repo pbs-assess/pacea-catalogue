@@ -1,15 +1,23 @@
-## North Pacific Bifurcation Index (BI)
+# North Pacific Bifurcation Index (BI)
 
 ```{r setup-bi, include=FALSE}
-library(pacea); library(dplyr)
-knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
-metadata <- pacea_indices %>% filter(Object=="bi") %>% slice(1)
-index_data <- bi; value_column <- "anomaly_2024"; values <- index_data[[value_column]]
-recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
-highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
-recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
-trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
-recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+metadata <- pacea_indices %>%
+    filter(Object == "bi") %>%
+    slice(1)
+index_data <- bi
+value_column <- "anomaly_2024"
+values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year) - 10, ]
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error = function(e) NA))
+overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
 **Data Type:** Annual tabular ocean circulation index
@@ -18,21 +26,47 @@ recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_
 
 **Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** Malick et al. (2017)
+**Source:** [Malick's GitHub repository](https://github.com/michaelmalick/bifurcation-index/blob/main/share/bifurcation_index.csv) 
 
-**Contact:** pacea maintainers
+**Vignettes:** [Climate and oceanographic indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
-### Introduction
+## Introduction
 
-The North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.
+The North Pacific Current Bifurcation Index (`BI`) tracks the annual north-south shifts where the eastward North Pacific Current (NPC) splits near Vancouver Island into the Alaska and California Currents [@chelton1982; @cummins2007; @malick2017]. This latitudinal position oscillates between southern Southeast Alaska and Washington, directly shaping regional marine ecosystems and salmon productivity [@cummins2007; @sydeman2011; @malick2017].
 
-### View Data
+### Physical Mechanisms and Ecosystem Impacts
+Driven in part by basin-scale dynamics like the North Pacific Gyre Oscillation (NPGO) [@dilorenzo2008], the bifurcation point dictates subarctic versus subtropical water intrusions and nutrient availability [@sydeman2011; @malick2017]:
 
-```{r plot-bi, fig.cap="North Pacific Bifurcation Index standardized anomaly.", echo=TRUE}
+*   **High `BI` Values (Northward Bifurcation):** Reflect a more northerly split where a greater share of virtual drifters move south, correlating with improved Pacific salmon productivity in British Columbia and Washington.
+*   **Low `BI` Values (Southward Bifurcation):** Indicate a more southerly shift in the NPC split and the origin of the California Current System.
+
+### Calculation of the index
+Formulated by @malick2017 to evaluate early-summer conditions for juvenile salmon, the `BI` is computed via the Ocean Surface Current Simulator (OSCURS):
+
+*   **Drifter Simulations:** 215 virtual drifters are released across the Northeast Pacific each February 1 through June 30, with land encounters mapped via a 1 km GHRSST mask.
+*   **Index Formulation:** `value` records the 0–1 proportion of drifters ending south of their starting latitude, from which standardized anomalies are derived.
+
+### Data Versioning in `pacea`
+The `bi` dataset in `pacea` (1967–2024) syncs annually with Michael Malick's [GitHub repository](https://github.com/michaelmalick/bifurcation-index/). Note that updating landmask resolutions introduces minor deviations from the original @malick2017 publication. 
+
+For more details see pacea help file in R:
+
+```{r help-bi, echo=TRUE}
+#| code-fold: false
+?bi
+```
+
+## View Data
+
+<!-- fix plot to match other chapters -->
+```{r}
+#| label: fig-bi
+#| fig-cap: "North Pacific Bifurcation Index standardized anomaly."
+#| echo: true
 plot(bi)
 ```
 
-### Summary and Trends
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
 
@@ -40,32 +74,31 @@ The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The r
 |:--|:--|:--|
 | Most Recent Value | `r round(recent_value, 3)` | Latest available fixed 2024 baseline value |
 | Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
-| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
 
-### Relevance to Research and Stock Assessments
+## Relevance to Research and Stock Assessments
 
-BI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.
+`BI` can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
 | `year` | Release year | Year |
 | `value` | Proportion of drifters ending south | Proportion |
 | `anomaly` | Full time-series standardized anomaly | Standardized anomaly |
-| `anomaly_2024` | Fixed-baseline standardized anomaly | Standardized anomaly |
+| `anomaly_2024` | Fixed-baseline (1967-2024) standardized anomaly | Standardized anomaly |
 
-### Additional Data
+## Additional Data
 
-The complete BI object is distributed with pacea.
+The complete `BI` object is distributed with pacea.
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-bi, echo=TRUE, eval=FALSE}
 library(pacea)
 bi
-plot(bi)
-help("bi", package="pacea")
 ```
+
+## References {.unnumbered}

@@ -1,15 +1,23 @@
-## Multivariate El Niño-Southern Oscillation Index (MEI)
+# Multivariate El Niño-Southern Oscillation Index (MEI)
 
 ```{r setup-mei, include=FALSE}
-library(pacea); library(dplyr)
-knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
-metadata <- pacea_indices %>% filter(Object=="mei") %>% slice(1)
-index_data <- mei; value_column <- "anomaly"; values <- index_data[[value_column]]
-recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
-highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
-recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
-trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
-recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA)); overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+metadata <- pacea_indices %>%
+    filter(Object == "mei") %>%
+    slice(1)
+index_data <- mei
+value_column <- "anomaly"
+values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year) - 10, ]
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error = function(e) NA))
+overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
 **Data Type:** Bi-monthly tabular El Niño–Southern Oscillation index
@@ -18,21 +26,53 @@ recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_
 
 **Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** NOAA Physical Sciences Laboratory
+**Source:** [NOAA PSL MEI.v2](https://www.psl.noaa.gov/enso/mei/)
 
-**Contact:** pacea maintainers
+**Vignettes:** [Climate and oceanographic indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
-### Introduction
+## Introduction
 
-The Multivariate El Niño–Southern Oscillation Index combines sea-level pressure, sea-surface temperature, surface winds, and outgoing longwave radiation.
+The Multivariate El Niño–Southern Oscillation (ENSO) Index (`MEI`, specifically version 2) provides a holistic assessment of ENSO variability by combining both oceanic and atmospheric variables across the tropical Pacific into a single coupled metric [@wolter1993; @wolter2011; @zhang2019]. Unlike single-variable indicators such as the oceanic ONI or the atmospheric SOI, the `MEI` captures the coupled ocean–atmosphere dynamics governing ENSO evolution and its teleconnections to Northeast Pacific climate and marine ecosystems [@wolter1998; @zhang2019].
 
-### View Data
+### Physical Mechanisms and Phase Features
+The `MEI` is computed over the tropical Pacific basin ($30^\circ\text{S}$ to $30^\circ\text{N}$, $100^\circ\text{E}$ to $70^\circ\text{W}$) across 12 overlapping bi-monthly seasons (Dec–Jan, Jan–Feb, ..., Nov–Dec) to account for ENSO seasonality and filter out high-frequency intraseasonal noise [@wolter2011; @zhang2019]. Canonical event thresholds are set at $\pm 0.5$ standard deviations [@zhang2019]:
 
-```{r plot-mei, fig.cap="Multivariate ENSO Index bi-monthly anomaly.", echo=TRUE}
+*   **Positive Phase ($\ge +0.5$, El Niño):** Characterized by anomalously warm sea surface temperatures (SSTs) across the east-central equatorial Pacific, anomalously high sea level pressure (SLP) over Indonesia and the western tropical Pacific paired with low SLP in the eastern Pacific, weakened or reversed easterly trade winds, suppressed tropical convection (positive outgoing longwave radiation, OLR) over Indonesia and the western Pacific, and enhanced convection (negative OLR) over the central Pacific.
+*   **Negative Phase ($\le -0.5$, La Niña):** Exhibits largely opposite anomalies, featuring cooler east-central equatorial SSTs, strengthened easterly trade winds, lower SLP and enhanced convection over the western Pacific/Indonesia, and higher SLP with suppressed convection over the central and eastern tropical Pacific.
+
+### Calculation of the index
+The bi-monthly `MEI` represents the leading combined Empirical Orthogonal Function (EOF) of five standardized variables over the tropical Pacific, referenced to a **1980–2018** climatological base period [@zhang2019]:
+
+1.  Sea level pressure (SLP)
+2.  Sea surface temperature (SST)
+3.  Zonal ($u$) component of surface wind
+4.  Meridional ($v$) component of surface wind
+5.  Outgoing longwave radiation (OLR)
+
+### Data Versioning in `pacea`
+In `pacea`, the `mei` object is sourced from NOAA's Physical Sciences Laboratory ([NOAA PSL MEI.v2](https://www.psl.noaa.gov/enso/mei/)), which updates monthly around the 10th of each month:
+
+*   **Reanalysis Transition and Revisions:** Following the December 2023 recalculation of an upstream input dataset by NOAA PSL (incorporated into `pacea` after December 21, 2023) and the discontinuation of the Japanese Meteorological Agency's JRA-55 reanalysis in January 2024, NOAA transitioned `MEI` production to the JRA-3Q reanalysis ($1.5^\circ \times 1.5^\circ$ resolution, correlated at $r = 0.998$ with JRA-55). As of the March 2026 `pacea` update, only five early values shifted slightly (by $0.01$).
+
+Run `pacea_installed()` to check when your local version of `pacea` was installed.
+
+For more details see pacea help file in R:
+
+```{r help-mei, echo=TRUE}
+#| code-fold: false
+?mei
+```
+
+## View Data
+
+```{r}
+#| label: fig-mei
+#| fig-cap: "Multivariate ENSO Index bi-monthly anomaly."
+#| echo: true
 plot(mei)
 ```
 
-### Summary and Trends
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
 
@@ -40,15 +80,14 @@ The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The r
 |:--|:--|:--|
 | Most Recent Value | `r round(recent_value, 3)` | Latest available value |
 | Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
-| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
 
-### Relevance to Research and Stock Assessments
+## Relevance to Research and Stock Assessments
 
-MEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.
+`MEI` integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -56,15 +95,15 @@ MEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem
 | `month` | Ending month of the two-month period | Month |
 | `anomaly` | MEI anomaly relative to the 1980–2018 reference period | Standardized anomaly |
 
-### Additional Data
+## Additional Data
 
-The complete MEI object is distributed with pacea.
+The complete `MEI` object is distributed with pacea.
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-mei, echo=TRUE, eval=FALSE}
 library(pacea)
 mei
-plot(mei)
-help("mei", package="pacea")
 ```
+
+## References {.unnumbered}

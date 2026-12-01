@@ -8,9 +8,11 @@ book:
   author: "Travis Tai"
   repo-url: https://github.com/MarEcosystemApproaches/pacea-catalogue
   chapters:
+    # Introduction section =========================
     - index.Rmd
 
-    - part: chapters/climate-indices/climate-indices.Rmd
+    # Climate indices section =========================
+    - part: chapters/climate-indices/0climate-indices.Rmd
       chapters:
         - chapters/climate-indices/pdo.Rmd
         - chapters/climate-indices/npi_monthly.Rmd
@@ -22,8 +24,15 @@ book:
         - chapters/climate-indices/soi.Rmd
         - chapters/climate-indices/bi.Rmd
         - chapters/climate-indices/mei.Rmd
-    - part: chapters/ecological-indicators/ecological-indicators.Rmd
-    - part: chapters/spatial-data/spatial-data.Rmd
+
+    # Ecological indicators section =========================
+    - chapters/ecological-indicators/ecological-indicators.Rmd
+
+    # Spatial data section =========================
+    - chapters/spatial-data/spatial-data.Rmd
+
+    # References section =========================
+    - chapters/references.Rmd
 
 bibliography:
   - book.bib
@@ -34,9 +43,15 @@ format:
     theme: cosmo
     css: style.css
     toc: true
+    sidebar:
+      title: "Table of Contents"
     toc-depth: 3
     toc-location: right
+    link-external-newwindow: true
     code-link: true
+    code-fold: true
+    code-summary: "Show code"
+    code-tools: true
 
 execute:
   echo: false

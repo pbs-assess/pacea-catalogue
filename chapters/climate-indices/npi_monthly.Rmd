@@ -1,17 +1,23 @@
-## North Pacific Index (Monthly) (NPI)
+# North Pacific Index (Monthly) (NPI)
 
 ```{r setup-npi-monthly, include=FALSE}
-library(pacea); library(dplyr)
-knitr::opts_chunk$set(echo=FALSE, message=FALSE, warning=FALSE)
-metadata <- pacea_indices %>% filter(Object == "npi_monthly") %>% slice(1)
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+metadata <- pacea_indices %>%
+    filter(Object == "npi_monthly") %>%
+    slice(1)
 index_data <- npi_monthly
-value_column <- "value"; values <- index_data[[value_column]]
-recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
-highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
+value_column <- "value"
+values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
 recent_period <- index_data[index_data$year >= max(index_data$year) - 10, ]
-trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
-recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA))
-overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error = function(e) NA))
+overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
 **Data Type:** Monthly tabular atmospheric index
@@ -20,21 +26,47 @@ overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_co
 
 **Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)
+**Source:** [NCAR Climate Analysis Section](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)
 
-**Contact:** pacea maintainers
+**Vignettes:** [Climate and oceanographic indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
-### Introduction
+## Introduction
 
-The North Pacific Index measures interannual-to-decadal variations in atmospheric circulation across the North Pacific and helps describe the intensity and extent of the Aleutian Low.
+The North Pacific Index (`NPI`) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system [@trenberth1994; @ross2022]. It is defined as the area-weighted sea level pressure over the region $30^\circ\text{N}$ to $65^\circ\text{N}$ and $160^\circ\text{E}$ to $140^\circ\text{W}$ [@trenberth1994].
 
-### View Data
+### Physical Mechanisms and Ocean Coupling
+In the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months [@trenberth1994]. The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.
 
-```{r plot-npi-monthly, fig.cap="Monthly North Pacific Index absolute values.", echo=TRUE}
-plot(npi_monthly, value="value", style="plain", ylab="North Pacific Index (hPa)")
+### Historical Regimes
+Over the modern record, the `NPI` has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low [@ross2022]:
+
+*   **1950–1976:** Generally positive `NPI` values, reflecting a weaker Aleutian Low pressure system [@ross2022].
+*   **1977–2008:** Predominantly negative `NPI` values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift [@ross2022].
+*   **2008–2021:** Mostly positive `NPI` values, indicating a return to weaker Aleutian Low conditions [@ross2022].
+
+### Caclulation of the index and Attribution in `pacea`
+In `pacea`, `NPI` data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section ([NCAR Climate Data Guide](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)) [@hurrell2026] and stored as two objects:
+
+*   `npi_monthly`: Monthly absolute sea level pressure values (in $\text{hPa}$).
+*   `npi_annual`: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following @ross2022).
+
+For more details see pacea help file in R:
+
+```{r help-npi-monthly, echo=TRUE}
+#| code-fold: false
+?npi_monthly
 ```
 
-### Summary and Trends
+## View Data
+
+```{r}
+#| label: fig-npi-monthly
+#| fig-cap: "Monthly North Pacific Index absolute values."
+#| echo: true
+plot(npi_monthly, value = "value", style = "plain", ylab = "North Pacific Index (hPa)")
+```
+
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
 
@@ -42,15 +74,16 @@ The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The r
 |:--|:--|:--|
 | Most Recent Value | `r round(recent_value, 3)` | Latest available value |
 | Recent Trend | `r recent_trend_direction` | Linear trend over the latest 10-year period |
-| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
+<!--| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |-->
 
-### Relevance to Research and Stock Assessments
+
+## Relevance to Research and Stock Assessments
 
 The North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -58,15 +91,15 @@ The North Pacific Index describes variability in the Aleutian Low with implicati
 | `month` | Month number, 1–12 | Month |
 | `value` | Area-weighted North Pacific sea-level pressure | hPa |
 
-### Additional Data
+## Additional Data
 
-The complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.
+The complete monthly `NPI` object is distributed with pacea and can be viewed or exported directly from R.
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-npi-monthly, echo=TRUE, eval=FALSE}
 library(pacea)
 npi_monthly
-plot(npi_monthly, value="value", style="plain")
-help("npi_monthly", package="pacea")
 ```
+
+## References {.unnumbered}

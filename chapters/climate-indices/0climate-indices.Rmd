@@ -1,0 +1,39 @@
+# Climate Indices
+
+`pacea` provides climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own help page and uses the built-in `plot()` method.
+
+
+```{r climate-indices-summary, echo=FALSE, message=FALSE, warning=FALSE}
+library(pacea)
+library(dplyr)
+library(knitr)
+
+indices_table <- pacea_indices %>%
+  mutate(
+    Description = case_when(
+      Object == "pdo" ~ "[Pacific Decadal Oscillation (PDO)](pdo.Rmd)",
+      Object == "npi_monthly" ~ "[North Pacific Index (Monthly) (NPI)](npi_monthly.Rmd)",
+      Object == "npi_annual" ~ "[North Pacific Index (Annual) (NPI)](npi_annual.Rmd)",
+      Object == "alpi" ~ "[Aleutian Low Pressure Index (ALPI)](alpi.Rmd)",
+      Object == "oni" ~ "[Oceanic Niño Index (ONI)](oni.Rmd)",
+      Object == "npgo" ~ "[North Pacific Gyre Oscillation (NPGO)](npgo.Rmd)",
+      Object == "ao" ~ "[Arctic Oscillation (AO)](ao.Rmd)",
+      Object == "soi" ~ "[Southern Oscillation Index (SOI)](soi.Rmd)",
+      Object == "bi" ~ "[North Pacific Bifurcation Index (BI)](bi.Rmd)",
+      Object == "mei" ~ "[Multivariate El Niño-Southern Oscillation Index (MEI)](mei.Rmd)",
+      TRUE ~ Object
+    ),
+    Object = paste0("`", Object, "`")
+  ) %>%
+  rename(
+    `pacea object` = Object
+  )
+```
+
+```{r pacea-indices-table, echo=TRUE, message=FALSE, warning=FALSE, eval=FALSE}
+knitr::kable(pacea_indices)
+```
+
+```{r pacea-indices-table-dummy, echo=FALSE, message=FALSE, warning=FALSE}
+knitr::kable(indices_table)
+```

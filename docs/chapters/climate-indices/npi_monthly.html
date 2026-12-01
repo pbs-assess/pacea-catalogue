@@ -58,7 +58,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
@@ -105,7 +124,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><link rel="stylesheet" href="../../style.css">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="../../style.css">
 </head>
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
@@ -114,7 +158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/npi_monthly.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">North Pacific Index (Monthly) (NPI)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/0climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/npi_monthly.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">North Pacific Index (Monthly) (NPI)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -146,7 +190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../chapters/climate-indices/climate-indices.html" class="sidebar-item-text sidebar-link">
+            <a href="../../chapters/climate-indices/0climate-indices.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Climate Indices</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Climate Indices">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -215,14 +259,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Ecological Indicators</span></span>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Spatial Data</span></span>
-  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/ecological-indicators/ecological-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecological Indicators</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/spatial-data/spatial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Data</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
     </ul>
 </div>
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
@@ -231,20 +285,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">2.0.1</span> Introduction</a></li>
-  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">2.0.2</span> View Data</a></li>
-  <li><a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">2.0.3</span> Summary and Trends</a></li>
-  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">2.0.4</span> Relevance to Research and Stock Assessments</a></li>
-  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">2.0.5</span> Variable Definitions</a></li>
-  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">2.0.6</span> Additional Data</a></li>
-  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">2.0.7</span> Get the Data</a></li>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">2.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#physical-mechanisms-and-ocean-coupling" id="toc-physical-mechanisms-and-ocean-coupling" class="nav-link" data-scroll-target="#physical-mechanisms-and-ocean-coupling"><span class="header-section-number">2.1.1</span> Physical Mechanisms and Ocean Coupling</a></li>
+  <li><a href="#historical-regimes" id="toc-historical-regimes" class="nav-link" data-scroll-target="#historical-regimes"><span class="header-section-number">2.1.2</span> Historical Regimes</a></li>
+  <li><a href="#caclulation-of-the-index-and-attribution-in-pacea" id="toc-caclulation-of-the-index-and-attribution-in-pacea" class="nav-link" data-scroll-target="#caclulation-of-the-index-and-attribution-in-pacea"><span class="header-section-number">2.1.3</span> Caclulation of the index and Attribution in <code>pacea</code></a></li>
+  </ul>
+</li>
+  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">2.2</span> View Data</a></li>
+  <li><a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">2.3</span> Summary and Trends</a></li>
+  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">2.4</span> Relevance to Research and Stock Assessments</a></li>
+  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">2.5</span> Variable Definitions</a></li>
+  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">2.6</span> Additional Data</a></li>
+  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">2.7</span> Get the Data</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/npi_monthly.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">North Pacific Index (Monthly) (NPI)</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/0climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/npi_monthly.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">North Pacific Index (Monthly) (NPI)</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">
 <span class="chapter-number">2</span>&nbsp; <span class="chapter-title">North Pacific Index (Monthly) (NPI)</span>
-</h1>
+</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -261,24 +323,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header><p><strong>Data Type:</strong> Monthly tabular atmospheric index</p>
 <p><strong>Spatial Scope:</strong> North Pacific, 30° N–65° N and 160° E–140° W</p>
 <p><strong>Duration:</strong> 1899–2026</p>
-<p><strong>Source:</strong> Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)</p>
-<p><strong>Contact:</strong> pacea maintainers</p>
-<section id="introduction" class="level3" data-number="2.0.1"><h3 data-number="2.0.1" class="anchored" data-anchor-id="introduction">
-<span class="header-section-number">2.0.1</span> Introduction</h3>
-<p>The North Pacific Index measures interannual-to-decadal variations in atmospheric circulation across the North Pacific and helps describe the intensity and extent of the Aleutian Low.</p>
-</section><section id="view-data" class="level3" data-number="2.0.2"><h3 data-number="2.0.2" class="anchored" data-anchor-id="view-data">
-<span class="header-section-number">2.0.2</span> View Data</h3>
+<p><strong>Source:</strong> <a href="https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter">NCAR Climate Analysis Section</a></p>
+<p><strong>Vignettes:</strong> <a href="https://pbs-assess.github.io/pacea/vignettes/indices.html">Climate and oceanographic indices</a></p>
+<section id="introduction" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">2.1</span> Introduction</h2>
+<p>The North Pacific Index (<code>NPI</code>) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system <span class="citation" data-cites="trenberth1994 ross2022">(<a href="#ref-trenberth1994" role="doc-biblioref">Trenberth and Hurrell 1994</a>; <a href="#ref-ross2022" role="doc-biblioref">Ross and Robert 2022</a>)</span>. It is defined as the area-weighted sea level pressure over the region <span class="math inline">\(30^\circ\text{N}\)</span> to <span class="math inline">\(65^\circ\text{N}\)</span> and <span class="math inline">\(160^\circ\text{E}\)</span> to <span class="math inline">\(140^\circ\text{W}\)</span> <span class="citation" data-cites="trenberth1994">(<a href="#ref-trenberth1994" role="doc-biblioref">Trenberth and Hurrell 1994</a>)</span>.</p>
+<section id="physical-mechanisms-and-ocean-coupling" class="level3" data-number="2.1.1"><h3 data-number="2.1.1" class="anchored" data-anchor-id="physical-mechanisms-and-ocean-coupling">
+<span class="header-section-number">2.1.1</span> Physical Mechanisms and Ocean Coupling</h3>
+<p>In the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months <span class="citation" data-cites="trenberth1994">(<a href="#ref-trenberth1994" role="doc-biblioref">Trenberth and Hurrell 1994</a>)</span>. The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.</p>
+</section><section id="historical-regimes" class="level3" data-number="2.1.2"><h3 data-number="2.1.2" class="anchored" data-anchor-id="historical-regimes">
+<span class="header-section-number">2.1.2</span> Historical Regimes</h3>
+<p>Over the modern record, the <code>NPI</code> has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low <span class="citation" data-cites="ross2022">(<a href="#ref-ross2022" role="doc-biblioref">Ross and Robert 2022</a>)</span>:</p>
+<ul>
+<li>
+<strong>1950–1976:</strong> Generally positive <code>NPI</code> values, reflecting a weaker Aleutian Low pressure system <span class="citation" data-cites="ross2022">(<a href="#ref-ross2022" role="doc-biblioref">Ross and Robert 2022</a>)</span>.</li>
+<li>
+<strong>1977–2008:</strong> Predominantly negative <code>NPI</code> values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift <span class="citation" data-cites="ross2022">(<a href="#ref-ross2022" role="doc-biblioref">Ross and Robert 2022</a>)</span>.</li>
+<li>
+<strong>2008–2021:</strong> Mostly positive <code>NPI</code> values, indicating a return to weaker Aleutian Low conditions <span class="citation" data-cites="ross2022">(<a href="#ref-ross2022" role="doc-biblioref">Ross and Robert 2022</a>)</span>.</li>
+</ul></section><section id="caclulation-of-the-index-and-attribution-in-pacea" class="level3" data-number="2.1.3"><h3 data-number="2.1.3" class="anchored" data-anchor-id="caclulation-of-the-index-and-attribution-in-pacea">
+<span class="header-section-number">2.1.3</span> Caclulation of the index and Attribution in <code>pacea</code>
+</h3>
+<p>In <code>pacea</code>, <code>NPI</code> data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (<a href="https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter">NCAR Climate Data Guide</a>) <span class="citation" data-cites="hurrell2026">(<a href="#ref-hurrell2026" role="doc-biblioref">Hurrell et al. 2026</a>)</span> and stored as two objects:</p>
+<ul>
+<li>
+<code>npi_monthly</code>: Monthly absolute sea level pressure values (in <span class="math inline">\(\text{hPa}\)</span>).</li>
+<li>
+<code>npi_annual</code>: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following <span class="citation" data-cites="ross2022">Ross and Robert (<a href="#ref-ross2022" role="doc-biblioref">2022</a>)</span>).</li>
+</ul>
+<p>For more details see pacea help file in R:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_monthly</span>, value<span class="op">=</span><span class="st">"value"</span>, style<span class="op">=</span><span class="st">"plain"</span>, ylab<span class="op">=</span><span class="st">"North Pacific Index (hPa)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="npi_monthly_files/figure-html/plot-npi-monthly-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Monthly North Pacific Index absolute values.</figcaption></figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">?</span><span class="va">npi_monthly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="view-data" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="view-data">
+<span class="header-section-number">2.2</span> View Data</h2>
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_monthly</span>, value <span class="op">=</span> <span class="st">"value"</span>, style <span class="op">=</span> <span class="st">"plain"</span>, ylab <span class="op">=</span> <span class="st">"North Pacific Index (hPa)"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-npi-monthly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-npi-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="npi_monthly_files/figure-html/fig-npi-monthly-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-npi-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Monthly North Pacific Index absolute values.
+</figcaption></figure>
 </div>
 </div>
 </div>
-</section><section id="summary-and-trends" class="level3" data-number="2.0.3"><h3 data-number="2.0.3" class="anchored" data-anchor-id="summary-and-trends">
-<span class="header-section-number">2.0.3</span> Summary and Trends</h3>
+</section><section id="summary-and-trends" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="summary-and-trends">
+<span class="header-section-number">2.3</span> Summary and Trends</h2>
 <p>The most recent value is 1018.9 (2026). The recent trend is <strong>increasing</strong> and the overall trend is <strong>decreasing</strong>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -303,26 +396,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">Linear trend over the latest 10-year period</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Overall Trend</td>
-<td style="text-align: left;">decreasing</td>
-<td style="text-align: left;">Linear trend across the full time series</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Highest Value</td>
 <td style="text-align: left;">1021.53 (1922)</td>
 <td style="text-align: left;">Maximum available value</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Lowest Value</td>
 <td style="text-align: left;">996.44 (1981)</td>
 <td style="text-align: left;">Minimum available value</td>
 </tr>
 </tbody>
-</table></section><section id="relevance-to-research-and-stock-assessments" class="level3" data-number="2.0.4"><h3 data-number="2.0.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
-<span class="header-section-number">2.0.4</span> Relevance to Research and Stock Assessments</h3>
+</table>
+<!--| Overall Trend | decreasing | Linear trend across the full time series |--></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
+<span class="header-section-number">2.4</span> Relevance to Research and Stock Assessments</h2>
 <p>The North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.</p>
-</section><section id="variable-definitions" class="level3" data-number="2.0.5"><h3 data-number="2.0.5" class="anchored" data-anchor-id="variable-definitions">
-<span class="header-section-number">2.0.5</span> Variable Definitions</h3>
+</section><section id="variable-definitions" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="variable-definitions">
+<span class="header-section-number">2.5</span> Variable Definitions</h2>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: left;">Variable</th>
@@ -346,19 +435,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">hPa</td>
 </tr>
 </tbody>
-</table></section><section id="additional-data" class="level3" data-number="2.0.6"><h3 data-number="2.0.6" class="anchored" data-anchor-id="additional-data">
-<span class="header-section-number">2.0.6</span> Additional Data</h3>
-<p>The complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.</p>
-</section><section id="get-the-data" class="level3" data-number="2.0.7"><h3 data-number="2.0.7" class="anchored" data-anchor-id="get-the-data">
-<span class="header-section-number">2.0.7</span> Get the Data</h3>
+</table></section><section id="additional-data" class="level2" data-number="2.6"><h2 data-number="2.6" class="anchored" data-anchor-id="additional-data">
+<span class="header-section-number">2.6</span> Additional Data</h2>
+<p>The complete monthly <code>NPI</code> object is distributed with pacea and can be viewed or exported directly from R.</p>
+</section><section id="get-the-data" class="level2" data-number="2.7"><h2 data-number="2.7" class="anchored" data-anchor-id="get-the-data">
+<span class="header-section-number">2.7</span> Get the Data</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
-<span><span class="va">npi_monthly</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">npi_monthly</span>, value<span class="op">=</span><span class="st">"value"</span>, style<span class="op">=</span><span class="st">"plain"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"npi_monthly"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">npi_monthly</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+</section><section id="references" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
 
 
+<!-- -->
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-hurrell2026" class="csl-entry" role="listitem">
+Hurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. <em>The <span>C</span>limate <span>D</span>ata <span>G</span>uide: <span>N</span>orth <span>P</span>acific (<span>NP</span>) <span>I</span>ndex by <span>T</span>renberth and <span>H</span>urrell; Monthly and Winter</em>. <a href="https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter">https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter</a>.
+</div>
+<div id="ref-ross2022" class="csl-entry" role="listitem">
+Ross, Tetjana, and Marie Robert. 2022. <span>“Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.”</span> In <em>State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021</em>, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.
+</div>
+<div id="ref-trenberth1994" class="csl-entry" role="listitem">
+Trenberth, K. E., and J. W. Hurrell. 1994. <span>“Decadal Atmosphere-Ocean Variations in the <span>P</span>acific.”</span> <em>Climate Dynamics</em> 9: 303–19. <a href="https://doi.org/10.1007/BF00204745">https://doi.org/10.1007/BF00204745</a>.
+</div>
+</div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -430,9 +532,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       });
       clipboardModal.on('success', onCopySuccess);
     }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -447,6 +618,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -843,7 +1020,114 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">North Pacific Index (Annual) (NPI)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
-</nav>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># North Pacific Index (Monthly) (NPI)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup-npi-monthly, include=FALSE}</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">FALSE</span>, <span class="at">message =</span> <span class="cn">FALSE</span>, <span class="at">warning =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> pacea_indices <span class="sc">%&gt;%</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Object <span class="sc">==</span> <span class="st">"npi_monthly"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>index_data <span class="ot">&lt;-</span> npi_monthly</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>value_column <span class="ot">&lt;-</span> <span class="st">"value"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>values <span class="ot">&lt;-</span> index_data[[value_column]]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>recent_row <span class="ot">&lt;-</span> index_data[<span class="fu">nrow</span>(index_data), ]</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>recent_value <span class="ot">&lt;-</span> recent_row[[value_column]]</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>highest_row <span class="ot">&lt;-</span> index_data[<span class="fu">which.max</span>(values), ]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>lowest_row <span class="ot">&lt;-</span> index_data[<span class="fu">which.min</span>(values), ]</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>recent_period <span class="ot">&lt;-</span> index_data[index_data<span class="sc">$</span>year <span class="sc">&gt;=</span> <span class="fu">max</span>(index_data<span class="sc">$</span>year) <span class="sc">-</span> <span class="dv">10</span>, ]</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>trend_direction <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="cf">if</span> (<span class="fu">is.na</span>(x)) <span class="st">"undetermined"</span> <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="st">"increasing"</span> <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&lt;</span> <span class="dv">0</span>) <span class="st">"decreasing"</span> <span class="cf">else</span> <span class="st">"unchanged"</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>recent_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(recent_period[[value_column]] <span class="sc">~</span> recent_period<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Monthly tabular atmospheric index</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** North Pacific, 30° N–65° N and 160° E–140° W</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NCAR Climate Analysis Section</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The North Pacific Index (<span class="in">`NPI`</span>) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system <span class="co">[</span><span class="ot">@trenberth1994; @ross2022</span><span class="co">]</span>. It is defined as the area-weighted sea level pressure over the region $30^\circ\text{N}$ to $65^\circ\text{N}$ and $160^\circ\text{E}$ to $140^\circ\text{W}$ <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>.</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Ocean Coupling</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>In the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>. The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="fu">### Historical Regimes</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>Over the modern record, the <span class="in">`NPI`</span> has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>:</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1950–1976:** Generally positive <span class="in">`NPI`</span> values, reflecting a weaker Aleutian Low pressure system <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1977–2008:** Predominantly negative <span class="in">`NPI`</span> values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**2008–2021:** Mostly positive <span class="in">`NPI`</span> values, indicating a return to weaker Aleutian Low conditions <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Caclulation of the index and Attribution in `pacea`</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, <span class="in">`NPI`</span> data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (<span class="co">[</span><span class="ot">NCAR Climate Data Guide</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span>) <span class="co">[</span><span class="ot">@hurrell2026</span><span class="co">]</span> and stored as two objects:</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_monthly`</span>: Monthly absolute sea level pressure values (in $\text{hPa}$).</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_annual`</span>: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following @ross2022).</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-npi-monthly, echo=TRUE}</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>?npi_monthly</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npi-monthly</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Monthly North Pacific Index absolute values."</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npi_monthly, <span class="at">value =</span> <span class="st">"value"</span>, <span class="at">style =</span> <span class="st">"plain"</span>, <span class="at">ylab =</span> <span class="st">"North Pacific Index (hPa)"</span>)</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Linear trend over the latest 10-year period <span class="pp">|</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!--| Overall Trend | `r overall_trend_direction` | Linear trend across the full time series |--&gt;</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>The North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`value`</span> <span class="pp">|</span> Area-weighted North Pacific sea-level pressure <span class="pp">|</span> hPa <span class="pp">|</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>The complete monthly <span class="in">`NPI`</span> object is distributed with pacea and can be viewed or exported directly from R.</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-npi-monthly, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>npi_monthly</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
 </div> <!-- /content -->
 
 

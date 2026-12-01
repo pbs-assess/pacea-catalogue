@@ -10,11 +10,11 @@
     ]
   },
   {
-    "objectID": "chapters/climate-indices/climate-indices.html",
-    "href": "chapters/climate-indices/climate-indices.html",
+    "objectID": "chapters/climate-indices/0climate-indices.html",
+    "href": "chapters/climate-indices/0climate-indices.html",
     "title": "Climate Indices",
     "section": "",
-    "text": "pacea provides ten climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own page and uses the built-in plot() method.\n\n\n\nClimate indices available in pacea\n\n\n\n\n\n\n\n\n\npacea object\nDescription\nResolution\nStart year\nEnd year\nIndex\n\n\n\npdo\nPacific Decadal Oscillation\nmonthly\n1854\n2026\nPacific Decadal Oscillation (PDO)\n\n\nnpi_monthly\nNorth Pacific Index (monthly)\nmonthly\n1899\n2026\nNorth Pacific Index (Monthly) (NPI)\n\n\nnpi_annual\nNorth Pacific Index (annual)\nannual\n1899\n2026\nNorth Pacific Index (Annual) (NPI)\n\n\nalpi\nAleutian Low Pressure Index\nannual\n1900\n2022\nAleutian Low Pressure Index (ALPI)\n\n\noni\nOceanic Niño Index\nmonthly\n1950\n2026\nOceanic Niño Index (ONI)\n\n\nnpgo\nNorth Pacific Gyre Oscillation\nmonthly\n1950\n2025\nNorth Pacific Gyre Oscillation (NPGO)\n\n\nao\nArctic Oscillation\nmonthly\n1950\n2026\nArctic Oscillation (AO)\n\n\nsoi\nSouthern Oscillation Index\nmonthly\n1951\n2026\nSouthern Oscillation Index (SOI)\n\n\nbi\nNorth Pacific Bifurcation Index\nannual\n1967\n2024\nNorth Pacific Bifurcation Index (BI)\n\n\nmei\nMultivariate El Niño Southern Oscillation Index\nmonthly\n1979\n2026\nMultivariate El Niño-Southern Oscillation Index (MEI)\n\n\n\n\n\nThe index-specific pages document the source, interpretation, variable names, plotting options, and R commands for retrieving the data.",
+    "text": "pacea provides climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own help page and uses the built-in plot() method.\n\nShow codeknitr::kable(pacea_indices)\n\n\n\n\n\n\npacea object\nDescription\nResolution\nStart year\nEnd year\n\n\n\npdo\nPacific Decadal Oscillation (PDO)\nmonthly\n1854\n2026\n\n\nnpi_monthly\nNorth Pacific Index (Monthly) (NPI)\nmonthly\n1899\n2026\n\n\nnpi_annual\nNorth Pacific Index (Annual) (NPI)\nannual\n1899\n2026\n\n\nalpi\nAleutian Low Pressure Index (ALPI)\nannual\n1900\n2022\n\n\noni\nOceanic Niño Index (ONI)\nmonthly\n1950\n2026\n\n\nnpgo\nNorth Pacific Gyre Oscillation (NPGO)\nmonthly\n1950\n2026\n\n\nao\nArctic Oscillation (AO)\nmonthly\n1950\n2026\n\n\nsoi\nSouthern Oscillation Index (SOI)\nmonthly\n1951\n2026\n\n\nbi\nNorth Pacific Bifurcation Index (BI)\nannual\n1967\n2024\n\n\nmei\nMultivariate El Niño-Southern Oscillation Index (MEI)\nmonthly\n1979\n2026",
     "crumbs": [
       "Climate Indices"
     ]
@@ -24,7 +24,95 @@
     "href": "chapters/climate-indices/pdo.html",
     "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular climate index\nSpatial Scope: North Pacific, poleward of 20° N\nDuration: 1854–2026\nSource: Adapted from the University of Washington PDO page\nContact: pacea maintainers\n\n1.0.1 Introduction\nThe Pacific Decadal Oscillation (PDO) is a long-lived pattern of Pacific climate variability similar to El Niño–Southern Oscillation in spatial pattern but different in duration and behavior. PDO events can persist for 20–30 years. Major changes in northeast Pacific marine ecosystems have been correlated with PDO phase changes.\n\n1.0.2 View Data\n\nplot(pdo)\n\n\n\nPacific Decadal Oscillation monthly anomaly.\n\n\n\n\n1.0.3 Summary and Trends\nThe most recent value is -1.75 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-1.75\nLatest available anomaly value\n\n\nRecent Trend\ndecreasing\nLinear trend over the latest 10-year period\n\n\nOverall Trend\ndecreasing\nLinear trend across the full time series\n\n\nHighest Value\n3.84 (1869)\nMaximum available value\n\n\nLowest Value\n-4.21 (2025)\nMinimum available value\n\n\n\n1.0.4 Relevance to Research and Stock Assessments\nPDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.\n\n1.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nLeading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies\nStandardized anomaly\n\n\n\n1.0.6 Additional Data\nThe complete PDO object is distributed with pacea and can be viewed or exported directly from R.\n\n1.0.7 Get the Data\n\nlibrary(pacea)\npdo\nplot(pdo)\nhelp(\"pdo\", package = \"pacea\")",
+    "text": "1.1 Introduction\nData Type: Monthly tabular climate index\nSpatial Scope: North Pacific, poleward of 20° N\nDuration: 1854–2026\nSource: NOAA National Centers for Environmental Information (NCEI PDO Monitoring)\nVignettes: Climate and oceanographic indices\nThe Pacific Decadal Oscillation (PDO) is a recurring, long-lived El Niño-like pattern of ocean-atmosphere climate variability centered over the North Pacific basin (poleward of \\(20^\\circ\\text{N}\\)) (Mantua et al. 1997). Coined by fisheries scientist Steven Hare while investigating salmon production cycles, the PDO tracks multi-decadal shifts in sea surface temperature (SST) anomalies that strongly influence coastal weather and marine ecosystems from Alaska to California (Mantua et al. 1997).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#introduction",
+    "href": "chapters/climate-indices/pdo.html#introduction",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "",
+    "text": "1.1.1 Physical Characteristics and Phase Spatial Patterns\nWhile the PDO shares spatial climate fingerprints with the El Niño–Southern Oscillation (ENSO), it differs substantially in its temporal persistence (20–30 years per regime versus 6–18 months for ENSO) and its primary expression in the North Pacific and North American sector rather than the tropics (Mantua et al. 1997). Spectral analyses indicate dominant PDO periodicities at 15–25 years and 50–70 years (Minobe 1997).\nThe PDO oscillates between two primary phases:\n\n\nPositive (“Warm”) Phase: Characterized by cooler-than-normal SSTs in the central North Pacific (north of Hawaii) and warmer-than-normal SSTs along the western coast of North America.\n\nNegative (“Cool”) Phase: Displays the inverse spatial pattern, with anomalously warm waters in the central North Pacific and cooler-than-normal waters along the North American west coast.\n\n1.1.2 Historical Regimes and Ecosystem Impacts\nOver the instrumental record—and extending back to 1661 via Baja California tree-ring reconstructions (Biondi et al. 2001)—the PDO has undergone distinct polarity reversals (notably around 1925, 1947, and 1977) (Mantua et al. 1997; Hare and Mantua 2000):\n\n\nCool Regimes (e.g., 1890–1924, 1947–1976): Associated with enhanced coastal biological productivity off the contiguous U.S. west coast and reduced productivity in Alaska.\n\nWarm Regimes (e.g., 1925–1946, 1977–mid-1990s): Associated with enhanced marine productivity in Alaska and inhibited productivity further south along the U.S. coast.\n\n1.1.3 Calculation of index\nIn pacea, the monthly pdo time series is sourced from NOAA’s National Centers for Environmental Information (NCEI PDO Monitoring):\n\n\nMethodology: Derived from NOAA’s Extended Reconstructed Sea Surface Temperature dataset (ERSST v5) by regressing North Pacific SST anomalies against the original Mantua et al. (1997) PDO index over their overlap period to generate a spatial regression map, onto which the ERSST anomalies are projected.\n\nFor more details see pacea help file in R:\n\n?pdo",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#view-data",
+    "href": "chapters/climate-indices/pdo.html#view-data",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.2 View Data",
+    "text": "1.2 View Data\n\nShow codeplot(pdo)\n\n\n\n\n\n\nFigure 1.1: Pacific Decadal Oscillation monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#summary-and-trends",
+    "href": "chapters/climate-indices/pdo.html#summary-and-trends",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.3 Summary and Trends",
+    "text": "1.3 Summary and Trends\nThe most recent value is -1.55 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-1.55\nLatest available anomaly value\n\n\nRecent Trend\ndecreasing\nLinear trend over the latest 10-year period\n\n\nHighest Value\n3.84 (1869)\nMaximum available value\n\n\nLowest Value\n-4.21 (2025)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/pdo.html#relevance-to-research-and-stock-assessments",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.4 Relevance to Research and Stock Assessments",
+    "text": "1.4 Relevance to Research and Stock Assessments\nPDO phase changes are associated with broad shifts in Northeast Pacific marine productivity and species distributions. In stock assessments and ecosystem research, the index can provide a basin-scale environmental covariate for recruitment, growth, survival, or ecosystem state analyses, while recognizing that correlations do not establish causation.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#variable-definitions",
+    "href": "chapters/climate-indices/pdo.html#variable-definitions",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.5 Variable Definitions",
+    "text": "1.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nLeading empirical orthogonal function of monthly North Pacific sea-surface-temperature anomalies\nStandardized anomaly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#additional-data",
+    "href": "chapters/climate-indices/pdo.html#additional-data",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.6 Additional Data",
+    "text": "1.6 Additional Data\nThe complete PDO object is distributed with pacea and can be viewed or exported directly from R.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#get-the-data",
+    "href": "chapters/climate-indices/pdo.html#get-the-data",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "\n1.7 Get the Data",
+    "text": "1.7 Get the Data\n\nShow codelibrary(pacea)\npdo",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/pdo.html#references",
+    "href": "chapters/climate-indices/pdo.html#references",
+    "title": "\n1  Pacific Decadal Oscillation (PDO)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pacific Decadal Oscillation (PDO)</span>"
@@ -35,7 +123,95 @@
     "href": "chapters/climate-indices/npi_monthly.html",
     "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular atmospheric index\nSpatial Scope: North Pacific, 30° N–65° N and 160° E–140° W\nDuration: 1899–2026\nSource: Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)\nContact: pacea maintainers\n\n2.0.1 Introduction\nThe North Pacific Index measures interannual-to-decadal variations in atmospheric circulation across the North Pacific and helps describe the intensity and extent of the Aleutian Low.\n\n2.0.2 View Data\n\nplot(npi_monthly, value=\"value\", style=\"plain\", ylab=\"North Pacific Index (hPa)\")\n\n\n\nMonthly North Pacific Index absolute values.\n\n\n\n\n2.0.3 Summary and Trends\nThe most recent value is 1018.9 (2026). The recent trend is increasing and the overall trend is decreasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1018.9\nLatest available value\n\n\nRecent Trend\nincreasing\nLinear trend over the latest 10-year period\n\n\nOverall Trend\ndecreasing\nLinear trend across the full time series\n\n\nHighest Value\n1021.53 (1922)\nMaximum available value\n\n\nLowest Value\n996.44 (1981)\nMinimum available value\n\n\n\n2.0.4 Relevance to Research and Stock Assessments\nThe North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.\n\n2.0.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nvalue\nArea-weighted North Pacific sea-level pressure\nhPa\n\n\n\n2.0.6 Additional Data\nThe complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.\n\n2.0.7 Get the Data\n\nlibrary(pacea)\nnpi_monthly\nplot(npi_monthly, value=\"value\", style=\"plain\")\nhelp(\"npi_monthly\", package=\"pacea\")",
+    "text": "2.1 Introduction\nData Type: Monthly tabular atmospheric index\nSpatial Scope: North Pacific, 30° N–65° N and 160° E–140° W\nDuration: 1899–2026\nSource: NCAR Climate Analysis Section\nVignettes: Climate and oceanographic indices\nThe North Pacific Index (NPI) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system (Trenberth and Hurrell 1994; Ross and Robert 2022). It is defined as the area-weighted sea level pressure over the region \\(30^\\circ\\text{N}\\) to \\(65^\\circ\\text{N}\\) and \\(160^\\circ\\text{E}\\) to \\(140^\\circ\\text{W}\\) (Trenberth and Hurrell 1994).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#introduction",
+    "href": "chapters/climate-indices/npi_monthly.html#introduction",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "",
+    "text": "2.1.1 Physical Mechanisms and Ocean Coupling\nIn the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months (Trenberth and Hurrell 1994). The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.\n\n2.1.2 Historical Regimes\nOver the modern record, the NPI has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low (Ross and Robert 2022):\n\n\n1950–1976: Generally positive NPI values, reflecting a weaker Aleutian Low pressure system (Ross and Robert 2022).\n\n1977–2008: Predominantly negative NPI values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift (Ross and Robert 2022).\n\n2008–2021: Mostly positive NPI values, indicating a return to weaker Aleutian Low conditions (Ross and Robert 2022).\n\n2.1.3 Caclulation of the index and Attribution in pacea\n\nIn pacea, NPI data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (NCAR Climate Data Guide) (Hurrell et al. 2026) and stored as two objects:\n\n\nnpi_monthly: Monthly absolute sea level pressure values (in \\(\\text{hPa}\\)).\n\nnpi_annual: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following Ross and Robert (2022)).\n\nFor more details see pacea help file in R:\n\n?npi_monthly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#view-data",
+    "href": "chapters/climate-indices/npi_monthly.html#view-data",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.2 View Data",
+    "text": "2.2 View Data\n\nShow codeplot(npi_monthly, value = \"value\", style = \"plain\", ylab = \"North Pacific Index (hPa)\")\n\n\n\n\n\n\nFigure 2.1: Monthly North Pacific Index absolute values.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#summary-and-trends",
+    "href": "chapters/climate-indices/npi_monthly.html#summary-and-trends",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.3 Summary and Trends",
+    "text": "2.3 Summary and Trends\nThe most recent value is 1018.9 (2026). The recent trend is increasing and the overall trend is decreasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1018.9\nLatest available value\n\n\nRecent Trend\nincreasing\nLinear trend over the latest 10-year period\n\n\nHighest Value\n1021.53 (1922)\nMaximum available value\n\n\nLowest Value\n996.44 (1981)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/npi_monthly.html#relevance-to-research-and-stock-assessments",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.4 Relevance to Research and Stock Assessments",
+    "text": "2.4 Relevance to Research and Stock Assessments\nThe North Pacific Index describes variability in the Aleutian Low with implications for winds, storm tracks, sea temperatures, and ocean mixing. It supports ecosystem and stock-assessment analyses involving climate forcing and recruitment.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#variable-definitions",
+    "href": "chapters/climate-indices/npi_monthly.html#variable-definitions",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.5 Variable Definitions",
+    "text": "2.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nvalue\nArea-weighted North Pacific sea-level pressure\nhPa",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#additional-data",
+    "href": "chapters/climate-indices/npi_monthly.html#additional-data",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.6 Additional Data",
+    "text": "2.6 Additional Data\nThe complete monthly NPI object is distributed with pacea and can be viewed or exported directly from R.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#get-the-data",
+    "href": "chapters/climate-indices/npi_monthly.html#get-the-data",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "\n2.7 Get the Data",
+    "text": "2.7 Get the Data\n\nShow codelibrary(pacea)\nnpi_monthly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_monthly.html#references",
+    "href": "chapters/climate-indices/npi_monthly.html#references",
+    "title": "\n2  North Pacific Index (Monthly) (NPI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>North Pacific Index (Monthly) (NPI)</span>"
@@ -46,7 +222,95 @@
     "href": "chapters/climate-indices/npi_annual.html",
     "title": "\n3  North Pacific Index (Annual) (NPI)\n",
     "section": "",
-    "text": "Data Type: Annual winter tabular atmospheric index\nSpatial Scope: North Pacific, 30° N–65° N and 160° E–140° W\nDuration: 1899–2026\nSource: Climate Analysis Section, NCAR; Trenberth and Hurrell (1994)\nContact: pacea maintainers\n\n3.0.1 Introduction\nnpi_annual contains annual average winter values calculated from November through March, plus anomalies relative to the 1925–1989 mean.\n\n3.0.2 View Data\n\nplot(npi_annual)\n\n\n\nAnnual North Pacific Index anomaly.\n\n\n\n\nplot(npi_annual, value=\"value\", style=\"plain\", ylab=\"North Pacific Index (hPa)\")\n\n\n\nAnnual North Pacific Index absolute winter values.\n\n\n\n\n3.0.3 Summary and Trends\nThe most recent value is 3.95 (2026). The recent trend is increasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n3.95\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nOverall Trend\ndecreasing\nFull-series linear trend\n\n\nHighest Value\n5.24 (1907)\nMaximum available value\n\n\nLowest Value\n-5.44 (1983)\nMinimum available value\n\n\n\n3.0.4 Relevance to Research and Stock Assessments\nThe annual winter NPI summarizes atmospheric circulation across the North Pacific and may explain variation in winter climate forcing, growth, survival, recruitment, or ecosystem productivity.\n\n3.0.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nAnnual period year\nYear\n\n\nvalue\nAverage winter sea-level pressure, November–March\nhPa\n\n\nanomaly\nWinter value relative to the 1925–1989 mean\nhPa\n\n\n\n3.0.6 Additional Data\nThe complete annual NPI object is distributed with pacea.\n\n3.0.7 Get the Data\n\nlibrary(pacea)\nnpi_annual\nplot(npi_annual)\nhelp(\"npi_annual\", package=\"pacea\")",
+    "text": "3.1 Introduction\nData Type: Annual winter tabular atmospheric index\nSpatial Scope: North Pacific, 30° N–65° N and 160° E–140° W\nDuration: 1899–2026\nSource: NCAR Climate Analysis Section\nVignettes: Climate and oceanographic indices\nThe North Pacific Index (NPI) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system (Trenberth and Hurrell 1994; Ross and Robert 2022). It is defined as the area-weighted sea level pressure over the region \\(30^\\circ\\text{N}\\) to \\(65^\\circ\\text{N}\\) and \\(160^\\circ\\text{E}\\) to \\(140^\\circ\\text{W}\\) (Trenberth and Hurrell 1994).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#introduction",
+    "href": "chapters/climate-indices/npi_annual.html#introduction",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "",
+    "text": "3.1.1 Physical Mechanisms and Ocean Coupling\nIn the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months (Trenberth and Hurrell 1994). The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.\n\n3.1.2 Historical Regimes\nOver the modern record, the NPI has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low (Ross and Robert 2022):\n\n\n1950–1976: Generally positive NPI values, reflecting a weaker Aleutian Low pressure system (Ross and Robert 2022).\n\n1977–2008: Predominantly negative NPI values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift (Ross and Robert 2022).\n\n2008–2021: Mostly positive NPI values, indicating a return to weaker Aleutian Low conditions (Ross and Robert 2022).\n\n3.1.3 Caclulation of the index and Attribution in pacea\n\nIn pacea, NPI data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (NCAR Climate Data Guide) (Hurrell et al. 2026) and stored as two objects:\n\n\nnpi_monthly: Monthly absolute sea level pressure values (in \\(\\text{hPa}\\)).\n\nnpi_annual: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following Ross and Robert (2022)). For more details see pacea help file in R:\n\n\n?npi_annual",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#view-data",
+    "href": "chapters/climate-indices/npi_annual.html#view-data",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.2 View Data",
+    "text": "3.2 View Data\n\nShow codeplot(npi_annual)\n\n\n\n\n\n\nFigure 3.1: Annual North Pacific Index anomaly.\n\n\n\n\n\nShow codeplot(npi_annual, value = \"value\", style = \"plain\", ylab = \"North Pacific Index (hPa)\")\n\n\n\n\n\n\nFigure 3.2: Annual North Pacific Index absolute winter values.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#summary-and-trends",
+    "href": "chapters/climate-indices/npi_annual.html#summary-and-trends",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.3 Summary and Trends",
+    "text": "3.3 Summary and Trends\nThe most recent value is 3.95 (2026). The recent trend is increasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n3.95\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nHighest Value\n5.24 (1907)\nMaximum available value\n\n\nLowest Value\n-5.44 (1983)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/npi_annual.html#relevance-to-research-and-stock-assessments",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.4 Relevance to Research and Stock Assessments",
+    "text": "3.4 Relevance to Research and Stock Assessments\nThe annual winter NPI summarizes atmospheric circulation across the North Pacific and may explain variation in winter climate forcing, growth, survival, recruitment, or ecosystem productivity.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#variable-definitions",
+    "href": "chapters/climate-indices/npi_annual.html#variable-definitions",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.5 Variable Definitions",
+    "text": "3.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nAnnual period year\nYear\n\n\nvalue\nAverage winter sea-level pressure, November–March\nhPa\n\n\nanomaly\nWinter value relative to the 1925–1989 mean\nhPa",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#additional-data",
+    "href": "chapters/climate-indices/npi_annual.html#additional-data",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.6 Additional Data",
+    "text": "3.6 Additional Data\nThe complete annual NPI object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#get-the-data",
+    "href": "chapters/climate-indices/npi_annual.html#get-the-data",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "\n3.7 Get the Data",
+    "text": "3.7 Get the Data\n\nShow codelibrary(pacea)\nnpi_annual",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npi_annual.html#references",
+    "href": "chapters/climate-indices/npi_annual.html#references",
+    "title": "\n3  North Pacific Index (Annual) (NPI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>North Pacific Index (Annual) (NPI)</span>"
@@ -57,7 +321,95 @@
     "href": "chapters/climate-indices/alpi.html",
     "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
     "section": "",
-    "text": "Data Type: Annual tabular atmospheric index\nSpatial Scope: North Pacific\nDuration: 1900–2022\nSource: Fisheries and Oceans Canada; Surry and King (2015)\nContact: pacea maintainers\n\n4.0.1 Introduction\nThe Aleutian Low Pressure Index describes decadal-scale changes in North Pacific climate and ocean conditions. Positive values indicate an Aleutian Low intense relative to the 1950–1997 mean.\n\n4.0.2 View Data\n\nplot(alpi)\n\n\n\nAleutian Low Pressure Index anomaly.\n\n\n\n\n4.0.3 Summary and Trends\nThe most recent value is -0.47 (2022). The recent trend is decreasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-0.47\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nOverall Trend\nincreasing\nFull-series linear trend\n\n\nHighest Value\n6.69 (1983)\nMaximum available value\n\n\nLowest Value\n-5.46 (1907)\nMinimum available value\n\n\n\n4.0.4 Relevance to Research and Stock Assessments\nALPI reflects variation in Aleutian Low intensity and position, affecting atmospheric circulation, storm activity, marine productivity, and recruitment analyses.\n\n4.0.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear associated with December–March conditions\nYear\n\n\nanomaly\nArea anomaly relative to the 1950–1997 mean\n\n\\(10^6\\) km²\n\n\n\n4.0.6 Additional Data\nThe complete ALPI object is distributed with pacea.\n\n4.0.7 Get the Data\n\nlibrary(pacea)\nalpi\nplot(alpi)\nhelp(\"alpi\", package=\"pacea\")",
+    "text": "4.1 Introduction\nData Type: Annual tabular atmospheric index\nSpatial Scope: North Pacific\nDuration: 1900–2022\nSource: Canada Open Government Portal\nVignettes: Climate and oceanographic indices\nThe Aleutian Low Pressure Index (ALPI) describes decadal-scale changes in North Pacific climate and ocean conditions (Beamish and Bouillon 1993; Surry and King 2015). Positive values indicate a relatively strong or intense Aleutian Low compared to the 1950–1997 mean (Beamish et al. 1999; Surry and King 2015).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#introduction",
+    "href": "chapters/climate-indices/alpi.html#introduction",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "",
+    "text": "4.1.1 Physical Mechanisms and Atmospheric Circulation\nThe Aleutian Low is a semi-permanent atmospheric pressure system generally centered over the Aleutian Islands that intensifies in winter and weakens in spring (Surry and King 2015). Its size and geographic position strongly influence winter storm intensity and atmospheric circulation off the west coast of North America by governing the waviness of the westerly winds (McFarlane et al. 2000; Surry and King 2015):\n\n\nWeak, northward Aleutian Low: Results in a direct westerly atmospheric flow (westerly winds) across the North Pacific.\n\nStrong, southward Aleutian Low: Produces wavy westerlies that bring southwesterly winds off the coast of North America, driving major shifts in marine productivity and fish recruitment.\n\n4.1.2 Calculation and Methodology\nOriginally developed at the Pacific Biological Station (Fisheries and Oceans Canada) in 1993 (Beamish and Bouillon 1993), it was refined into a winter seasonal anomaly by Beamish et al. (1997), standardized to a fixed reference period by Beamish et al. (1999), and documented with open-source R code by Surry and King (2015), the ALPI is computed as follows:\n\n\nSeasonal Area: Calculated from gridded Northern Hemisphere sea level pressure data (sourced from the National Center for Atmospheric Research, NCAR) as the mean winter area (December–March, assigned to the year of January) in the North Pacific with sea level pressure \\(\\le 100.5\\text{ kPa}\\) (\\(1005\\text{ hPa}\\)).\n\nAnomaly Formulation: Expressed in units of \\(10^6\\text{ km}^2\\) as the annual anomaly relative to the 1950–1997 long-term mean seasonal area (\\(5.524 \\times 10^6\\text{ km}^2\\)).\n\n4.1.3 Data Coverage and Updates in pacea\n\nIn pacea, the alpi object provides the annual time series extending from 1900 to 2022:\n\n\n1900–2015: Generated using the reproducible R methodology documented by Surry and King (2015) (and archived on the Open Government Portal).\n\n2016–2022: Extended by Chris Rooper using the Surry and King (2015) workflow following discussions at the 2024 State of the Pacific Ocean (SOPO) meeting. Ongoing work to fully automate future updates with modernized R spatial packages is tracked in pacea Issue #54.\n\nFor more details see pacea help file in R:\n\n?alpi",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#view-data",
+    "href": "chapters/climate-indices/alpi.html#view-data",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.2 View Data",
+    "text": "4.2 View Data\n\nShow codeplot(alpi)\n\n\n\n\n\n\nFigure 4.1: Aleutian Low Pressure Index anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#summary-and-trends",
+    "href": "chapters/climate-indices/alpi.html#summary-and-trends",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.3 Summary and Trends",
+    "text": "4.3 Summary and Trends\nThe most recent value is -0.47 (2022). The recent trend is decreasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-0.47\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nHighest Value\n6.69 (1983)\nMaximum available value\n\n\nLowest Value\n-5.46 (1907)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/alpi.html#relevance-to-research-and-stock-assessments",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.4 Relevance to Research and Stock Assessments",
+    "text": "4.4 Relevance to Research and Stock Assessments\nALPI reflects variation in Aleutian Low intensity and position, affecting atmospheric circulation, storm activity, marine productivity, and recruitment analyses.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#variable-definitions",
+    "href": "chapters/climate-indices/alpi.html#variable-definitions",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.5 Variable Definitions",
+    "text": "4.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear associated with December–March conditions\nYear\n\n\nanomaly\nArea anomaly relative to the 1950–1997 mean\n\n\\(10^6\\) km²",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#additional-data",
+    "href": "chapters/climate-indices/alpi.html#additional-data",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.6 Additional Data",
+    "text": "4.6 Additional Data\nThe complete ALPI object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#get-the-data",
+    "href": "chapters/climate-indices/alpi.html#get-the-data",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "\n4.7 Get the Data",
+    "text": "4.7 Get the Data\n\nShow codelibrary(pacea)\nalpi",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/alpi.html#references",
+    "href": "chapters/climate-indices/alpi.html#references",
+    "title": "\n4  Aleutian Low Pressure Index (ALPI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aleutian Low Pressure Index (ALPI)</span>"
@@ -68,7 +420,95 @@
     "href": "chapters/climate-indices/oni.html",
     "title": "\n5  Oceanic Niño Index (ONI)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular El Niño–Southern Oscillation index\nSpatial Scope: Niño 3.4 region, 5° N–5° S and 120° W–170° W\nDuration: 1950–2026\nSource: NOAA National Weather Service, Climate Prediction Center\nContact: pacea maintainers\n\n5.0.1 Introduction\nThe Oceanic Niño Index is a three-month running mean of sea-surface-temperature anomalies in the Niño 3.4 region. Recent values may change as NOAA updates observations and baselines.\n\n5.0.2 View Data\n\nplot(oni)\n\n\n\nOceanic Niño Index monthly anomaly.\n\n\n\n\n5.0.3 Summary and Trends\nThe most recent value is 0.98 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n0.98\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nOverall Trend\ndecreasing\nFull-series linear trend\n\n\nHighest Value\n2.75 (2015)\nMaximum available value\n\n\nLowest Value\n-2.03 (1973)\nMinimum available value\n\n\n\n5.0.4 Relevance to Research and Stock Assessments\nONI provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.\n\n5.0.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the three-month mean\nYear\n\n\nmonth\nCentre month of the running mean\nMonth\n\n\nvalue\nAbsolute three-month sea-surface-temperature value\n°C\n\n\nanomaly\nSea-surface-temperature anomaly\n°C\n\n\n\n5.0.6 Additional Data\nThe complete ONI object is distributed with pacea.\n\n5.0.7 Get the Data\n\nlibrary(pacea)\noni\nplot(oni)\nhelp(\"oni\", package=\"pacea\")",
+    "text": "5.1 Introduction\nData Type: Monthly tabular El Niño–Southern Oscillation index\nSpatial Scope: Niño 3.4 region, 5° N–5° S and 120° W–170° W\nDuration: 1950–2026\nSource: NOAA CPC ENSO Monitoring\nVignettes: Climate and oceanographic indices\nThe Oceanic Niño Index (ONI) is NOAA’s primary operational indicator for monitoring the El Niño–Southern Oscillation (ENSO), measuring a 3-month running mean of sea surface temperature (SST) anomalies in the Niño 3.4 region (\\(5^\\circ\\text{N}\\) to \\(5^\\circ\\text{S}\\), \\(120^\\circ\\text{W}\\) to \\(170^\\circ\\text{W}\\)) plotted on the centre month (Trenberth 1997; Barnston et al. 1997; Ross and Robert 2022). Located in the central-to-eastern equatorial Pacific, the Niño 3.4 region captures the coupled ocean–atmosphere heat exchanges that drive tropical convection and trigger planetary-scale atmospheric bridges and coastal Kelvin waves, strongly influencing Northeast Pacific ocean temperatures, stratification, and marine ecosystems (Trenberth 1997; Alexander et al. 2002; Ross and Robert 2022).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#introduction",
+    "href": "chapters/climate-indices/oni.html#introduction",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "",
+    "text": "5.1.1 Event Classification and Thresholds\nThe ONI is derived from NOAA’s Extended Reconstructed Sea Surface Temperature dataset (ERSST v5) (Huang et al. 2017) and classifies equatorial Pacific conditions relative to a \\(\\pm 0.5^\\circ\\text{C}\\) threshold (Barnston et al. 1997; L’Heureux et al. 2013):\n\n\nEl Niño (Warm) Episodes: Defined when the 3-month running mean SST anomaly meets or exceeds \\(+0.5^\\circ\\text{C}\\) for a minimum of five consecutive overlapping seasons.\n\nLa Niña (Cold) Episodes: Defined when the 3-month running mean SST anomaly is at or below \\(-0.5^\\circ\\text{C}\\) for a minimum of five consecutive overlapping seasons.\n\n5.1.2 Shifting 30-Year Climatological Baselines\nTo separate interannual ENSO variability from secular ocean warming and low-frequency decadal SST trends (such as the PDO), NOAA calculates ONI anomalies against centred 30-year base periods that update every five years (L’Heureux et al. 2013; Ross and Robert 2022):\n\n\nHistorical Blocks: Each 5-year period is referenced to a 30-year climatology centred on the first year of that block (e.g., 1950–1955 uses the 1936–1965 average; 1956–1960 uses the 1941–1970 average).\n\nRecent Years and March 2026 Revision: When a centred 30-year block is not yet complete, the most recent available 30-year block is applied. With the completion of 2025 data, the 1995–2025 climatology (centred on 2010) became available and was incorporated into pacea in March 2026, updating all ONI values from 2010 onwards (previously referenced to 1990–2020), while pre-2010 values remain unchanged.\n\n5.1.3 Data Structure and Updates in pacea\n\nIn pacea, the oni object is sourced from NOAA’s National Weather Service Climate Prediction Center (NOAA CPC ENSO Monitoring), using processing code adapted from scripts shared by Chris Rooper:\n\n\nUpdate Cadence: NOAA updates the series on the first Thursday of each month; because ERSST v5 applies a high-frequency filter, values from the most recent two months are preliminary estimates subject to minor revision (Huang et al. 2017).\n\nObject: oni provides the monthly running-mean time series from 1950 to present.\n\nRun pacea_installed() to check when your local version of pacea was installed.\nFor more details see pacea help file in R:\n\n?oni",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#view-data",
+    "href": "chapters/climate-indices/oni.html#view-data",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.2 View Data",
+    "text": "5.2 View Data\n\nShow codeplot(oni)\n\n\n\n\n\n\nFigure 5.1: Oceanic Niño Index monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#summary-and-trends",
+    "href": "chapters/climate-indices/oni.html#summary-and-trends",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.3 Summary and Trends",
+    "text": "5.3 Summary and Trends\nThe most recent value is 2.16 (2026). The recent trend is increasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n2.16\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nHighest Value\n2.59 (2015)\nMaximum available value\n\n\nLowest Value\n-2.04 (1973)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/oni.html#relevance-to-research-and-stock-assessments",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.4 Relevance to Research and Stock Assessments",
+    "text": "5.4 Relevance to Research and Stock Assessments\nONI provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#variable-definitions",
+    "href": "chapters/climate-indices/oni.html#variable-definitions",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.5 Variable Definitions",
+    "text": "5.5 Variable Definitions\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the three-month mean\nYear\n\n\nmonth\nCentre month of the running mean\nMonth\n\n\nvalue\nAbsolute three-month sea-surface-temperature value\n°C\n\n\nanomaly\nSea-surface-temperature anomaly\n°C",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#additional-data",
+    "href": "chapters/climate-indices/oni.html#additional-data",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.6 Additional Data",
+    "text": "5.6 Additional Data\nThe complete ONI object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#get-the-data",
+    "href": "chapters/climate-indices/oni.html#get-the-data",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "\n5.7 Get the Data",
+    "text": "5.7 Get the Data\n\nShow codelibrary(pacea)\noni",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/oni.html#references",
+    "href": "chapters/climate-indices/oni.html#references",
+    "title": "\n5  Oceanic Niño Index (ONI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nAlexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Oceanic Niño Index (ONI)</span>"
@@ -79,7 +519,95 @@
     "href": "chapters/climate-indices/npgo.html",
     "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular ocean climate index\nSpatial Scope: Northeast Pacific, 180° W–100° W and 25° N–62° N\nDuration: 1950–2025\nSource: Di Lorenzo et al. (2008); NPGO project data\nContact: pacea maintainers\n\n6.0.1 Introduction\nThe North Pacific Gyre Oscillation reflects a dominant mode of sea-surface-height variability and is associated with salinity, nutrient, chlorophyll-a, and ecosystem dynamics.\n\n6.0.2 View Data\n\nplot(npgo)\n\n\n\nNorth Pacific Gyre Oscillation monthly anomaly.\n\n\n\n\n6.0.3 Summary and Trends\nThe most recent value is -2.945 (2025). The recent trend is decreasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-2.945\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nOverall Trend\ndecreasing\nFull-series linear trend\n\n\nHighest Value\n2.956 (2001)\nMaximum available value\n\n\nLowest Value\n-3.423 (2019)\nMinimum available value\n\n\n\n6.0.4 Relevance to Research and Stock Assessments\nNPGO variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.\n\n6.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nSea-surface-height anomaly corresponding to NPGO\nStandard deviation units\n\n\n\n6.0.6 Additional Data\nThe complete NPGO object is distributed with pacea.\n\n6.0.7 Get the Data\n\nlibrary(pacea)\npngo\nplot(npgo)\nhelp(\"npgo\", package=\"pacea\")",
+    "text": "6.1 Introduction\nData Type: Monthly tabular ocean climate index\nSpatial Scope: Northeast Pacific, 180° W–100° W and 25° N–62° N\nDuration: 1950–2026\nSource: Emanuele Di Lorenzo’s NPGO project data (NPGO Index)\nVignettes: Climate and oceanographic indices\nThe North Pacific Gyre Oscillation (NPGO) is a climate pattern defined as the second dominant mode (2nd EOF) of sea surface height variability in the Northeast Pacific (Di Lorenzo et al. 2008). It is significantly correlated with decadal fluctuations in salinity, nutrients, and chlorophyll-a across long-term observational programs in the California Current (CalCOFI) and the Gulf of Alaska (Line P) (Di Lorenzo et al. 2008; Di Lorenzo 2009).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#introduction",
+    "href": "chapters/climate-indices/npgo.html#introduction",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "",
+    "text": "6.1.1 Physical Mechanisms and Gyre Circulation\nThe NPGO reflects changes in the intensity of the central and eastern branches of the North Pacific gyre circulations, driven by regional and basin-scale variations in wind-driven upwelling and horizontal advection (Di Lorenzo et al. 2008). Physically, it represents the oceanic expression of the North Pacific Oscillation (NPO), an atmospheric dipole mode whose wind stress curl anomalies excite westward-propagating oceanic Rossby waves that modulate both eastern boundary upwelling and the Kuroshio–Oyashio Extension (Ceballos 2009).\nKey physical and ecological characteristics include:\n\n\nLink to SST Modes: The NPGO closely tracks the second EOF of North Pacific sea surface temperature anomalies—often termed the “Victoria Mode”—making it dynamically distinct from the PDO (which represents the first EOF of SST) (Bond et al. 2003; Di Lorenzo et al. 2008).\n\nLatitudinal Upwelling Modulation: While PDO-related atmospheric forcing strongly modulates coastal upwelling north of \\(38^\\circ\\text{N}\\), NPGO variability dominates upwelling cell dynamics south of \\(38^\\circ\\text{N}\\) along the California Current System (Chhak and Di Lorenzo 2007).\n\nEcosystem and Trophic Impacts: By governing horizontal advection and upwelling-driven nutrient supply, positive NPGO phases enhance nitrate concentrations and primary productivity (chlorophyll-a), propagating bottom-up variability through zooplankton and higher trophic levels, including Pacific salmon survival (Di Lorenzo et al. 2008; Di Lorenzo 2013; Kilduff 2015).\n\n6.1.2 Phase Spatial Patterns\nThe NPGO exhibits a meridional dipole pattern in sea surface height (SSH) anomalies separated near \\(40^\\circ\\text{N}\\) along the path of the North Pacific Current (NPC) (Di Lorenzo et al. 2008; Chhak 2009):\n\n\nPositive Phase: Characterized by negative SSH anomalies north of \\(40^\\circ\\text{N}\\) (in the Gulf of Alaska) and positive SSH anomalies south of \\(40^\\circ\\text{N}\\) (in the Subtropical Gyre). This steeper meridional pressure gradient intensifies the eastward-flowing NPC and simultaneously strengthens both branches at its coastal bifurcation—the northward Alaskan Coastal Current and the southward California Current. Along the California Current System, a positive NPGO drives stronger upwelling-favorable winds and an earlier spring transition (by 1–2 months), elevating surface salinity, nitrate concentrations, and chlorophyll-a productivity across both the California Current and Gulf of Alaska.\n\nNegative Phase: Displays the opposite SSH dipole (positive anomalies north of \\(40^\\circ\\text{N}\\) and negative anomalies to the south), reflecting a weakened NPC and reduced transport in the central and eastern branches of the North Pacific gyres. Reduced coastal upwelling and weaker horizontal advection lead to fresher surface waters, lower nutrient supply, delayed spring upwelling onset, and reduced primary productivity.\n\n6.1.3 Calculation of the index\nIn pacea, the monthly npgo time series is sourced from Emanuele Di Lorenzo’s research portal (NPGO Index):\n\n\nMethodology: Computed as the second empirical orthogonal function (2nd EOF) of sea surface height anomalies over the Northeast Pacific (\\(180^\\circ\\text{W}\\) to \\(110^\\circ\\text{W}\\), \\(25^\\circ\\text{N}\\) to \\(62^\\circ\\text{N}\\)) and expressed in standard deviation units (Di Lorenzo et al. 2008). Values after December 2004 are updated using delayed-time satellite altimetry products (AVISO/Copernicus Marine Service), which accounts for minor numerical differences relative to the original 2008 publication figures.\n\nFor more details see pacea help file in R:\n\n?npgo",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#view-data",
+    "href": "chapters/climate-indices/npgo.html#view-data",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.2 View Data",
+    "text": "6.2 View Data\n\nShow codeplot(npgo)\n\n\n\n\n\n\nFigure 6.1: North Pacific Gyre Oscillation monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#summary-and-trends",
+    "href": "chapters/climate-indices/npgo.html#summary-and-trends",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.3 Summary and Trends",
+    "text": "6.3 Summary and Trends\nThe most recent value is -2.531 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-2.531\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nHighest Value\n2.956 (2001)\nMaximum available value\n\n\nLowest Value\n-3.423 (2019)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/npgo.html#relevance-to-research-and-stock-assessments",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.4 Relevance to Research and Stock Assessments",
+    "text": "6.4 Relevance to Research and Stock Assessments\nNPGO variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#variable-definitions",
+    "href": "chapters/climate-indices/npgo.html#variable-definitions",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.5 Variable Definitions",
+    "text": "6.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nSea-surface-height anomaly corresponding to NPGO\nStandard deviation units",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#additional-data",
+    "href": "chapters/climate-indices/npgo.html#additional-data",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.6 Additional Data",
+    "text": "6.6 Additional Data\nThe complete NPGO object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#get-the-data",
+    "href": "chapters/climate-indices/npgo.html#get-the-data",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "\n6.7 Get the Data",
+    "text": "6.7 Get the Data\n\nShow codelibrary(pacea)\nnpgo",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/npgo.html#references",
+    "href": "chapters/climate-indices/npgo.html#references",
+    "title": "\n6  North Pacific Gyre Oscillation (NPGO)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>North Pacific Gyre Oscillation (NPGO)</span>"
@@ -90,7 +618,95 @@
     "href": "chapters/climate-indices/ao.html",
     "title": "\n7  Arctic Oscillation (AO)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular atmospheric index\nSpatial Scope: Northern Hemisphere, 20° N–90° N\nDuration: 1950–2026\nSource: NOAA Climate Prediction Center\nContact: pacea maintainers\n\n7.0.1 Introduction\nThe Arctic Oscillation describes shifting atmospheric pressure between the Arctic and middle latitudes, influencing jet-stream position and cold-air outbreaks.\n\n7.0.2 View Data\n\nplot(ao)\n\n\n\nArctic Oscillation monthly anomaly.\n\n\n\n\n7.0.3 Summary and Trends\nThe most recent value is 0.66 (2026). The recent trend is increasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n0.66\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nOverall Trend\nincreasing\nFull-series linear trend\n\n\nHighest Value\n3.495 (1993)\nMaximum available value\n\n\nLowest Value\n-4.266 (2010)\nMinimum available value\n\n\n\n7.0.4 Relevance to Research and Stock Assessments\nAO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.\n\n7.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nNormalized 1000 hPa geopotential-height anomaly\nNormalized anomaly\n\n\n\n7.0.6 Additional Data\nThe complete AO object is distributed with pacea.\n\n7.0.7 Get the Data\n\nlibrary(pacea)\nao\nplot(ao)\nhelp(\"ao\", package=\"pacea\")",
+    "text": "7.1 Introduction\nData Type: Monthly tabular atmospheric index\nSpatial Scope: Northern Hemisphere, 20° N–90° N\nDuration: 1950–2026\nSource: NOAA CPC Arctic Oscillation\nVignettes: Climate and oceanographic indices\nThe Arctic Oscillation (AO), also referred to as the Northern Annular Mode (NAM), is a hemispheric-scale atmospheric seesaw characterized by a back-and-forth shifting of atmospheric pressure between the Arctic region and the mid-latitudes of the North Pacific and North Atlantic (Thompson and Wallace 1998, 2001). By governing the latitudinal position and strength of the storm-steering mid-latitude jet stream, the AO strongly influences winter weather extremes and ocean-atmosphere interactions across North America, Europe, and Asia (Thompson and Wallace 2001; Higgins et al. 2002).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#introduction",
+    "href": "chapters/climate-indices/ao.html#introduction",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "",
+    "text": "7.1.1 Phase Spatial Patterns and Jet Stream Dynamics\nThe AO exhibits a ring-like (“annular”) pattern of non-seasonal sea-level pressure anomalies of one sign over the polar cap (north of \\(55^\\circ\\text{N}\\)), balanced by anomalies of the opposite sign centered around \\(37^\\circ\\text{N}\\)–\\(45^\\circ\\text{N}\\) (Thompson and Wallace 1998, 2001):\n\n\nPositive Phase: Characterized by lower-than-average air pressure over the Arctic paired with higher-than-average pressure over the northern Pacific and Atlantic oceans. This steeper meridional pressure gradient strengthens the westerly jet stream and shifts storm tracks northward, keeping frigid Arctic air locked within the polar region and resulting in fewer cold-air outbreaks across mid-latitude North America, Europe, and East Asia (while bringing wetter conditions to Alaska and Scandinavia and drier conditions to the western United States).\n\nNegative Phase: Features higher-than-average air pressure over the Arctic and lower-than-average pressure across the mid-latitudes. The polar jet stream weakens and meanders farther toward the equator, allowing frigid polar air to spill southward into mid-latitude population centers and increasing the frequency of intense coastal storms (such as New England Nor’easters).\n\n7.1.2 Calculation of the index\nIn pacea, the monthly ao time series is sourced from NOAA’s National Weather Service Climate Prediction Center (NOAA CPC Arctic Oscillation)\n\n\nMethodology: Derived by applying Empirical Orthogonal Function (EOF) analysis to year-round monthly mean \\(1000\\text{ hPa}\\) geopotential height anomalies poleward of \\(20^\\circ\\text{N}\\) (weighted by the square root of the cosine of latitude) over the 1979–2000 base period. Monthly height anomalies are projected onto this leading EOF loading pattern and normalized by the standard deviation of the 1979–2000 monthly index.\n\nFor more details see pacea help file in R:\n\n?ao",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#view-data",
+    "href": "chapters/climate-indices/ao.html#view-data",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.2 View Data",
+    "text": "7.2 View Data\n\nShow codeplot(ao)\n\n\n\n\n\n\nFigure 7.1: Arctic Oscillation monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#summary-and-trends",
+    "href": "chapters/climate-indices/ao.html#summary-and-trends",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.3 Summary and Trends",
+    "text": "7.3 Summary and Trends\nThe most recent value is 1.156 (2026). The recent trend is increasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1.156\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nHighest Value\n3.495 (1993)\nMaximum available value\n\n\nLowest Value\n-4.266 (2010)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/ao.html#relevance-to-research-and-stock-assessments",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.4 Relevance to Research and Stock Assessments",
+    "text": "7.4 Relevance to Research and Stock Assessments\nAO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#variable-definitions",
+    "href": "chapters/climate-indices/ao.html#variable-definitions",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.5 Variable Definitions",
+    "text": "7.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nNormalized 1000 hPa geopotential-height anomaly\nNormalized anomaly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#additional-data",
+    "href": "chapters/climate-indices/ao.html#additional-data",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.6 Additional Data",
+    "text": "7.6 Additional Data\nThe complete AO object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#get-the-data",
+    "href": "chapters/climate-indices/ao.html#get-the-data",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "\n7.7 Get the Data",
+    "text": "7.7 Get the Data\n\nShow codelibrary(pacea)\nao",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/ao.html#references",
+    "href": "chapters/climate-indices/ao.html#references",
+    "title": "\n7  Arctic Oscillation (AO)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Arctic Oscillation (AO)</span>"
@@ -101,7 +717,95 @@
     "href": "chapters/climate-indices/soi.html",
     "title": "\n8  Southern Oscillation Index (SOI)\n",
     "section": "",
-    "text": "Data Type: Monthly tabular atmospheric El Niño–Southern Oscillation index\nSpatial Scope: Pacific Ocean atmospheric pressure stations\nDuration: 1951–2026\nSource: pacea climate-index data collection\nContact: pacea maintainers\n\n8.0.1 Introduction\nThe Southern Oscillation Index measures standardized atmospheric pressure differences associated with El Niño–Southern Oscillation. Negative values are associated with El Niño conditions and positive values with La Niña conditions.\n\n8.0.2 View Data\n\nplot(soi)\n\n\n\nSouthern Oscillation Index monthly anomaly.\n\n\n\n\n8.0.3 Summary and Trends\nThe most recent value is -2.4 (2026). The recent trend is increasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-2.4\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nOverall Trend\nincreasing\nFull-series linear trend\n\n\nHighest Value\n4.8 (2010)\nMaximum available value\n\n\nLowest Value\n-6 (1983)\nMinimum available value\n\n\n\n8.0.4 Relevance to Research and Stock Assessments\nSOI is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.\n\n8.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nStandardized Southern Oscillation pressure index\nStandardized anomaly\n\n\n\n8.0.6 Additional Data\nSOI has no standalone pacea help topic. The complete object is distributed with pacea.\n\n8.0.7 Get the Data\n\nlibrary(pacea)\nsoi\nplot(soi)",
+    "text": "8.1 Introduction\nData Type: Monthly tabular atmospheric El Niño–Southern Oscillation index\nSpatial Scope: Pacific Ocean atmospheric pressure stations\nDuration: 1951–2026\nSource: Australian Bureau of Meteorology\nVignettes: Climate and oceanographic indices\nThe Southern Oscillation Index (SOI) measures the standardized difference in surface atmospheric pressure between Tahiti and Darwin, Australia—two primary centers of the Walker Circulation associated with El Niño–Southern Oscillation (ENSO) variability (Troup 1965). Serving as a complementary atmospheric indicator to the oceanic ONI, the SOI helps characterize large-scale climate regimes affecting Northeast Pacific oceanography and marine ecosystems (Australian Bureau of Meteorology 2026).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#introduction",
+    "href": "chapters/climate-indices/soi.html#introduction",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "",
+    "text": "8.1.1 Physical Mechanisms and Phase Impacts\nThe SOI reflects fluctuations in the trade winds across the tropical Pacific, with effects that propagate poleward via atmospheric bridges and coastal Kelvin waves to influence sea surface temperatures (SSTs), upwelling, and nutrient supply along the North American coast (Troup 1965; Australian Bureau of Meteorology 2026):\n\n\nNegative Phase (El Niño): Indicates below-normal air pressure at Tahiti and above-normal pressure at Darwin, reflecting weakened or reversed equatorial trade winds . In the Northeast Pacific, sustained negative SOI values drive anomalous coastal warming from Baja California to the Gulf of Alaska, weaken northwesterly upwelling-favorable winds, deepen the thermocline, and increase upper-ocean stratification—suppressing nutrient delivery to surface waters.\n\nPositive Phase (La Niña): Reflects above-normal pressure at Tahiti and below-normal pressure at Darwin, corresponding to strengthened easterly trade winds. Along the North American west coast, positive SOI conditions deepen the winter mixed layer and strengthen summer coastal upwelling, bringing cold, nitrate-rich waters to the surface that support marine productivity.\n\n8.1.2 Calculation of the index\nUnlike the ONI—which tracks oceanic SST anomalies in the central equatorial Pacific—the SOI is a purely atmospheric metric derived from sea level pressure stations and collected by the Australian Bureau of Meteorology:\n\n\nMethodology: Computed using the Troup method as the standardized anomaly of the mean sea level pressure difference between Tahiti and Darwin (typically expressed as \\(10 \\times \\frac{P_{\\text{diff}} - \\overline{P_{\\text{diff}}}}{\\text{SD}(P_{\\text{diff}})}\\), where \\(P_{\\text{diff}} = P_{\\text{Tahiti}} - P_{\\text{Darwin}}\\)) (Troup 1965; Australian Bureau of Meteorology 2026). Sustained values below \\(-7\\) (or \\(-8\\)) generally indicate El Niño episodes, while sustained values above \\(+7\\) (or \\(+8\\)) indicate La Niña episodes.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#view-data",
+    "href": "chapters/climate-indices/soi.html#view-data",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.2 View Data",
+    "text": "8.2 View Data\n\nShow codeplot(soi)\n\n\n\n\n\n\nFigure 8.1: Southern Oscillation Index monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#summary-and-trends",
+    "href": "chapters/climate-indices/soi.html#summary-and-trends",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.3 Summary and Trends",
+    "text": "8.3 Summary and Trends\nThe most recent value is -3.3 (2026). The recent trend is increasing and the overall trend is increasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n-3.3\nLatest available value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nHighest Value\n4.8 (2010)\nMaximum available value\n\n\nLowest Value\n-6 (1983)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/soi.html#relevance-to-research-and-stock-assessments",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.4 Relevance to Research and Stock Assessments",
+    "text": "8.4 Relevance to Research and Stock Assessments\nSOI is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#variable-definitions",
+    "href": "chapters/climate-indices/soi.html#variable-definitions",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.5 Variable Definitions",
+    "text": "8.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the monthly value\nYear\n\n\nmonth\nMonth number, 1–12\nMonth\n\n\nanomaly\nStandardized Southern Oscillation pressure index\nStandardized anomaly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#additional-data",
+    "href": "chapters/climate-indices/soi.html#additional-data",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.6 Additional Data",
+    "text": "8.6 Additional Data\nSOI has no standalone pacea help topic. The complete object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#get-the-data",
+    "href": "chapters/climate-indices/soi.html#get-the-data",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "\n8.7 Get the Data",
+    "text": "8.7 Get the Data\n\nShow codelibrary(pacea)\nsoi",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/soi.html#references",
+    "href": "chapters/climate-indices/soi.html#references",
+    "title": "\n8  Southern Oscillation Index (SOI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Southern Oscillation Index (SOI)</span>"
@@ -112,7 +816,95 @@
     "href": "chapters/climate-indices/bi.html",
     "title": "\n9  North Pacific Bifurcation Index (BI)\n",
     "section": "",
-    "text": "Data Type: Annual tabular ocean circulation index\nSpatial Scope: North Pacific Current\nDuration: 1967–2024\nSource: Malick et al. (2017)\nContact: pacea maintainers\n\n9.0.1 Introduction\nThe North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.\n\n9.0.2 View Data\n\nplot(bi)\n\n\n\nNorth Pacific Bifurcation Index standardized anomaly.\n\n\n\n\n9.0.3 Summary and Trends\nThe most recent value is 1.249 (2024). The recent trend is increasing and the overall trend is increasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1.249\nLatest available fixed 2024 baseline value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nOverall Trend\nincreasing\nFull-series linear trend\n\n\nHighest Value\n2.232 (2019)\nMaximum available value\n\n\nLowest Value\n-2.262 (1993)\nMinimum available value\n\n\n\n9.0.4 Relevance to Research and Stock Assessments\nBI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.\n\n9.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nRelease year\nYear\n\n\nvalue\nProportion of drifters ending south\nProportion\n\n\nanomaly\nFull time-series standardized anomaly\nStandardized anomaly\n\n\nanomaly_2024\nFixed-baseline standardized anomaly\nStandardized anomaly\n\n\n\n9.0.6 Additional Data\nThe complete BI object is distributed with pacea.\n\n9.0.7 Get the Data\n\nlibrary(pacea)\nbi\nplot(bi)\nhelp(\"bi\", package=\"pacea\")",
+    "text": "9.1 Introduction\nData Type: Annual tabular ocean circulation index\nSpatial Scope: North Pacific Current\nDuration: 1967–2024\nSource: Malick’s GitHub repository\nVignettes: Climate and oceanographic indices\nThe North Pacific Current Bifurcation Index (BI) tracks the annual north-south shifts where the eastward North Pacific Current (NPC) splits near Vancouver Island into the Alaska and California Currents (Chelton and Davis 1982; Cummins and Freeland 2007; Malick et al. 2017). This latitudinal position oscillates between southern Southeast Alaska and Washington, directly shaping regional marine ecosystems and salmon productivity (Cummins and Freeland 2007; Sydeman et al. 2011; Malick et al. 2017).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#introduction",
+    "href": "chapters/climate-indices/bi.html#introduction",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "",
+    "text": "9.1.1 Physical Mechanisms and Ecosystem Impacts\nDriven in part by basin-scale dynamics like the North Pacific Gyre Oscillation (NPGO) (Di Lorenzo et al. 2008), the bifurcation point dictates subarctic versus subtropical water intrusions and nutrient availability (Sydeman et al. 2011; Malick et al. 2017):\n\n\nHigh BI Values (Northward Bifurcation): Reflect a more northerly split where a greater share of virtual drifters move south, correlating with improved Pacific salmon productivity in British Columbia and Washington.\n\nLow BI Values (Southward Bifurcation): Indicate a more southerly shift in the NPC split and the origin of the California Current System.\n\n9.1.2 Calculation of the index\nFormulated by Malick et al. (2017) to evaluate early-summer conditions for juvenile salmon, the BI is computed via the Ocean Surface Current Simulator (OSCURS):\n\n\nDrifter Simulations: 215 virtual drifters are released across the Northeast Pacific each February 1 through June 30, with land encounters mapped via a 1 km GHRSST mask.\n\nIndex Formulation: value records the 0–1 proportion of drifters ending south of their starting latitude, from which standardized anomalies are derived.\n\n9.1.3 Data Versioning in pacea\n\nThe bi dataset in pacea (1967–2024) syncs annually with Michael Malick’s GitHub repository. Note that updating landmask resolutions introduces minor deviations from the original Malick et al. (2017) publication.\nFor more details see pacea help file in R:\n\n?bi",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#view-data",
+    "href": "chapters/climate-indices/bi.html#view-data",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.2 View Data",
+    "text": "9.2 View Data\n\n\nShow codeplot(bi)\n\n\n\n\n\n\nFigure 9.1: North Pacific Bifurcation Index standardized anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#summary-and-trends",
+    "href": "chapters/climate-indices/bi.html#summary-and-trends",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.3 Summary and Trends",
+    "text": "9.3 Summary and Trends\nThe most recent value is 1.249 (2024). The recent trend is increasing and the overall trend is increasing.\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1.249\nLatest available fixed 2024 baseline value\n\n\nRecent Trend\nincreasing\nLatest 10-year linear trend\n\n\nHighest Value\n2.232 (2019)\nMaximum available value\n\n\nLowest Value\n-2.262 (1993)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/bi.html#relevance-to-research-and-stock-assessments",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.4 Relevance to Research and Stock Assessments",
+    "text": "9.4 Relevance to Research and Stock Assessments\nBI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#variable-definitions",
+    "href": "chapters/climate-indices/bi.html#variable-definitions",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.5 Variable Definitions",
+    "text": "9.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nRelease year\nYear\n\n\nvalue\nProportion of drifters ending south\nProportion\n\n\nanomaly\nFull time-series standardized anomaly\nStandardized anomaly\n\n\nanomaly_2024\nFixed-baseline (1967-2024) standardized anomaly\nStandardized anomaly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#additional-data",
+    "href": "chapters/climate-indices/bi.html#additional-data",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.6 Additional Data",
+    "text": "9.6 Additional Data\nThe complete BI object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#get-the-data",
+    "href": "chapters/climate-indices/bi.html#get-the-data",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "\n9.7 Get the Data",
+    "text": "9.7 Get the Data\n\nShow codelibrary(pacea)\nbi",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/bi.html#references",
+    "href": "chapters/climate-indices/bi.html#references",
+    "title": "\n9  North Pacific Bifurcation Index (BI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>North Pacific Bifurcation Index (BI)</span>"
@@ -123,7 +915,95 @@
     "href": "chapters/climate-indices/mei.html",
     "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
     "section": "",
-    "text": "Data Type: Bi-monthly tabular El Niño–Southern Oscillation index\nSpatial Scope: Tropical Pacific and global ENSO fields\nDuration: 1979–2026\nSource: NOAA Physical Sciences Laboratory\nContact: pacea maintainers\n\n10.0.1 Introduction\nThe Multivariate El Niño–Southern Oscillation Index combines sea-level pressure, sea-surface temperature, surface winds, and outgoing longwave radiation.\n\n10.0.2 View Data\n\nplot(mei)\n\n\n\nMultivariate ENSO Index bi-monthly anomaly.\n\n\n\n\n10.0.3 Summary and Trends\nThe most recent value is 1.52 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n1.52\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nOverall Trend\ndecreasing\nFull-series linear trend\n\n\nHighest Value\n2.85 (1983)\nMaximum available value\n\n\nLowest Value\n-2.42 (2010)\nMinimum available value\n\n\n\n10.0.4 Relevance to Research and Stock Assessments\nMEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.\n\n10.0.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the bi-monthly period\nYear\n\n\nmonth\nEnding month of the two-month period\nMonth\n\n\nanomaly\nMEI anomaly relative to the 1980–2018 reference period\nStandardized anomaly\n\n\n\n10.0.6 Additional Data\nThe complete MEI object is distributed with pacea.\n\n10.0.7 Get the Data\n\nlibrary(pacea)\nmei\nplot(mei)\nhelp(\"mei\", package=\"pacea\")",
+    "text": "10.1 Introduction\nData Type: Bi-monthly tabular El Niño–Southern Oscillation index\nSpatial Scope: Tropical Pacific and global ENSO fields\nDuration: 1979–2026\nSource: NOAA PSL MEI.v2\nVignettes: Climate and oceanographic indices\nThe Multivariate El Niño–Southern Oscillation (ENSO) Index (MEI, specifically version 2) provides a holistic assessment of ENSO variability by combining both oceanic and atmospheric variables across the tropical Pacific into a single coupled metric (Wolter and Timlin 1993, 2011; Zhang et al. 2019). Unlike single-variable indicators such as the oceanic ONI or the atmospheric SOI, the MEI captures the coupled ocean–atmosphere dynamics governing ENSO evolution and its teleconnections to Northeast Pacific climate and marine ecosystems (Wolter and Timlin 1998; Zhang et al. 2019).",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#introduction",
+    "href": "chapters/climate-indices/mei.html#introduction",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "",
+    "text": "10.1.1 Physical Mechanisms and Phase Features\nThe MEI is computed over the tropical Pacific basin (\\(30^\\circ\\text{S}\\) to \\(30^\\circ\\text{N}\\), \\(100^\\circ\\text{E}\\) to \\(70^\\circ\\text{W}\\)) across 12 overlapping bi-monthly seasons (Dec–Jan, Jan–Feb, …, Nov–Dec) to account for ENSO seasonality and filter out high-frequency intraseasonal noise (Wolter and Timlin 2011; Zhang et al. 2019). Canonical event thresholds are set at \\(\\pm 0.5\\) standard deviations (Zhang et al. 2019):\n\n\nPositive Phase (\\(\\ge +0.5\\), El Niño): Characterized by anomalously warm sea surface temperatures (SSTs) across the east-central equatorial Pacific, anomalously high sea level pressure (SLP) over Indonesia and the western tropical Pacific paired with low SLP in the eastern Pacific, weakened or reversed easterly trade winds, suppressed tropical convection (positive outgoing longwave radiation, OLR) over Indonesia and the western Pacific, and enhanced convection (negative OLR) over the central Pacific.\n\nNegative Phase (\\(\\le -0.5\\), La Niña): Exhibits largely opposite anomalies, featuring cooler east-central equatorial SSTs, strengthened easterly trade winds, lower SLP and enhanced convection over the western Pacific/Indonesia, and higher SLP with suppressed convection over the central and eastern tropical Pacific.\n\n10.1.2 Calculation of the index\nThe bi-monthly MEI represents the leading combined Empirical Orthogonal Function (EOF) of five standardized variables over the tropical Pacific, referenced to a 1980–2018 climatological base period (Zhang et al. 2019):\n\nSea level pressure (SLP)\nSea surface temperature (SST)\nZonal (\\(u\\)) component of surface wind\nMeridional (\\(v\\)) component of surface wind\nOutgoing longwave radiation (OLR)\n\n10.1.3 Data Versioning in pacea\n\nIn pacea, the mei object is sourced from NOAA’s Physical Sciences Laboratory (NOAA PSL MEI.v2), which updates monthly around the 10th of each month:\n\n\nReanalysis Transition and Revisions: Following the December 2023 recalculation of an upstream input dataset by NOAA PSL (incorporated into pacea after December 21, 2023) and the discontinuation of the Japanese Meteorological Agency’s JRA-55 reanalysis in January 2024, NOAA transitioned MEI production to the JRA-3Q reanalysis (\\(1.5^\\circ \\times 1.5^\\circ\\) resolution, correlated at \\(r = 0.998\\) with JRA-55). As of the March 2026 pacea update, only five early values shifted slightly (by \\(0.01\\)).\n\nRun pacea_installed() to check when your local version of pacea was installed.\nFor more details see pacea help file in R:\n\n?mei",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#view-data",
+    "href": "chapters/climate-indices/mei.html#view-data",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.2 View Data",
+    "text": "10.2 View Data\n\nShow codeplot(mei)\n\n\n\n\n\n\nFigure 10.1: Multivariate ENSO Index bi-monthly anomaly.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#summary-and-trends",
+    "href": "chapters/climate-indices/mei.html#summary-and-trends",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.3 Summary and Trends",
+    "text": "10.3 Summary and Trends\nThe most recent value is 2.37 (2026). The recent trend is decreasing and the overall trend is decreasing.\n\n\nMetric\nValue\nDescription\n\n\n\nMost Recent Value\n2.37\nLatest available value\n\n\nRecent Trend\ndecreasing\nLatest 10-year linear trend\n\n\nHighest Value\n2.85 (1983)\nMaximum available value\n\n\nLowest Value\n-2.42 (2010)\nMinimum available value",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/climate-indices/mei.html#relevance-to-research-and-stock-assessments",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.4 Relevance to Research and Stock Assessments",
+    "text": "10.4 Relevance to Research and Stock Assessments\nMEI integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#variable-definitions",
+    "href": "chapters/climate-indices/mei.html#variable-definitions",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.5 Variable Definitions",
+    "text": "10.5 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the bi-monthly period\nYear\n\n\nmonth\nEnding month of the two-month period\nMonth\n\n\nanomaly\nMEI anomaly relative to the 1980–2018 reference period\nStandardized anomaly",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#additional-data",
+    "href": "chapters/climate-indices/mei.html#additional-data",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.6 Additional Data",
+    "text": "10.6 Additional Data\nThe complete MEI object is distributed with pacea.",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#get-the-data",
+    "href": "chapters/climate-indices/mei.html#get-the-data",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "\n10.7 Get the Data",
+    "text": "10.7 Get the Data\n\nShow codelibrary(pacea)\nmei",
+    "crumbs": [
+      "Climate Indices",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/climate-indices/mei.html#references",
+    "href": "chapters/climate-indices/mei.html#references",
+    "title": "\n10  Multivariate El Niño-Southern Oscillation Index (MEI)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
     "crumbs": [
       "Climate Indices",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Multivariate El Niño-Southern Oscillation Index (MEI)</span>"
@@ -134,7 +1014,7 @@
     "href": "chapters/ecological-indicators/ecological-indicators.html",
     "title": "Ecological Indicators",
     "section": "",
-    "text": "Placeholder\nThis section is reserved for ecological indicators provided by pacea.\nEcological indicator content has not yet been added. This page provides a placeholder in the catalogue structure.",
+    "text": "This section is reserved for ecological indicators provided by pacea.\nComing soon!",
     "crumbs": [
       "Ecological Indicators"
     ]
@@ -144,9 +1024,19 @@
     "href": "chapters/spatial-data/spatial-data.html",
     "title": "Spatial Data",
     "section": "",
-    "text": "Placeholder\nThis section is reserved for spatial data and mapping resources provided by pacea.\nSpatial data content has not yet been added. This page provides a placeholder in the catalogue structure.",
+    "text": "This section is reserved for spatial data and mapping resources provided by pacea.\nComing soon!",
     "crumbs": [
       "Spatial Data"
+    ]
+  },
+  {
+    "objectID": "chapters/references.html",
+    "href": "chapters/references.html",
+    "title": "References",
+    "section": "",
+    "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015b. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. http://yihui.org/knitr/.\n\n\nXie, Yihui. 2015a. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
+    "crumbs": [
+      "References"
     ]
   }
 ]

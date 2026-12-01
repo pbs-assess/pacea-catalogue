@@ -58,7 +58,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
@@ -114,7 +133,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/bi.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">North Pacific Bifurcation Index (BI)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/0climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/bi.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">North Pacific Bifurcation Index (BI)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -146,7 +165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../chapters/climate-indices/climate-indices.html" class="sidebar-item-text sidebar-link">
+            <a href="../../chapters/climate-indices/0climate-indices.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Climate Indices</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Climate Indices">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -215,14 +234,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Ecological Indicators</span></span>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">Spatial Data</span></span>
-  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/ecological-indicators/ecological-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ecological Indicators</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/spatial-data/spatial-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Spatial Data</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
     </ul>
 </div>
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
@@ -231,20 +260,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Table of contents</h2>
    
   <ul>
-<li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">9.0.1</span> Introduction</a></li>
-  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">9.0.2</span> View Data</a></li>
-  <li><a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">9.0.3</span> Summary and Trends</a></li>
-  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">9.0.4</span> Relevance to Research and Stock Assessments</a></li>
-  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">9.0.5</span> Variable Definitions</a></li>
-  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">9.0.6</span> Additional Data</a></li>
-  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">9.0.7</span> Get the Data</a></li>
+<li>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">9.1</span> Introduction</a>
+  <ul class="collapse">
+<li><a href="#physical-mechanisms-and-ecosystem-impacts" id="toc-physical-mechanisms-and-ecosystem-impacts" class="nav-link" data-scroll-target="#physical-mechanisms-and-ecosystem-impacts"><span class="header-section-number">9.1.1</span> Physical Mechanisms and Ecosystem Impacts</a></li>
+  <li><a href="#calculation-of-the-index" id="toc-calculation-of-the-index" class="nav-link" data-scroll-target="#calculation-of-the-index"><span class="header-section-number">9.1.2</span> Calculation of the index</a></li>
+  <li><a href="#data-versioning-in-pacea" id="toc-data-versioning-in-pacea" class="nav-link" data-scroll-target="#data-versioning-in-pacea"><span class="header-section-number">9.1.3</span> Data Versioning in <code>pacea</code></a></li>
+  </ul>
+</li>
+  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">9.2</span> View Data</a></li>
+  <li><a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">9.3</span> Summary and Trends</a></li>
+  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">9.4</span> Relevance to Research and Stock Assessments</a></li>
+  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">9.5</span> Variable Definitions</a></li>
+  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">9.6</span> Additional Data</a></li>
+  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">9.7</span> Get the Data</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/bi.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">North Pacific Bifurcation Index (BI)</span></a></li></ol></nav><div class="quarto-title">
-<h1 class="title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/climate-indices/0climate-indices.html">Climate Indices</a></li><li class="breadcrumb-item"><a href="../../chapters/climate-indices/bi.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">North Pacific Bifurcation Index (BI)</span></a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">
 <span class="chapter-number">9</span>&nbsp; <span class="chapter-title">North Pacific Bifurcation Index (BI)</span>
-</h1>
+</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -261,24 +298,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header><p><strong>Data Type:</strong> Annual tabular ocean circulation index</p>
 <p><strong>Spatial Scope:</strong> North Pacific Current</p>
 <p><strong>Duration:</strong> 1967–2024</p>
-<p><strong>Source:</strong> Malick et al.&nbsp;(2017)</p>
-<p><strong>Contact:</strong> pacea maintainers</p>
-<section id="introduction" class="level3" data-number="9.0.1"><h3 data-number="9.0.1" class="anchored" data-anchor-id="introduction">
-<span class="header-section-number">9.0.1</span> Introduction</h3>
-<p>The North Pacific Bifurcation Index indicates where the North Pacific Current splits into the Alaska Current and California Current.</p>
-</section><section id="view-data" class="level3" data-number="9.0.2"><h3 data-number="9.0.2" class="anchored" data-anchor-id="view-data">
-<span class="header-section-number">9.0.2</span> View Data</h3>
+<p><strong>Source:</strong> <a href="https://github.com/michaelmalick/bifurcation-index/blob/main/share/bifurcation_index.csv">Malick’s GitHub repository</a></p>
+<p><strong>Vignettes:</strong> <a href="https://pbs-assess.github.io/pacea/vignettes/indices.html">Climate and oceanographic indices</a></p>
+<section id="introduction" class="level2" data-number="9.1"><h2 data-number="9.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">9.1</span> Introduction</h2>
+<p>The North Pacific Current Bifurcation Index (<code>BI</code>) tracks the annual north-south shifts where the eastward North Pacific Current (NPC) splits near Vancouver Island into the Alaska and California Currents <span class="citation" data-cites="chelton1982 cummins2007 malick2017">(<a href="#ref-chelton1982" role="doc-biblioref">Chelton and Davis 1982</a>; <a href="#ref-cummins2007" role="doc-biblioref">Cummins and Freeland 2007</a>; <a href="#ref-malick2017" role="doc-biblioref">Malick et al. 2017</a>)</span>. This latitudinal position oscillates between southern Southeast Alaska and Washington, directly shaping regional marine ecosystems and salmon productivity <span class="citation" data-cites="cummins2007 sydeman2011 malick2017">(<a href="#ref-cummins2007" role="doc-biblioref">Cummins and Freeland 2007</a>; <a href="#ref-sydeman2011" role="doc-biblioref">Sydeman et al. 2011</a>; <a href="#ref-malick2017" role="doc-biblioref">Malick et al. 2017</a>)</span>.</p>
+<section id="physical-mechanisms-and-ecosystem-impacts" class="level3" data-number="9.1.1"><h3 data-number="9.1.1" class="anchored" data-anchor-id="physical-mechanisms-and-ecosystem-impacts">
+<span class="header-section-number">9.1.1</span> Physical Mechanisms and Ecosystem Impacts</h3>
+<p>Driven in part by basin-scale dynamics like the North Pacific Gyre Oscillation (NPGO) <span class="citation" data-cites="dilorenzo2008">(<a href="#ref-dilorenzo2008" role="doc-biblioref">Di Lorenzo et al. 2008</a>)</span>, the bifurcation point dictates subarctic versus subtropical water intrusions and nutrient availability <span class="citation" data-cites="sydeman2011 malick2017">(<a href="#ref-sydeman2011" role="doc-biblioref">Sydeman et al. 2011</a>; <a href="#ref-malick2017" role="doc-biblioref">Malick et al. 2017</a>)</span>:</p>
+<ul>
+<li>
+<strong>High <code>BI</code> Values (Northward Bifurcation):</strong> Reflect a more northerly split where a greater share of virtual drifters move south, correlating with improved Pacific salmon productivity in British Columbia and Washington.</li>
+<li>
+<strong>Low <code>BI</code> Values (Southward Bifurcation):</strong> Indicate a more southerly shift in the NPC split and the origin of the California Current System.</li>
+</ul></section><section id="calculation-of-the-index" class="level3" data-number="9.1.2"><h3 data-number="9.1.2" class="anchored" data-anchor-id="calculation-of-the-index">
+<span class="header-section-number">9.1.2</span> Calculation of the index</h3>
+<p>Formulated by <span class="citation" data-cites="malick2017">Malick et al. (<a href="#ref-malick2017" role="doc-biblioref">2017</a>)</span> to evaluate early-summer conditions for juvenile salmon, the <code>BI</code> is computed via the Ocean Surface Current Simulator (OSCURS):</p>
+<ul>
+<li>
+<strong>Drifter Simulations:</strong> 215 virtual drifters are released across the Northeast Pacific each February 1 through June 30, with land encounters mapped via a 1 km GHRSST mask.</li>
+<li>
+<strong>Index Formulation:</strong> <code>value</code> records the 0–1 proportion of drifters ending south of their starting latitude, from which standardized anomalies are derived.</li>
+</ul></section><section id="data-versioning-in-pacea" class="level3" data-number="9.1.3"><h3 data-number="9.1.3" class="anchored" data-anchor-id="data-versioning-in-pacea">
+<span class="header-section-number">9.1.3</span> Data Versioning in <code>pacea</code>
+</h3>
+<p>The <code>bi</code> dataset in <code>pacea</code> (1967–2024) syncs annually with Michael Malick’s <a href="https://github.com/michaelmalick/bifurcation-index/">GitHub repository</a>. Note that updating landmask resolutions introduces minor deviations from the original <span class="citation" data-cites="malick2017">Malick et al. (<a href="#ref-malick2017" role="doc-biblioref">2017</a>)</span> publication.</p>
+<p>For more details see pacea help file in R:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bi</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="bi_files/figure-html/plot-bi-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>North Pacific Bifurcation Index standardized anomaly.</figcaption></figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="op">?</span><span class="va">bi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section></section><section id="view-data" class="level2" data-number="9.2"><h2 data-number="9.2" class="anchored" data-anchor-id="view-data">
+<span class="header-section-number">9.2</span> View Data</h2>
+<!-- fix plot to match other chapters -->
+<div class="cell">
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bi</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-bi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="bi_files/figure-html/fig-bi-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: North Pacific Bifurcation Index standardized anomaly.
+</figcaption></figure>
 </div>
 </div>
 </div>
-</section><section id="summary-and-trends" class="level3" data-number="9.0.3"><h3 data-number="9.0.3" class="anchored" data-anchor-id="summary-and-trends">
-<span class="header-section-number">9.0.3</span> Summary and Trends</h3>
+</section><section id="summary-and-trends" class="level2" data-number="9.3"><h2 data-number="9.3" class="anchored" data-anchor-id="summary-and-trends">
+<span class="header-section-number">9.3</span> Summary and Trends</h2>
 <p>The most recent value is 1.249 (2024). The recent trend is <strong>increasing</strong> and the overall trend is <strong>increasing</strong>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -303,26 +369,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">Latest 10-year linear trend</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Overall Trend</td>
-<td style="text-align: left;">increasing</td>
-<td style="text-align: left;">Full-series linear trend</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Highest Value</td>
 <td style="text-align: left;">2.232 (2019)</td>
 <td style="text-align: left;">Maximum available value</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Lowest Value</td>
 <td style="text-align: left;">-2.262 (1993)</td>
 <td style="text-align: left;">Minimum available value</td>
 </tr>
 </tbody>
-</table></section><section id="relevance-to-research-and-stock-assessments" class="level3" data-number="9.0.4"><h3 data-number="9.0.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
-<span class="header-section-number">9.0.4</span> Relevance to Research and Stock Assessments</h3>
-<p>BI can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.</p>
-</section><section id="variable-definitions" class="level3" data-number="9.0.5"><h3 data-number="9.0.5" class="anchored" data-anchor-id="variable-definitions">
-<span class="header-section-number">9.0.5</span> Variable Definitions</h3>
+</table></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="9.4"><h2 data-number="9.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
+<span class="header-section-number">9.4</span> Relevance to Research and Stock Assessments</h2>
+<p><code>BI</code> can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.</p>
+</section><section id="variable-definitions" class="level2" data-number="9.5"><h2 data-number="9.5" class="anchored" data-anchor-id="variable-definitions">
+<span class="header-section-number">9.5</span> Variable Definitions</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -352,23 +413,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>anomaly_2024</code></td>
-<td style="text-align: left;">Fixed-baseline standardized anomaly</td>
+<td style="text-align: left;">Fixed-baseline (1967-2024) standardized anomaly</td>
 <td style="text-align: left;">Standardized anomaly</td>
 </tr>
 </tbody>
-</table></section><section id="additional-data" class="level3" data-number="9.0.6"><h3 data-number="9.0.6" class="anchored" data-anchor-id="additional-data">
-<span class="header-section-number">9.0.6</span> Additional Data</h3>
-<p>The complete BI object is distributed with pacea.</p>
-</section><section id="get-the-data" class="level3" data-number="9.0.7"><h3 data-number="9.0.7" class="anchored" data-anchor-id="get-the-data">
-<span class="header-section-number">9.0.7</span> Get the Data</h3>
+</table></section><section id="additional-data" class="level2" data-number="9.6"><h2 data-number="9.6" class="anchored" data-anchor-id="additional-data">
+<span class="header-section-number">9.6</span> Additional Data</h2>
+<p>The complete <code>BI</code> object is distributed with pacea.</p>
+</section><section id="get-the-data" class="level2" data-number="9.7"><h2 data-number="9.7" class="anchored" data-anchor-id="get-the-data">
+<span class="header-section-number">9.7</span> Get the Data</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
-<span><span class="va">bi</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">bi</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/help.html">help</a></span><span class="op">(</span><span class="st">"bi"</span>, package<span class="op">=</span><span class="st">"pacea"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
+<span><span class="va">bi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+</section><section id="references" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
 
 
+<!-- -->
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chelton1982" class="csl-entry" role="listitem">
+Chelton, Dudley B., and Russ E. Davis. 1982. <span>“Monthly Mean Sea-Level Variability Along the West Coast of North America.”</span> <em>Journal of Physical Oceanography</em> 12 (8): 757–84. <a href="https://doi.org/10.1175/1520-0485(1982)012<0757:MMSLVA>2.0.CO;2">https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2</a>.
+</div>
+<div id="ref-cummins2007" class="csl-entry" role="listitem">
+Cummins, Patrick F., and Howard J. Freeland. 2007. <span>“Variability of the North Pacific Current and Its Bifurcation.”</span> <em>Progress in Oceanography</em> 75 (2): 253–65. <a href="https://doi.org/10.1016/j.pocean.2007.08.006">https://doi.org/10.1016/j.pocean.2007.08.006</a>.
+</div>
+<div id="ref-dilorenzo2008" class="csl-entry" role="listitem">
+Di Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. <span>“North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.”</span> <em>Geophysical Research Letters</em> 35 (8): L08607. <a href="https://doi.org/10.1029/2007GL032838">https://doi.org/10.1029/2007GL032838</a>.
+</div>
+<div id="ref-malick2017" class="csl-entry" role="listitem">
+Malick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. <span>“Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.”</span> <em>Fisheries Oceanography</em> 26 (3): 268–81. <a href="https://doi.org/10.1111/fog.12190">https://doi.org/10.1111/fog.12190</a>.
+</div>
+<div id="ref-sydeman2011" class="csl-entry" role="listitem">
+Sydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. <span>“Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?”</span> <em>Geophysical Research Letters</em> 38 (12): L12606. <a href="https://doi.org/10.1029/2011GL047212">https://doi.org/10.1029/2011GL047212</a>.
+</div>
+</div>
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -440,9 +520,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       });
       clipboardModal.on('success', onCopySuccess);
     }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -457,6 +606,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -853,7 +1008,113 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Multivariate El Niño-Southern Oscillation Index (MEI)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
-</nav>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># North Pacific Bifurcation Index (BI)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup-bi, include=FALSE}</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">FALSE</span>, <span class="at">message =</span> <span class="cn">FALSE</span>, <span class="at">warning =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> pacea_indices <span class="sc">%&gt;%</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(Object <span class="sc">==</span> <span class="st">"bi"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">slice</span>(<span class="dv">1</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>index_data <span class="ot">&lt;-</span> bi</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>value_column <span class="ot">&lt;-</span> <span class="st">"anomaly_2024"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>values <span class="ot">&lt;-</span> index_data[[value_column]]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>recent_row <span class="ot">&lt;-</span> index_data[<span class="fu">nrow</span>(index_data), ]</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>recent_value <span class="ot">&lt;-</span> recent_row[[value_column]]</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>highest_row <span class="ot">&lt;-</span> index_data[<span class="fu">which.max</span>(values), ]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>lowest_row <span class="ot">&lt;-</span> index_data[<span class="fu">which.min</span>(values), ]</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>recent_period <span class="ot">&lt;-</span> index_data[index_data<span class="sc">$</span>year <span class="sc">&gt;=</span> <span class="fu">max</span>(index_data<span class="sc">$</span>year) <span class="sc">-</span> <span class="dv">10</span>, ]</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>trend_direction <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="cf">if</span> (<span class="fu">is.na</span>(x)) <span class="st">"undetermined"</span> <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="st">"increasing"</span> <span class="cf">else</span> <span class="cf">if</span> (x <span class="sc">&lt;</span> <span class="dv">0</span>) <span class="st">"decreasing"</span> <span class="cf">else</span> <span class="st">"unchanged"</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>recent_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(recent_period[[value_column]] <span class="sc">~</span> recent_period<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Annual tabular ocean circulation index</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** North Pacific Current</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">Malick's GitHub repository</span><span class="co">](https://github.com/michaelmalick/bifurcation-index/blob/main/share/bifurcation_index.csv)</span> </span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The North Pacific Current Bifurcation Index (<span class="in">`BI`</span>) tracks the annual north-south shifts where the eastward North Pacific Current (NPC) splits near Vancouver Island into the Alaska and California Currents <span class="co">[</span><span class="ot">@chelton1982; @cummins2007; @malick2017</span><span class="co">]</span>. This latitudinal position oscillates between southern Southeast Alaska and Washington, directly shaping regional marine ecosystems and salmon productivity <span class="co">[</span><span class="ot">@cummins2007; @sydeman2011; @malick2017</span><span class="co">]</span>.</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Ecosystem Impacts</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>Driven in part by basin-scale dynamics like the North Pacific Gyre Oscillation (NPGO) <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>, the bifurcation point dictates subarctic versus subtropical water intrusions and nutrient availability <span class="co">[</span><span class="ot">@sydeman2011; @malick2017</span><span class="co">]</span>:</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**High `BI` Values (Northward Bifurcation):** Reflect a more northerly split where a greater share of virtual drifters move south, correlating with improved Pacific salmon productivity in British Columbia and Washington.</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Low `BI` Values (Southward Bifurcation):** Indicate a more southerly shift in the NPC split and the origin of the California Current System.</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>Formulated by @malick2017 to evaluate early-summer conditions for juvenile salmon, the <span class="in">`BI`</span> is computed via the Ocean Surface Current Simulator (OSCURS):</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Drifter Simulations:** 215 virtual drifters are released across the Northeast Pacific each February 1 through June 30, with land encounters mapped via a 1 km GHRSST mask.</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Index Formulation:** <span class="in">`value`</span> records the 0–1 proportion of drifters ending south of their starting latitude, from which standardized anomalies are derived.</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data Versioning in `pacea`</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>The <span class="in">`bi`</span> dataset in <span class="in">`pacea`</span> (1967–2024) syncs annually with Michael Malick's <span class="co">[</span><span class="ot">GitHub repository</span><span class="co">](https://github.com/michaelmalick/bifurcation-index/)</span>. Note that updating landmask resolutions introduces minor deviations from the original @malick2017 publication. </span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-bi, echo=TRUE}</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>?bi</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- fix plot to match other chapters --&gt;</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bi</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "North Pacific Bifurcation Index standardized anomaly."</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(bi)</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available fixed 2024 baseline value <span class="pp">|</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="in">`BI`</span> can support research on North Pacific Current structure, migration pathways, survival, and regional salmon productivity.</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Release year <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`value`</span> <span class="pp">|</span> Proportion of drifters ending south <span class="pp">|</span> Proportion <span class="pp">|</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Full time-series standardized anomaly <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly_2024`</span> <span class="pp">|</span> Fixed-baseline (1967-2024) standardized anomaly <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`BI`</span> object is distributed with pacea.</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-bi, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>bi</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
 </div> <!-- /content -->
 
 

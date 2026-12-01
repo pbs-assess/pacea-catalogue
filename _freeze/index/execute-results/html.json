@@ -3,9 +3,7 @@
   "result": {
     "engine": "knitr",
     "markdown": "---\nauthor: \"Travis Tai and Andrew Edwards\"\ndate: \"today\"\nbibliography: [book.bib, packages.bib]\ndescription: |\n  A catalogue of data and analytical resources provided by the pacea R package.\n---\n\n# Introduction {.unnumbered}\n\n:::: {.columns}\n\n::: {.column width=\"75%\"}\nThe Pacific Ecosystem Indicators Catalogue documents the data sets and analytical resources supplied by the [`pacea`](https://github.com/pbs-assess/pacea) R package. It provides a comprehensive overview of the available indices and data products, along with guidance on their use and interpretation. While the catalogue aims to be thorough, it is intended as a complement to the pacea package documentation and vignettes, and not a replacement.\n:::\n\n::: {.column width=\"25%\"}\n![](images/pacea-logo.png){fig-align=\"right\" width=\"120px\"}\n:::\n\n::::\n\n\n\n",
-    "supporting": [
-      "index_files"
-    ],
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

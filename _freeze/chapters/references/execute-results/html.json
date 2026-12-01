@@ -1,0 +1,15 @@
+{
+  "hash": "2cf2bd933ddebecc8772290282e2b4db",
+  "result": {
+    "engine": "knitr",
+    "markdown": "<!-- References page -->\n\n# References {.unnumbered}\n\n---\nnocite: \"@*\"\n---\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

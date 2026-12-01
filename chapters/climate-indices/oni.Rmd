@@ -1,16 +1,23 @@
-## Oceanic Niño Index (ONI)
+# Oceanic Niño Index (ONI)
 
 ```{r setup-oni, include=FALSE}
-library(pacea); library(dplyr)
-knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE)
-metadata <- pacea_indices %>% filter(Object=="oni") %>% slice(1)
-index_data <- oni; value_column <- if("anomaly" %in% names(index_data)) "anomaly" else "value"; values <- index_data[[value_column]]
-recent_row <- index_data[nrow(index_data), ]; recent_value <- recent_row[[value_column]]
-highest_row <- index_data[which.max(values), ]; lowest_row <- index_data[which.min(values), ]
-recent_period <- index_data[index_data$year >= max(index_data$year)-10, ]
-trend_direction <- function(x) if(is.na(x)) "undetermined" else if(x>0) "increasing" else if(x<0) "decreasing" else "unchanged"
-recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error=function(e) NA))
-overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error=function(e) NA))
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+metadata <- pacea_indices %>%
+    filter(Object == "oni") %>%
+    slice(1)
+index_data <- oni
+value_column <- if ("anomaly" %in% names(index_data)) "anomaly" else "value"
+values <- index_data[[value_column]]
+recent_row <- index_data[nrow(index_data), ]
+recent_value <- recent_row[[value_column]]
+highest_row <- index_data[which.max(values), ]
+lowest_row <- index_data[which.min(values), ]
+recent_period <- index_data[index_data$year >= max(index_data$year) - 10, ]
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_column]] ~ recent_period$year))[2], error = function(e) NA))
+overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
 **Data Type:** Monthly tabular El Niño–Southern Oscillation index
@@ -19,21 +26,51 @@ overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_co
 
 **Duration:** `r metadata[["Start year"]]`–`r metadata[["End year"]]`
 
-**Source:** NOAA National Weather Service, Climate Prediction Center
+**Source:** [NOAA CPC ENSO Monitoring](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/)
 
-**Contact:** pacea maintainers
+**Vignettes:** [Climate and oceanographic indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
-### Introduction
+## Introduction
 
-The Oceanic Niño Index is a three-month running mean of sea-surface-temperature anomalies in the Niño 3.4 region. Recent values may change as NOAA updates observations and baselines.
+The Oceanic Niño Index (`ONI`) is NOAA's primary operational indicator for monitoring the El Niño–Southern Oscillation (ENSO), measuring a 3-month running mean of sea surface temperature (SST) anomalies in the Niño 3.4 region ($5^\circ\text{N}$ to $5^\circ\text{S}$, $120^\circ\text{W}$ to $170^\circ\text{W}$) plotted on the centre month [@trenberth1997; @barnston1997; @ross2022]. Located in the central-to-eastern equatorial Pacific, the Niño 3.4 region captures the coupled ocean–atmosphere heat exchanges that drive tropical convection and trigger planetary-scale atmospheric bridges and coastal Kelvin waves, strongly influencing Northeast Pacific ocean temperatures, stratification, and marine ecosystems [@trenberth1997; @alexander2002; @ross2022].
 
-### View Data
+### Event Classification and Thresholds
+The `ONI` is derived from NOAA's Extended Reconstructed Sea Surface Temperature dataset (`ERSST v5`) [@huang2017] and classifies equatorial Pacific conditions relative to a $\pm 0.5^\circ\text{C}$ threshold [@barnston1997; @lheureux2013]:
 
-```{r plot-oni, fig.cap="Oceanic Niño Index monthly anomaly.", echo=TRUE}
+*   **El Niño (Warm) Episodes:** Defined when the 3-month running mean SST anomaly meets or exceeds $+0.5^\circ\text{C}$ for a minimum of five consecutive overlapping seasons.
+*   **La Niña (Cold) Episodes:** Defined when the 3-month running mean SST anomaly is at or below $-0.5^\circ\text{C}$ for a minimum of five consecutive overlapping seasons.
+
+### Shifting 30-Year Climatological Baselines
+To separate interannual ENSO variability from secular ocean warming and low-frequency decadal SST trends (such as the PDO), NOAA calculates `ONI` anomalies against centred 30-year base periods that update every five years [@lheureux2013; @ross2022]:
+
+*   **Historical Blocks:** Each 5-year period is referenced to a 30-year climatology centred on the first year of that block (e.g., 1950–1955 uses the 1936–1965 average; 1956–1960 uses the 1941–1970 average).
+*   **Recent Years and March 2026 Revision:** When a centred 30-year block is not yet complete, the most recent available 30-year block is applied. With the completion of 2025 data, the **1995–2025** climatology (centred on 2010) became available and was incorporated into `pacea` in March 2026, updating all `ONI` values from **2010 onwards** (previously referenced to 1990–2020), while pre-2010 values remain unchanged.
+
+### Data Structure and Updates in `pacea`
+In `pacea`, the `oni` object is sourced from NOAA's National Weather Service Climate Prediction Center ([NOAA CPC ENSO Monitoring](https://noaa.gov)), using processing code adapted from scripts shared by Chris Rooper:
+
+*   **Update Cadence:** NOAA updates the series on the first Thursday of each month; because `ERSST v5` applies a high-frequency filter, values from the most recent two months are preliminary estimates subject to minor revision [@huang2017].
+*   **Object:** `oni` provides the monthly running-mean time series from 1950 to present.
+
+Run `pacea_installed()` to check when your local version of `pacea` was installed.
+
+For more details see pacea help file in R:
+
+```{r help-oni, echo=TRUE}
+#| code-fold: false
+?oni
+```
+
+## View Data
+
+```{r}
+#| label: fig-oni
+#| fig-cap: "Oceanic Niño Index monthly anomaly."
+#| echo: true
 plot(oni)
 ```
 
-### Summary and Trends
+## Summary and Trends
 
 The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.
 
@@ -41,15 +78,14 @@ The most recent value is `r round(recent_value, 3)` (`r recent_row$year`). The r
 |:--|:--|:--|
 | Most Recent Value | `r round(recent_value, 3)` | Latest available value |
 | Recent Trend | `r recent_trend_direction` | Latest 10-year linear trend |
-| Overall Trend | `r overall_trend_direction` | Full-series linear trend |
 | Highest Value | `r round(highest_row[[value_column]], 3)` (`r highest_row$year`) | Maximum available value |
 | Lowest Value | `r round(lowest_row[[value_column]], 3)` (`r lowest_row$year`) | Minimum available value |
 
-### Relevance to Research and Stock Assessments
+## Relevance to Research and Stock Assessments
 
-ONI provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.
+`ONI` provides a recognized measure of El Niño–Southern Oscillation state and is relevant to ecosystem and stock-assessment studies of temperature, productivity, distributions, and recruitment.
 
-### Variable Definitions
+## Variable Definitions
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -58,15 +94,15 @@ ONI provides a recognized measure of El Niño–Southern Oscillation state and i
 | `value` | Absolute three-month sea-surface-temperature value | °C |
 | `anomaly` | Sea-surface-temperature anomaly | °C |
 
-### Additional Data
+## Additional Data
 
-The complete ONI object is distributed with pacea.
+The complete `ONI` object is distributed with `pacea`.
 
-### Get the Data
+## Get the Data
 
 ```{r get-data-oni, echo=TRUE, eval=FALSE}
 library(pacea)
 oni
-plot(oni)
-help("oni", package="pacea")
 ```
+
+## References {.unnumbered}

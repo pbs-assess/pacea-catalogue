@@ -1,0 +1,15 @@
+{
+  "hash": "0117ce0e426094b6f470f24f7a66c66c",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Climate Indices\n\n`pacea` provides climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own help page and uses the built-in `plot()` method.\n\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\nknitr::kable(pacea_indices)\n```\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n\n|pacea object  |Description                                           |Resolution | Start year| End year|\n|:-------------|:-----------------------------------------------------|:----------|----------:|--------:|\n|`pdo`         |[Pacific Decadal Oscillation (PDO)](pdo.Rmd)          |monthly    |       1854|     2026|\n|`npi_monthly` |[North Pacific Index (Monthly) (NPI)](npi_monthly.Rmd)|monthly    |       1899|     2026|\n|`npi_annual`  |[North Pacific Index (Annual) (NPI)](npi_annual.Rmd)  |annual     |       1899|     2026|\n|`alpi`        |[Aleutian Low Pressure Index (ALPI)](alpi.Rmd)        |annual     |       1900|     2022|\n|`oni`         |[Oceanic Niño Index (ONI)](oni.Rmd)                   |monthly    |       1950|     2026|\n|`npgo`        |[North Pacific Gyre Oscillation (NPGO)](npgo.Rmd)     |monthly    |       1950|     2026|\n|`ao`          |[Arctic Oscillation (AO)](ao.Rmd)                     |monthly    |       1950|     2026|\n|`soi`         |[Southern Oscillation Index (SOI)](soi.Rmd)           |monthly    |       1951|     2026|\n|`bi`          |[North Pacific Bifurcation Index (BI)](bi.Rmd)        |annual     |       1967|     2024|\n|`mei`         |[Multivariate El Niño-Southern Oscillation Index (MEI)](mei.Rmd)|monthly    |       1979|     2026|\n\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -21,3 +21,39 @@ pre code {
   max-width: 100%;
   height: auto;
 }
+
+/* 1. Top-level items (Index, Ecological Indicators, Spatial Data) AND the Climate Indices Part heading */
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item > .sidebar-item-container .sidebar-item-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #81878b;
+}
+
+/* 2. Nested sub-chapters ONLY (PDO, NPI, ALPI, etc. inside Climate Indices) */
+#quarto-sidebar .sidebar-section .sidebar-item-text {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: #008080; 
+}
+
+/* Colour when hovering over a subsection link */
+#quarto-sidebar .sidebar-item-text:hover {
+  font-weight: 500;
+  color: #0077b6;
+  text-decoration: underline;
+}
+
+/* Table of Contents heading in the sidebar */
+.sidebar-menu-container::before {
+  content: "Table of Contents";
+  display: block;
+  font-weight: bold;
+  font-size: 1.0rem;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Add spacing between major parts in sidebar */
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item {
+  margin-bottom: 15px;
+}

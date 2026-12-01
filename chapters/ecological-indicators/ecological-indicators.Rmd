@@ -1,7 +1,5 @@
-# Ecological Indicators
+# Ecological Indicators {.unnumbered}
 
 This section is reserved for ecological indicators provided by pacea.
 
-## Placeholder
-
-Ecological indicator content has not yet been added. This page provides a placeholder in the catalogue structure.
+Coming soon!
