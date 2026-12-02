@@ -1,0 +1,15 @@
+{
+  "hash": "722572faec3e842591f1fd2e4747bb01",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Spatial Data {.unnumbered}\n\nThis section contains spatial data and mapping resources provided by pacea.\n\n| Object | Description |\n|:--|:--|\n| [`oisst_month`](oisst.Rmd) | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| [`oisst_7day`](oisst.Rmd) | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
