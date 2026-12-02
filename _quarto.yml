@@ -28,13 +28,19 @@ book:
         - chapters/climate-indices/bi.Rmd
         - chapters/climate-indices/mei.Rmd
 
-    # Spatial data section =========================
-    - part: chapters/spatial-data/0spatial-data.Rmd
+    # Physical data section =========================
+    - part: chapters/physical-drivers/0physical-drivers.Rmd
       chapters:
-        - chapters/spatial-data/oisst.Rmd
+        - chapters/physical-drivers/oisst.Rmd
     
     # Ecological indicators section =========================
     - chapters/ecological-indicators/0ecological-indicators.Rmd
+
+    # Spatial data section =========================
+    # - chapters/spatial-data/0spatial-data.Rmd
+    
+    # Ecosystem summaries section =========================
+    # - chapters/ecosystem-summaries/0ecosystem-summaries.Rmd
 
     # References section =========================
     - chapters/references.Rmd

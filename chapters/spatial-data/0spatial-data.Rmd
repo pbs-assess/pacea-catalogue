@@ -1,8 +1,5 @@
 # Spatial Data {.unnumbered}
 
-This section contains spatial data and mapping resources provided by pacea.
+This section contains spatial data provided by pacea.
 
-| Object | Description |
-|:--|:--|
-| [`oisst_month`](oisst.Rmd) | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |
-| [`oisst_7day`](oisst.Rmd) | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |
+Coming soon!

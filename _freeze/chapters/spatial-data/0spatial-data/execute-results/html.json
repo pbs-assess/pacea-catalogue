@@ -1,8 +1,8 @@
 {
-  "hash": "722572faec3e842591f1fd2e4747bb01",
+  "hash": "288e6a1b4c4e0e0ba351b390d5980aa2",
   "result": {
     "engine": "knitr",
-    "markdown": "# Spatial Data {.unnumbered}\n\nThis section contains spatial data and mapping resources provided by pacea.\n\n| Object | Description |\n|:--|:--|\n| [`oisst_month`](oisst.Rmd) | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| [`oisst_7day`](oisst.Rmd) | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n",
+    "markdown": "# Physical Drivers {.unnumbered}\n\nThis section contains physical spatial and tabular data and provided by pacea.\n\n| Object | Data type | Description |\n|:--|:--|:--|\n| [`oisst_month`](oisst.Rmd) | Spatial | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| [`oisst_7day`](oisst.Rmd) | Spatial | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
