@@ -21,6 +21,19 @@ The Pacific Ecosystem Indicators Catalogue documents the data sets and analytica
 ::::
 
 
+## Install and update `pacea`
+
+The `pacea` R package is available on GitHub and some of the datasets it provides are regularly (~monthly) updated.
+
+To install or update the `pacea` package, use the following command in R:
+
+```{r install-pacea, echo=TRUE, eval=FALSE}
+#| code-fold: false
+install.packages("remotes") # If you do not already have the "remotes" package
+
+remotes::install_github("pbs-assess/pacea")
+```
+
 ```{r general-setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 library(pacea)

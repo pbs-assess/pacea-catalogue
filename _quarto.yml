@@ -32,6 +32,7 @@ book:
     - part: chapters/physical-drivers/0physical-drivers.Rmd
       chapters:
         - chapters/physical-drivers/oisst.Rmd
+        - chapters/physical-drivers/buoy-data.Rmd
     
     # Ecological indicators section =========================
     - chapters/ecological-indicators/0ecological-indicators.Rmd

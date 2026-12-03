@@ -4,7 +4,17 @@
     "href": "index.html",
     "title": "Pacific Ecosystem Indicators Catalogue",
     "section": "",
-    "text": "Introduction\n\n\nThe Pacific Ecosystem Indicators Catalogue documents the data sets and analytical resources supplied by the pacea R package. It provides a comprehensive overview of the available indices and data products, along with guidance on their use and interpretation. While the catalogue aims to be thorough, it is intended as a complement to the pacea package documentation and vignettes, and not a replacement.",
+    "text": "Introduction",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#install-and-update-pacea",
+    "href": "index.html#install-and-update-pacea",
+    "title": "Pacific Ecosystem Indicators Catalogue",
+    "section": "Install and update pacea\n",
+    "text": "Install and update pacea\n\nThe pacea R package is available on GitHub and some of the datasets it provides are regularly (~monthly) updated.\nTo install or update the pacea package, use the following command in R:\n\ninstall.packages(\"remotes\") # If you do not already have the \"remotes\" package\n\nremotes::install_github(\"pbs-assess/pacea\")",
     "crumbs": [
       "Introduction"
     ]
@@ -1010,134 +1020,200 @@
     ]
   },
   {
-    "objectID": "chapters/spatial-data/0spatial-data.html",
-    "href": "chapters/spatial-data/0spatial-data.html",
+    "objectID": "chapters/physical-drivers/0physical-drivers.html",
+    "href": "chapters/physical-drivers/0physical-drivers.html",
     "title": "Physical Drivers",
     "section": "",
-    "text": "This section contains physical spatial and tabular data and provided by pacea.\n\n\nObject\nData type\nDescription\n\n\n\noisst_month\nSpatial\nMonthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\noisst_7day\nSpatial\n7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid",
+    "text": "This section contains physical spatial and tabular data and provided by pacea.\n\n\nObject\nData type\nDescription\n\n\n\noisst_month\nSpatial\nMonthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\noisst_7day\nSpatial\n7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\nHotssea\nSpatial\nSalish Sea physical ocean model\n\n\nBCCM\nSpatial\nBritish Columbia Continental Margin physical ocean model\n\n\nbuoy_sst\nTabular\nDaily sea-surface-temperature observations from 19 buoys in Canadian Pacific waters",
     "crumbs": [
       "Physical Drivers"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html",
-    "href": "chapters/spatial-data/oisst.html",
+    "objectID": "chapters/physical-drivers/oisst.html",
+    "href": "chapters/physical-drivers/oisst.html",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
     "section": "",
     "text": "11.1 Introduction\nData Type: Monthly and 7-day gridded sea-surface-temperature fields\nSpatial Scope: British Columbia Exclusive Economic Zone, \\(0.25^\\circ \\times 0.25^\\circ\\) grid\nDuration: September 1981 to the current previous month\nSource: NOAA Optimum Interpolation Sea Surface Temperature (OISST) v2.1\nVignettes: OISST vignette\nThe Optimal Interpolation Sea Surface Temperature (OISST) dataset from NOAA provides gap-filled, spatially complete estimates of sea-surface temperature (SST) on a regular grid (Reynolds et al. 2007). It combines observations from several observing platforms, including satellites, ships, buoys, and profiling floats. Satellite and ship observations are bias-adjusted relative to buoy observations to compensate for platform differences and sensor biases. The resulting field is a modelled, spatially complete data product rather than a direct set of in-situ measurements.\nThe gridded fields are especially useful for mapping seasonal and long-term SST patterns, identifying warm or cool anomalies, and supplying environmental covariates to ecosystem models and stock-assessment analyses. Because the data describe absolute water temperature, values can be compared directly with a chosen climatological baseline or converted to anomalies.\nVersion 2.1 improves consistency and data-quality treatment compared with earlier OISST analyses (Huang et al. 2021).\nThe pacea package distributes two temporal resolutions of these gridded data:\nBoth objects are simple features (sf) data frames masked to the British Columbia Exclusive Economic Zone (EEZ). The original NOAA product is global and uses a \\(0.25^\\circ\\) grid, whereas the pacea objects retain grid-cell-centroid points for this regional domain. The WGS 84 geographic coordinate system is stored with both objects as EPSG:4326.\nFor more details on either object, consult the pacea help files:\n?pacea::oisst_month\n?pacea::oisst_7day",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#introduction",
-    "href": "chapters/spatial-data/oisst.html#introduction",
+    "objectID": "chapters/physical-drivers/oisst.html#introduction",
+    "href": "chapters/physical-drivers/oisst.html#introduction",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
     "section": "",
     "text": "oisst_month contains monthly mean SST.\n\noisst_7day contains 7-day mean SST.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#view-data",
-    "href": "chapters/spatial-data/oisst.html#view-data",
+    "objectID": "chapters/physical-drivers/oisst.html#view-data",
+    "href": "chapters/physical-drivers/oisst.html#view-data",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
     "section": "\n11.2 View Data",
     "text": "11.2 View Data\n\n11.2.1 Monthly SST\nThe pacea plot method selects a month and year, overlays the British Columbia coastline and EEZ, and draws the grid-centroid values as temperature tiles. The example below displays the most recent complete monthly field currently held by the package.\n\nShow codeplot(oisst_month,\n  months.plot = monthly_latest_month,\n  years.plot = monthly_latest_year,\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n\n\n\n\nFigure 11.1: Most recent monthly OISST field in pacea.\n\n\n\n\nMultiple months or years can be placed side by side for comparison:\n\nplot(oisst_month,\n  months.plot = c(\"June\", \"July\", \"August\"),\n  years.plot = c(1982, 1997, 2023),\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n11.2.2 7-day SST\nThe 7-day object provides finer temporal resolution and can be useful for examining short-lived warm events, rapid seasonal transitions, or environmental conditions around survey dates.\n\nShow codeplot(oisst_7day,\n  weeks.plot = weekly_latest_week,\n  years.plot = weekly_latest_year,\n  bc = TRUE,\n  eez = TRUE\n)\n\n\n\n\n\n\nFigure 11.2: Most recent 7-day OISST field in pacea.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#working-with-the-spatial-data",
-    "href": "chapters/spatial-data/oisst.html#working-with-the-spatial-data",
+    "objectID": "chapters/physical-drivers/oisst.html#summary-and-trends",
+    "href": "chapters/physical-drivers/oisst.html#summary-and-trends",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.3 Working with the Spatial Data",
-    "text": "11.3 Working with the Spatial Data\n\n11.3.1 Subsetting a month or week\nThe regular sf data frame structure allows either object to be subset by year and time period:\n\n# One month\nsummer_2023 &lt;- oisst_month %&gt;%\n  dplyr::filter(year == 2023, month %in% c(6, 7, 8))\n\n# One or more weekly fields\nsummer_weeks_2023 &lt;- oisst_7day %&gt;%\n  dplyr::filter(year == 2023, week %in% c(23, 26, 30, 34))\n\n\n11.3.2 Extracting conditions near a location\nFor a point or survey location, coordinates can be matched to the nearest grid-centroid point. This approach is often preferable to accidentally selecting a single rectangular polygon or coarse model grid point.\n\nlocation &lt;- sf::st_as_sf(\n  data.frame(longitude = -126.0, latitude = 50.2),\n  coords = c(\"longitude\", \"latitude\"),\n  crs = 4326\n)\n\nnearest_index &lt;- sf::st_nearest_feature(location, oisst_month)\nnearest_record &lt;- oisst_month[nearest_index, ]\nnearest_record\n\nThe nearest point should be interpreted as the SST estimate for that grid location, not as a direct temperature measurement at the requested coordinates. If a time series is required, retain the nearest index and filter it for all available years:\n\nnearest_location &lt;- oisst_month %&gt;%\n  dplyr::slice(nearest_index)\n\nnearest_geometry &lt;- sf::st_geometry(nearest_location)\nlocation_series &lt;- oisst_month[\n  sf::st_equals(oisst_month, nearest_geometry, sparse = FALSE)[, 1],\n]\n\n\n11.3.3 Spatial summaries\nA regional mean or median can summarize the field for a selected period:\n\noisst_month %&gt;%\n  sf::st_drop_geometry() %&gt;%\n  dplyr::filter(year == 2023, month %in% c(6, 7, 8)) %&gt;%\n  dplyr::group_by(month) %&gt;%\n  dplyr::summarise(\n    mean_sst = mean(sst, na.rm = TRUE),\n    median_sst = median(sst, na.rm = TRUE),\n    sd_sst = sd(sst, na.rm = TRUE)\n  )\n\nThe mean summarizes the regular grid within the BC EEZ and should not be treated as an area-weighted result unless the grid-cell area is incorporated into the calculation.",
+    "section": "\n11.3 Summary and trends",
+    "text": "11.3 Summary and trends\nComing soon!",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#climatologies-and-anomalies",
-    "href": "chapters/spatial-data/oisst.html#climatologies-and-anomalies",
+    "objectID": "chapters/physical-drivers/oisst.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/physical-drivers/oisst.html#relevance-to-research-and-stock-assessments",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.4 Climatologies and Anomalies",
-    "text": "11.4 Climatologies and Anomalies\nThe pacea package includes calc_clim() and calc_anom() helpers for spatial OISST data. By default, climatologies are calculated over 1991–2020 and anomalies can be returned for a selected time period or set of years.\n\nmonthly_climatology &lt;- calc_clim(\n  oisst_month,\n  clim_years = 1991:2020,\n  clim_time = \"month\",\n  time_period_return = \"all\"\n)\n\nmonthly_anomalies &lt;- calc_anom(\n  oisst_month,\n  clim_years = 1991:2020,\n  clim_time = \"month\",\n  time_period_return = c(6, 7, 8),\n  years_return = c(1982, 1998, 2023)\n)\n\nplot(monthly_anomalies)\n\nAn anomaly is the deviation from a reference climatology and therefore depends on the chosen baseline years. Analysts should state the baseline explicitly and avoid comparing anomalies produced against different reference periods.",
+    "section": "\n11.4 Relevance to Research and Stock Assessments",
+    "text": "11.4 Relevance to Research and Stock Assessments\nOISST fields can support:\n\nhabitat and species-distribution analyses based on absolute temperature or thermal anomalies;\nidentification of marine heatwaves and unusually warm or cool seasons;\nenvironmental covariates in recruitment, growth, survival, and distribution models;\nspatial summaries aligned with survey strata, fishing areas, or stock-management regions;\ndetection of seasonal warming or cooling and comparison with longer-term climate variability; and\ncomparison of regional SST conditions with climate indices such as the PDO and ONI.\n\nBecause spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#summary-and-trends",
-    "href": "chapters/spatial-data/oisst.html#summary-and-trends",
+    "objectID": "chapters/physical-drivers/oisst.html#data-interpretation-and-caveats",
+    "href": "chapters/physical-drivers/oisst.html#data-interpretation-and-caveats",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.5 Summary and trends",
-    "text": "11.5 Summary and trends\nComing soon!",
+    "section": "\n11.5 Data Interpretation and Caveats",
+    "text": "11.5 Data Interpretation and Caveats\n\nOISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.\nThe latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.\nOISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields (Huang et al. 2021).\nInterannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.\nLarge map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/spatial-data/oisst.html#relevance-to-research-and-stock-assessments",
+    "objectID": "chapters/physical-drivers/oisst.html#variable-definitions",
+    "href": "chapters/physical-drivers/oisst.html#variable-definitions",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.6 Relevance to Research and Stock Assessments",
-    "text": "11.6 Relevance to Research and Stock Assessments\nOISST fields can support:\n\nhabitat and species-distribution analyses based on absolute temperature or thermal anomalies;\nidentification of marine heatwaves and unusually warm or cool seasons;\nenvironmental covariates in recruitment, growth, survival, and distribution models;\nspatial summaries aligned with survey strata, fishing areas, or stock-management regions;\ndetection of seasonal warming or cooling and comparison with longer-term climate variability; and\ncomparison of regional SST conditions with climate indices such as the PDO and ONI.\n\nBecause spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation.",
+    "section": "\n11.6 Variable Definitions",
+    "text": "11.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nCalendar year of the estimate\nYear\n\n\nmonth\nCalendar month in oisst_month\n\n1–12\n\n\nweek\nCalendar week in oisst_7day\n\n1–53\n\n\nsst\nMean sea-surface temperature\n°C\n\n\nsst_sd\nStandard deviation of the SST estimate within the aggregation period\n°C\n\n\nsst_n\nNumber of source samples contributing to the estimate\nCount\n\n\nstart_date\nFirst date included in the temporal mean\nDate\n\n\nend_date\nLast date included in the temporal mean\nDate\n\n\ngeometry\nGrid-cell-centroid point location in WGS 84; 925 grid cells\nEPSG:4326\n\n\n\nsst_sd and sst_n describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#data-interpretation-and-caveats",
-    "href": "chapters/spatial-data/oisst.html#data-interpretation-and-caveats",
+    "objectID": "chapters/physical-drivers/oisst.html#get-the-data",
+    "href": "chapters/physical-drivers/oisst.html#get-the-data",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.7 Data Interpretation and Caveats",
-    "text": "11.7 Data Interpretation and Caveats\n\nOISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.\nThe latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.\nOISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields (Huang et al. 2021).\nInterannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.\nLarge map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.",
+    "section": "\n11.7 Get the Data",
+    "text": "11.7 Get the Data\n\nShow codelibrary(pacea)\n\noisst_month\noisst_7day\n\n\nBoth objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
     ]
   },
   {
-    "objectID": "chapters/spatial-data/oisst.html#variable-definitions",
-    "href": "chapters/spatial-data/oisst.html#variable-definitions",
-    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.8 Variable Definitions",
-    "text": "11.8 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nCalendar year of the estimate\nYear\n\n\nmonth\nCalendar month in oisst_month\n\n1–12\n\n\nweek\nCalendar week in oisst_7day\n\n1–53\n\n\nsst\nMean sea-surface temperature\n°C\n\n\nsst_sd\nStandard deviation of the SST estimate within the aggregation period\n°C\n\n\nsst_n\nNumber of source samples contributing to the estimate\nCount\n\n\nstart_date\nFirst date included in the temporal mean\nDate\n\n\nend_date\nLast date included in the temporal mean\nDate\n\n\ngeometry\nGrid-cell-centroid point location in WGS 84; 925 grid cells\nEPSG:4326\n\n\n\nsst_sd and sst_n describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.",
-    "crumbs": [
-      "Spatial Data",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/spatial-data/oisst.html#get-the-data",
-    "href": "chapters/spatial-data/oisst.html#get-the-data",
-    "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
-    "section": "\n11.9 Get the Data",
-    "text": "11.9 Get the Data\n\nShow codelibrary(pacea)\n\noisst_month\noisst_7day\n\n\nBoth objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.",
-    "crumbs": [
-      "Spatial Data",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/spatial-data/oisst.html#references",
-    "href": "chapters/spatial-data/oisst.html#references",
+    "objectID": "chapters/physical-drivers/oisst.html#references",
+    "href": "chapters/physical-drivers/oisst.html#references",
     "title": "\n11  Optimal Interpolation Sea Surface Temperature (OISST)\n",
     "section": "References",
-    "text": "References\n\n\n\n\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.",
+    "text": "References\n\n\n\n\n\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.",
     "crumbs": [
-      "Spatial Data",
+      "Physical Drivers",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Optimal Interpolation Sea Surface Temperature (OISST)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html",
+    "href": "chapters/physical-drivers/buoy-data.html",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "",
+    "text": "12.1 Introduction\nData Type: Daily tabular sea-surface-temperature observations\nSpatial Scope: 19 fixed and coastal buoys in Canadian Pacific waters\nDuration: 21 September 1987–20 October 2026\nSource: Data access: Environment and Climate Change Canada and Fisheries and Oceans Canada\n     Dataset: ECCC MSC Buoys and DFO MEDS Buoys\nVignettes: Buoy SST data; Buoy SST anomalies\nThe pacea package includes daily mean sea-surface temperature (SST) measurements from 19 weather buoys in Canadian Pacific waters. These observations provide an operational record of coastal and offshore ocean temperature at fixed locations from September 1987 through the current package update.\nThe data combine historical and near-real-time records from Environment and Climate Change Canada (ECCC) and Fisheries and Oceans Canada (DFO). DFO supplies historical and updated observations for 17 stations, while ECCC supplies the two most recent stations associated with the Oceans Protection Plan. Data are downloaded and quality controlled when pacea is updated (Kellogg et al. 2021).\nThe data-wrangling process applies buoy quality-control flags, accounts for Pacific Standard Time rather than daylight-saving time, removes flagged or unsuitable observations, and calculates a daily mean from high-frequency measurements. The result is a daily SST record suitable for examining seasonal cycles, short-term events, interannual variability, and station-specific climatologies.\nThe buoy_metadata object provides the station identifier, common name, buoy type, coordinates, water depth, and plotting labels for all 19 buoys.\nStation ID\nName\nType\nLatitude\nLongitude\nWater depth (m)\n\n\n\nC46184\nNorth NOMAD\nNOMAD\n53.90000\n-138.8670\n3200\n\n\nC46205\nWest Dixon Entrance\n3 metre discus\n54.16700\n-134.3300\n2675\n\n\nC46145\nCentral Dixon Entrance\n3 metre discus\n54.38300\n-132.4270\n257\n\n\nC46183\nNorth Hecate Strait\n3 metre discus\n53.61700\n-131.1050\n60\n\n\nC46181\nNanakwa Shoal\n3 metre discus\n53.83000\n-128.8317\n22\n\n\nC46208\nWest Moresby\n3 metre discus\n52.50000\n-132.7000\n2950\n\n\nC46147\nSouth Moresby\n3 metre discus\n51.83000\n-131.2170\n2000\n\n\nC46185\nSouth Hecate Strait\n3 metre discus\n52.40700\n-129.7830\n228\n\n\nC46004\nMiddle NOMAD\nNOMAD\n50.98300\n-135.7830\n3600\n\n\nC46207\nEast Dellwood Knolls\n3 metre discus\n50.87500\n-129.9170\n2215\n\n\nC46204\nWest Sea Otter\n3 metre discus\n51.36830\n-128.7500\n222\n\n\nC46036\nSouth NOMAD\nNOMAD\n48.35000\n-133.9300\n3500\n\n\nC46132\nSouth Brooks\n3 metre discus\n49.73000\n-127.9167\n2040\n\n\nC46206\nLa Perouse Bank\n3 metre discus\n48.83500\n-125.9983\n73\n\n\nC46131\nSentry Shoal\n3 metre discus\n49.90670\n-124.9850\n18\n\n\nC46146\nHalibut Bank\n3 metre discus\n49.34000\n-123.7270\n43\n\n\nC46304\nEntrance English Bay\nNA\n49.30167\n-123.3570\n—\n\n\nC46303\nS. Georgia Strait\nNA\n49.02500\n-123.4300\n—\n\n\nC46134\nECOBUOY_1\n3 metre discus\n48.65600\n-123.4830\n65\nFor more details, consult the package help files:\n?pacea::buoy_metadata\n?pacea::buoy_sst",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#view-data",
+    "href": "chapters/physical-drivers/buoy-data.html#view-data",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.2 View Data",
+    "text": "12.2 View Data\nThe pacea plotting method shows all available years for one buoy. The red line identifies the current year, and gaps indicate missing or excluded observations rather than an SST value of zero.\n\nShow codeplot(buoy_sst, stn_id = \"C46205\")\n\n\n\n\n\n\nFigure 12.1: Daily SST time series for West Dixon Entrance, C46205.\n\n\n\n\nFor a different station, change stn_id to one of the values shown in buoy_metadata. The plotting method accepts one station at a time.\n\nplot(buoy_sst, stn_id = \"C46146\") # Halibut Bank\nplot(buoy_sst, stn_id = \"C46184\") # North NOMAD",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#summary-and-trends",
+    "href": "chapters/physical-drivers/buoy-data.html#summary-and-trends",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.3 Summary and Trends",
+    "text": "12.3 Summary and Trends\n\n\n12.3.1 Current year buoy SST anomalies\nBuoy SST anomalies are calculated relative to the historical daily climatology for each station. The interactive plot below allows you to hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).\n\n\n\n\n\n\n\nFigure 12.2: Hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/physical-drivers/buoy-data.html#relevance-to-research-and-stock-assessments",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.4 Relevance to Research and Stock Assessments",
+    "text": "12.4 Relevance to Research and Stock Assessments\nFixed buoy observations can support environmental monitoring, model validation, marine heatwave detection, and local habitat interpretation. They are particularly useful for nearshore and shelf conditions that gridded products may smooth or mask.\nBuoy SST can be used to:\n\ndescribe local seasonal and interannual temperature patterns;\nprovide environmental covariates for recruitment, growth, survival, and distribution analyses;\nexamine the timing and intensity of warm events such as marine heatwaves;\nvalidate or compare with satellite and ocean-model temperature fields; and\nseparate unusual conditions from each station’s typical seasonal cycle.\n\nA buoy is not necessarily representative of an entire management area. Station position, depth, local circulation, freshwater influence, coastline exposure, and sensor history should be considered before extrapolating one record to a broader region.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#data-interpretation-and-caveats",
+    "href": "chapters/physical-drivers/buoy-data.html#data-interpretation-and-caveats",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.5 Data Interpretation and Caveats",
+    "text": "12.5 Data Interpretation and Caveats\n\nSST values are daily averages, not instantaneous temperatures.\nStation deployment periods differ, and missing years should not be interpreted as observed zero temperatures.\nCoastal stations can experience shallow-water heating, freshwater, tidal, and harbour effects that differ from offshore buoys.\nQuality-control procedures remove or exclude unsuitable observations, but refinements may continue as the data processing workflow develops.\nThe latest observations may be preliminary and should be checked against the data source before operational use.\nAnomaly results depend on the chosen climatology, completeness threshold, and maximum missing-day run.\nPoint measurements can differ from OISST or model grid-cell values because of footprint size, interpolation, and observation timing.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#variable-definitions",
+    "href": "chapters/physical-drivers/buoy-data.html#variable-definitions",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.6 Variable Definitions",
+    "text": "12.6 Variable Definitions\n\n12.6.1 buoy_sst\n\n\n\nVariable\nDescription\nUnit\n\n\n\ndate\nDate of the daily mean, based on UTC−8 hours\nDate\n\n\nstn_id\nBuoy station identifier\nIdentifier\n\n\nsst\nDaily mean sea-surface temperature\n°C\n\n\n\n12.6.2 buoy_metadata\n\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nwmo_id\nWorld Meteorological Organization station identifier\nIdentifier\n\n\nname\nCommon station name\nText\n\n\ntype\nBuoy or mooring type\nText\n\n\nlatitude\nStation latitude\nDecimal degrees north\n\n\nlongitude\nStation longitude\nDecimal degrees east\n\n\nwater_depth_m\nWater depth at the station\nmetres\n\n\ncol_key\nColour used in pacea plotting\nHex colour\n\n\nstn_id\nStation identifier prefixed with C\n\nIdentifier\n\n\nname_key\nStation identifier combined with common name\nText",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#get-the-data",
+    "href": "chapters/physical-drivers/buoy-data.html#get-the-data",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n12.7 Get the Data",
+    "text": "12.7 Get the Data\n\nShow codelibrary(pacea)\n\nbuoy_metadata\nbuoy_sst\n\nbuoy_sst %&gt;%\n  dplyr::filter(stn_id == \"C46146\")\n\n\nBoth objects are distributed with pacea and can be subset, summarized, exported, or analyzed directly in R.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html#references",
+    "href": "chapters/physical-drivers/buoy-data.html#references",
+    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
@@ -1155,19 +1231,9 @@
     "href": "chapters/references.html",
     "title": "References",
     "section": "",
-    "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nNational Oceanic and Atmospheric Administration. 2026. Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. https://www.ncei.noaa.gov/products/optimum-interpolation-sst.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015b. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. http://yihui.org/knitr/.\n\n\nXie, Yihui. 2015a. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
+    "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHobday, Alistair J., Lisa V. Alexander, Sarah E. Perkins, et al. 2016. “A Hierarchical Approach to Defining Marine Heatwaves.” Progress in Oceanography 141: 227–38. https://doi.org/10.1016/j.pocean.2015.12.014.\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nNational Oceanic and Atmospheric Administration. 2026. Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. https://www.ncei.noaa.gov/products/optimum-interpolation-sst.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
     "crumbs": [
       "References"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/0physical-drivers.html",
-    "href": "chapters/physical-drivers/0physical-drivers.html",
-    "title": "Physical Drivers",
-    "section": "",
-    "text": "This section contains physical spatial and tabular data and provided by pacea.\n\n\nObject\nData type\nDescription\n\n\n\noisst_month\nSpatial\nMonthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\noisst_7day\nSpatial\n7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid\n\n\nHotssea\nSpatial\nSalish Sea physical ocean model\n\n\nBCCM\nSpatial\nBritish Columbia Continental Margin physical ocean model\n\n\nBuoy data\nTabular\nBuoy-based sea-surface-temperature observations",
-    "crumbs": [
-      "Physical Drivers"
     ]
   }
 ]

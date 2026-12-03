@@ -146,6 +146,64 @@ plot(oisst_7day,
 )
 ```
 
+## Summary and trends
+
+Coming soon!
+
+## Relevance to Research and Stock Assessments
+
+OISST fields can support:
+
+* habitat and species-distribution analyses based on absolute temperature or thermal anomalies;
+* identification of marine heatwaves and unusually warm or cool seasons;
+* environmental covariates in recruitment, growth, survival, and distribution models;
+* spatial summaries aligned with survey strata, fishing areas, or stock-management regions;
+* detection of seasonal warming or cooling and comparison with longer-term climate variability; and
+* comparison of regional SST conditions with climate indices such as the PDO and ONI.
+
+Because spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation.
+
+## Data Interpretation and Caveats
+
+* OISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.
+* The latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.
+* OISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields [@huang2021].
+* Interannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.
+* Large map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.
+
+## Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Calendar year of the estimate | Year |
+| `month` | Calendar month in `oisst_month` | 1–12 |
+| `week` | Calendar week in `oisst_7day` | 1–53 |
+| `sst` | Mean sea-surface temperature | °C |
+| `sst_sd` | Standard deviation of the SST estimate within the aggregation period | °C |
+| `sst_n` | Number of source samples contributing to the estimate | Count |
+| `start_date` | First date included in the temporal mean | Date |
+| `end_date` | Last date included in the temporal mean | Date |
+| `geometry` | Grid-cell-centroid point location in WGS 84; `r monthly_grid_cells` grid cells| EPSG:4326 |
+
+`sst_sd` and `sst_n` describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.
+
+
+## Get the Data
+
+```{r get-data-oisst, echo=TRUE, eval=FALSE}
+library(pacea)
+
+oisst_month
+oisst_7day
+```
+
+Both objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.
+
+## References {.unnumbered}
+
+<!--
+# STUFF NOT NEEDED BELOW
+
 ## Working with the Spatial Data
 
 ### Subsetting a month or week
@@ -237,58 +295,4 @@ plot(monthly_anomalies)
 ```
 
 An anomaly is the deviation from a reference climatology and therefore depends on the chosen baseline years. Analysts should state the baseline explicitly and avoid comparing anomalies produced against different reference periods.
-
-## Summary and trends
-
-Coming soon!
-
-## Relevance to Research and Stock Assessments
-
-OISST fields can support:
-
-* habitat and species-distribution analyses based on absolute temperature or thermal anomalies;
-* identification of marine heatwaves and unusually warm or cool seasons;
-* environmental covariates in recruitment, growth, survival, and distribution models;
-* spatial summaries aligned with survey strata, fishing areas, or stock-management regions;
-* detection of seasonal warming or cooling and comparison with longer-term climate variability; and
-* comparison of regional SST conditions with climate indices such as the PDO and ONI.
-
-Because spatial SST fields can be strongly correlated among nearby grid points and over time, analyses that treat every grid cell as an independent observation should account for spatial and temporal autocorrelation.
-
-## Data Interpretation and Caveats
-
-* OISST values are gridded estimates created through interpolation. They are not direct measurements at each grid-cell centroid.
-* The latest monthly or weekly observations may be preliminary and can change as NOAA completes quality control and archive updates.
-* OISST v2.1 is a Climate Data Record. Version changes or different reference periods can affect the absolute SST and anomaly fields [@huang2021].
-* Interannual warming, seasonal cycles, regional circulation, and local freshwater or bathymetric effects can all influence SST at the coast.
-* Large map requests can require substantial memory and rendering time. Subset the desired month, week, or years before producing comparative plots.
-
-## Variable Definitions
-
-| Variable | Description | Unit |
-|:--|:--|:--|
-| `year` | Calendar year of the estimate | Year |
-| `month` | Calendar month in `oisst_month` | 1–12 |
-| `week` | Calendar week in `oisst_7day` | 1–53 |
-| `sst` | Mean sea-surface temperature | °C |
-| `sst_sd` | Standard deviation of the SST estimate within the aggregation period | °C |
-| `sst_n` | Number of source samples contributing to the estimate | Count |
-| `start_date` | First date included in the temporal mean | Date |
-| `end_date` | Last date included in the temporal mean | Date |
-| `geometry` | Grid-cell-centroid point location in WGS 84; `r monthly_grid_cells` grid cells| EPSG:4326 |
-
-`sst_sd` and `sst_n` describe the availability and variability of observations used in each grid-cell estimate. They are not independent uncertainty estimates for the resulting interpolated SST field.
-
-
-## Get the Data
-
-```{r get-data-oisst, echo=TRUE, eval=FALSE}
-library(pacea)
-
-oisst_month
-oisst_7day
-```
-
-Both objects are distributed with pacea and can be subset, transformed, exported, or visualized directly in R.
-
-## References {.unnumbered}
+-->

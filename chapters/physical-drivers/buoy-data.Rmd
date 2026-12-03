@@ -54,7 +54,8 @@ coldest_latest_buoy <- latest_anomaly %>%
 
 **Duration:** `r format(buoy_start, "%d %B %Y")`–`r format(buoy_end, "%d %B %Y")`
 
-**Source:** [Environment and Climate Change Canada](https://data.cioospacific.ca/erddap/) and Fisheries and Oceans Canada
+**Source:** Data access: [Environment and Climate Change Canada](https://data.cioospacific.ca/erddap/info/ECCC_MSC_BUOYS/index.html) and [Fisheries and Oceans Canada](https://data.cioospacific.ca/erddap/info/DFO_MEDS_BUOYS/index.html) \
+&emsp;&emsp;&emsp;&ensp; Dataset: [ECCC MSC Buoys](https://www.canada.ca/en/environment-climate-change/services/general-marine-weather-information/observations/buoy.html) and [DFO MEDS Buoys](https://www.pac.dfo-mpo.gc.ca/science/oceans/data-donnees/buoydata-donneebouee/index-eng.html)
 
 **Vignettes:** [Buoy SST data](https://pbs-assess.github.io/pacea/vignettes/buoys.html); [Buoy SST anomalies](https://pbs-assess.github.io/pacea/vignettes/buoy_anomalies.html)
 
@@ -65,23 +66,6 @@ The `pacea` package includes daily mean sea-surface temperature (SST) measuremen
 The data combine historical and near-real-time records from Environment and Climate Change Canada (ECCC) and Fisheries and Oceans Canada (DFO). DFO supplies historical and updated observations for 17 stations, while ECCC supplies the two most recent stations associated with the Oceans Protection Plan. Data are downloaded and quality controlled when `pacea` is updated [@kellogg2021].
 
 The data-wrangling process applies buoy quality-control flags, accounts for Pacific Standard Time rather than daylight-saving time, removes flagged or unsuitable observations, and calculates a daily mean from high-frequency measurements. The result is a daily SST record suitable for examining seasonal cycles, short-term events, interannual variability, and station-specific climatologies.
-
-### What the measurements represent
-
-`buoy_sst` contains a measured SST value for each available station-date combination. It is not a spatially complete or gridded product: observations are point measurements that may represent conditions at one buoy, although large areas of the coast or open ocean can have mesoscale differences between stations.
-
-Raw SST values are useful for identifying absolute temperature conditions, while anomalies are useful for comparing a station month with its own climatological conditions. Anomalies in `pacea` are relative to a 1991–2020 baseline by default, although the calculation period and data-completeness criteria can be changed.
-
-For more details, consult the package help files:
-
-```{r help-buoy-data, echo=TRUE, eval=FALSE}
-#| code-fold: false
-?pacea::buoy_metadata
-?pacea::buoy_sst
-?calculate_anomalies
-```
-
-## Buoy Locations and Metadata
 
 The `buoy_metadata` object provides the station identifier, common name, buoy type, coordinates, water depth, and plotting labels for all `r buoy_station_count` buoys.
 
@@ -94,31 +78,14 @@ knitr::kable(
 )
 ```
 
-The stations include three-metre discus buoys, NOMAD buoys, and two coastal monitoring stations (C46303 and C46304) that do not currently have a buoy type or water depth listed. Three NOMAD stations are generally offshore and in deep water, whereas the remaining stations represent coastal shelf, bank, harbour, and offshore locations.
 
-## Data Coverage
+For more details, consult the package help files:
 
-The package currently contains `r format(buoy_rows, big.mark = ",")` daily SST records. The earliest available data begin in September 1987, but coverage differs among stations because deployments, removals, maintenance gaps, and telemetry outages differ by location.
-
-```{r buoy-coverage-table}
-coverage_table <- buoy_metadata %>%
-  dplyr::select(stn_id, name) %>%
-  dplyr::left_join(buoy_ranges, by = "stn_id") %>%
-  dplyr::mutate(
-    stn_id = as.character(stn_id),
-    name = as.character(name),
-    Coverage = paste(format(start, "%Y-%m-%d"), "to", format(end, "%Y-%m-%d"))
-  ) %>%
-  dplyr::arrange(start, name)
-
-knitr::kable(
-  coverage_table %>% dplyr::select(name, stn_id, Coverage, observations),
-  col.names = c("Buoy", "Station ID", "Date coverage", "Daily observations"),
-  align = c("l", "l", "l", "r")
-)
+```{r help-buoy-data, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?pacea::buoy_metadata
+?pacea::buoy_sst
 ```
-
-Data for the package are updated periodically. The latest date is `r format(buoy_end, "%d %B %Y")`, and recent observations may differ from the latest real-time buoy website if the package has not been updated since a telemetry or quality-control revision.
 
 ## View Data
 
@@ -132,35 +99,13 @@ For a different station, change `stn_id` to one of the values shown in `buoy_met
 
 ```{r plot-buoy-example, echo=TRUE, eval=FALSE}
 #| code-fold: false
-plot(buoy_sst, stn_id = "C46146")  # Halibut Bank
-plot(buoy_sst, stn_id = "C46184")  # North NOMAD
-```
-
-### Selecting buoy data
-
-The object can be subset and summarized using standard dplyr operations:
-
-```{r subset-buoy-data, echo=TRUE, eval=FALSE}
-#| code-fold: false
-halibut_bank <- buoy_sst %>%
-  dplyr::filter(stn_id == "C46146")
-
-summer_halibut_bank <- halibut_bank %>%
-  dplyr::filter(lubridate::month(date) %in% 6:8)
-
-buoy_sst %>%
-  dplyr::filter(date >= as.Date("2025-01-01")) %>%
-  dplyr::group_by(stn_id) %>%
-  dplyr::summarise(
-    mean_sst = mean(sst, na.rm = TRUE),
-    minimum_sst = min(sst, na.rm = TRUE),
-    maximum_sst = max(sst, na.rm = TRUE),
-    .groups = "drop"
-  )
+plot(buoy_sst, stn_id = "C46146") # Halibut Bank
+plot(buoy_sst, stn_id = "C46184") # North NOMAD
 ```
 
 ## Summary and Trends
 
+<!--
 Daily SST values in `buoy_sst` span approximately `r round(buoy_min_sst, 2)`–`r round(buoy_max_sst, 2)` °C across all stations. The warmest and coolest values occur in different locations and seasons, so the full range should not be interpreted as a range at one buoy.
 
 ```{r buoy-summary-table}
@@ -193,6 +138,304 @@ knitr::kable(
 ```
 
 Summary statistics should be interpreted together with station exposure, water depth, deployment period, and missing observations. Offshore NOMAD buoys and shallow coastal buoys respond differently to seasonal heating, wind mixing, and upwelling.
+--> 
+
+### Current year buoy SST anomalies
+
+Buoy SST anomalies are calculated relative to the historical daily climatology for each station. The interactive plot below allows you to hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).
+
+```{r}
+#| label: fig-buoy-sst-anomaly
+#| fig-cap: "Hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right)."
+#| warning: false
+#| message: false
+library(dplyr)
+library(tidyr)
+library(lubridate)
+library(plotly)
+library(crosstalk)
+
+# 1. Clean metadata
+meta_clean <- buoy_metadata %>%
+  mutate(
+    longitude = as.numeric(as.character(longitude)),
+    latitude = as.numeric(latitude),
+    stn_id = as.character(stn_id),
+    name = as.character(name),
+    col_key = as.character(col_key)
+  )
+
+# 2. Calculate daily climatology and current-year temperature anomaly (Jan 1 - present)
+target_year <- max(year(buoy_sst$date), na.rm = TRUE)
+
+sst_processed <- buoy_sst %>%
+  mutate(
+    stn_id = as.character(stn_id),
+    year = year(date),
+    doy = yday(date)
+  ) %>%
+  filter(doy <= 365)
+
+# Historical daily baseline (all years prior to target_year)
+climatology <- sst_processed %>%
+  filter(year < target_year) %>%
+  group_by(stn_id, doy) %>%
+  summarise(
+    clim_sst = mean(sst, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Pad full Jan 1 to latest available date so every buoy has a continuous timeline
+max_current_date <- max(sst_processed$date[sst_processed$year == target_year], na.rm = TRUE)
+full_dates <- seq.Date(as.Date(paste0(target_year, "-01-01")), max_current_date, by = "day")
+
+current_anom <- expand_grid(
+  stn_id = meta_clean$stn_id,
+  date = full_dates
+) %>%
+  mutate(doy = yday(date)) %>%
+  filter(doy <= 365) %>%
+  left_join(
+    sst_processed %>% filter(year == target_year) %>% select(stn_id, date, sst),
+    by = c("stn_id", "date")
+  ) %>%
+  left_join(climatology, by = c("stn_id", "doy")) %>%
+  mutate(anomaly = sst - clim_sst) %>%
+  left_join(meta_clean, by = "stn_id") %>%
+  arrange(stn_id, date)
+
+# 3. Create linked Crosstalk SharedData objects
+shared_meta <- SharedData$new(meta_clean, key = ~stn_id, group = "buoy_group")
+shared_anom <- SharedData$new(current_anom, key = ~stn_id, group = "buoy_group")
+
+buoy_colors <- setNames(meta_clean$col_key, meta_clean$stn_id)
+
+# 4. Build combined plot with explicit side-by-side domains (no subplot squishing)
+fig <- plot_ly(colors = buoy_colors) %>%
+  # Left Panel: Map trace
+  add_trace(
+    data = shared_meta,
+    lat = ~latitude,
+    lon = ~longitude,
+    type = "scattergeo",
+    mode = "markers",
+    color = ~stn_id,
+    text = ~ paste0(
+      "<b>", name_key, "</b><br>",
+      "Type: ", type, "<br>",
+      "Depth: ", water_depth_m, " m"
+    ),
+    hoverinfo = "text",
+    marker = list(size = 11, line = list(color = "black", width = 1)),
+    showlegend = FALSE
+  ) %>%
+  # Right Panel: Overlapping anomaly lines
+  add_trace(
+    data = shared_anom,
+    x = ~date,
+    y = ~anomaly,
+    type = "scatter",
+    mode = "lines",
+    color = ~stn_id,
+    connectgaps = FALSE,
+    text = ~ paste0(
+      "<b>", name_key, "</b><br>",
+      "Date: ", date, "<br>",
+      "SST: ", ifelse(is.na(sst), "No data", paste0(round(sst, 2), " °C")), "<br>",
+      "Anomaly: ", ifelse(is.na(anomaly), "No data", paste0(sprintf("%+.2f", anomaly), " °C"))
+    ),
+    hoverinfo = "text",
+    line = list(width = 1.8),
+    showlegend = FALSE
+  ) %>%
+  layout(
+    title = list(
+      text = paste0("NE Pacific Buoy SST Anomalies (", target_year, ")"),
+      x = 0.5
+    ),
+    # Constrain map strictly to left 42% of figure
+    geo = list(
+      domain = list(x = c(0.0, 0.42), y = c(0.05, 0.95)),
+      scope = "north america",
+      resolution = 50,
+      showland = TRUE,
+      landcolor = "#EAEAEA",
+      showocean = TRUE,
+      oceancolor = "#F7FBFF",
+      showcoastlines = TRUE,
+      coastlinecolor = "#888888",
+      lonaxis = list(range = c(-142, -122)),
+      lataxis = list(range = c(47, 56))
+    ),
+    # Constrain anomaly plot strictly to right 50% with clean gap and crisp axes
+    xaxis = list(
+      domain = c(0.50, 0.98),
+      title = list(text = paste0("Date (", target_year, ")"), standoff = 12),
+      range = c(as.Date(paste0(target_year, "-01-01")), max_current_date),
+      tickformat = "%b %d",
+      showline = TRUE,
+      linecolor = "black",
+      linewidth = 1.5,
+      ticks = "outside",
+      tickcolor = "black",
+      showgrid = TRUE,
+      gridcolor = "#EEEEEE",
+      zeroline = FALSE
+    ),
+    yaxis = list(
+      anchor = "x",
+      domain = c(0.08, 0.92),
+      title = list(text = "SST Anomaly (°C)", standoff = 10),
+      showline = TRUE,
+      linecolor = "black",
+      linewidth = 1.5,
+      ticks = "outside",
+      tickcolor = "black",
+      showgrid = TRUE,
+      gridcolor = "#EEEEEE",
+      zeroline = TRUE,
+      zerolinecolor = "gray40",
+      zerolinewidth = 1.2
+    ),
+    margin = list(t = 60, b = 50, l = 20, r = 20)
+  ) %>%
+  highlight(
+    on = "plotly_hover",
+    off = "plotly_doubleclick",
+    opacityDim = 0.12,
+    selected = attrs_selected(line = list(width = 3.5))
+  )
+
+fig
+```
+
+## Relevance to Research and Stock Assessments
+
+Fixed buoy observations can support environmental monitoring, model validation, marine heatwave detection, and local habitat interpretation. They are particularly useful for nearshore and shelf conditions that gridded products may smooth or mask.
+
+Buoy SST can be used to:
+
+* describe local seasonal and interannual temperature patterns;
+* provide environmental covariates for recruitment, growth, survival, and distribution analyses;
+* examine the timing and intensity of warm events such as marine heatwaves;
+* validate or compare with satellite and ocean-model temperature fields; and
+* separate unusual conditions from each station's typical seasonal cycle.
+
+A buoy is not necessarily representative of an entire management area. Station position, depth, local circulation, freshwater influence, coastline exposure, and sensor history should be considered before extrapolating one record to a broader region.
+
+## Data Interpretation and Caveats
+
+* SST values are daily averages, not instantaneous temperatures.
+* Station deployment periods differ, and missing years should not be interpreted as observed zero temperatures.
+* Coastal stations can experience shallow-water heating, freshwater, tidal, and harbour effects that differ from offshore buoys.
+* Quality-control procedures remove or exclude unsuitable observations, but refinements may continue as the data processing workflow develops.
+* The latest observations may be preliminary and should be checked against the data source before operational use.
+* Anomaly results depend on the chosen climatology, completeness threshold, and maximum missing-day run.
+* Point measurements can differ from OISST or model grid-cell values because of footprint size, interpolation, and observation timing.
+
+## Variable Definitions
+
+### `buoy_sst`
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `date` | Date of the daily mean, based on UTC−8 hours | Date |
+| `stn_id` | Buoy station identifier | Identifier |
+| `sst` | Daily mean sea-surface temperature | °C |
+
+### `buoy_metadata`
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `wmo_id` | World Meteorological Organization station identifier | Identifier |
+| `name` | Common station name | Text |
+| `type` | Buoy or mooring type | Text |
+| `latitude` | Station latitude | Decimal degrees north |
+| `longitude` | Station longitude | Decimal degrees east |
+| `water_depth_m` | Water depth at the station | metres |
+| `col_key` | Colour used in pacea plotting | Hex colour |
+| `stn_id` | Station identifier prefixed with `C` | Identifier |
+| `name_key` | Station identifier combined with common name | Text |
+
+<!--
+### Anomaly results
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `clim_sst_mean` | Mean station-month SST for the climatology period | °C |
+| `clim_sst_sd` | Standard deviation of the station-month climatology | °C |
+| `clim_sst_n` | Number of valid daily observations used in the climatology | Count |
+| `sst_mean` | Mean SST for the station-year-month | °C |
+| `sst_n` | Number of valid daily observations used for the monthly mean | Count |
+| `sst_anomaly` | Monthly mean minus the station-month climatology | °C |
+-->
+
+## Get the Data
+
+```{r get-data-buoy, echo=TRUE, eval=FALSE}
+library(pacea)
+
+buoy_metadata
+buoy_sst
+
+buoy_sst %>%
+  dplyr::filter(stn_id == "C46146")
+```
+
+Both objects are distributed with `pacea` and can be subset, summarized, exported, or analyzed directly in R.
+
+## References {.unnumbered}
+
+<!--
+# STUFF NOT NEEDED BELOW
+
+### Selecting buoy data
+
+The object can be subset and summarized using standard dplyr operations:
+
+```{r subset-buoy-data, echo=TRUE, eval=FALSE}
+#| code-fold: false
+halibut_bank <- buoy_sst %>%
+  dplyr::filter(stn_id == "C46146")
+
+summer_halibut_bank <- halibut_bank %>%
+  dplyr::filter(lubridate::month(date) %in% 6:8)
+
+buoy_sst %>%
+  dplyr::filter(date >= as.Date("2025-01-01")) %>%
+  dplyr::group_by(stn_id) %>%
+  dplyr::summarise(
+    mean_sst = mean(sst, na.rm = TRUE),
+    minimum_sst = min(sst, na.rm = TRUE),
+    maximum_sst = max(sst, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+## Data Coverage
+
+The package currently contains `r format(buoy_rows, big.mark = ",")` daily SST records. The earliest available data begin in September 1987, but coverage differs among stations because deployments, removals, maintenance gaps, and telemetry outages differ by location.
+
+```{r buoy-coverage-table}
+coverage_table <- buoy_metadata %>%
+  dplyr::select(stn_id, name) %>%
+  dplyr::left_join(buoy_ranges, by = "stn_id") %>%
+  dplyr::mutate(
+    stn_id = as.character(stn_id),
+    name = as.character(name),
+    Coverage = paste(format(start, "%Y-%m-%d"), "to", format(end, "%Y-%m-%d"))
+  ) %>%
+  dplyr::arrange(start, name)
+
+knitr::kable(
+  coverage_table %>% dplyr::select(name, stn_id, Coverage, observations),
+  col.names = c("Buoy", "Station ID", "Date coverage", "Daily observations"),
+  align = c("l", "l", "l", "r")
+)
+```
+
+Data for the package are updated periodically. The latest date is `r format(buoy_end, "%d %B %Y")`, and recent observations may differ from the latest real-time buoy website if the package has not been updated since a telemetry or quality-control revision.
+
 
 ## Climatologies and Anomalies
 
@@ -233,11 +476,13 @@ The vignette's plotting options can also show a selected season or one or more m
 plot(all_buoys_anomalies, months = 12)
 plot(all_buoys_anomalies, months = 4:6)
 plot(all_buoys_anomalies,
-     months = c(12, 1, 2, 3),
-     stn_id_to_plot = "C46146")
+  months = c(12, 1, 2, 3),
+  stn_id_to_plot = "C46146"
+)
 plot(all_buoys_anomalies,
-     stn_id_to_plot = "C46146",
-     sst_plot = "count")
+  stn_id_to_plot = "C46146",
+  sst_plot = "count"
+)
 ```
 
 ### Interpreting anomaly coverage
@@ -261,83 +506,10 @@ all_buoys_25_days <- calculate_anomalies(
 )
 
 plot(all_buoys_25_days,
-     stn_id_to_plot = "C46146",
-     months = c(12, 1, 2))
+  stn_id_to_plot = "C46146",
+  months = c(12, 1, 2)
+)
 ```
 
 The default completeness settings are a pragmatic compromise. Tightening or relaxing them changes which observations enter the climatology and anomalies, so sensitivity checks are important.
-
-## Relevance to Research and Stock Assessments
-
-Fixed buoy observations can support environmental monitoring, model validation, marine heatwave detection, and local habitat interpretation. They are particularly useful for nearshore and shelf conditions that gridded products may smooth or mask.
-
-Buoy SST can be used to:
-
-* describe local seasonal and interannual temperature patterns;
-* provide environmental covariates for recruitment, growth, survival, and distribution analyses;
-* examine the timing and intensity of warm events such as marine heatwaves;
-* validate or compare with satellite and ocean-model temperature fields; and
-* separate unusual conditions from each station's typical seasonal cycle.
-
-A buoy is not necessarily representative of an entire management area. Station position, depth, local circulation, freshwater influence, coastline exposure, and sensor history should be considered before extrapolating one record to a broader region.
-
-## Variable Definitions
-
-### `buoy_metadata`
-
-| Variable | Description | Unit |
-|:--|:--|:--|
-| `wmo_id` | World Meteorological Organization station identifier | Identifier |
-| `name` | Common station name | Text |
-| `type` | Buoy or mooring type | Text |
-| `latitude` | Station latitude | Decimal degrees north |
-| `longitude` | Station longitude | Decimal degrees east |
-| `water_depth_m` | Water depth at the station | metres |
-| `col_key` | Colour used in pacea plotting | Hex colour |
-| `stn_id` | Station identifier prefixed with `C` | Identifier |
-| `name_key` | Station identifier combined with common name | Text |
-
-### `buoy_sst`
-
-| Variable | Description | Unit |
-|:--|:--|:--|
-| `date` | Date of the daily mean, based on UTC−8 hours | Date |
-| `stn_id` | Buoy station identifier | Identifier |
-| `sst` | Daily mean sea-surface temperature | °C |
-
-### Anomaly results
-
-| Variable | Description | Unit |
-|:--|:--|:--|
-| `clim_sst_mean` | Mean station-month SST for the climatology period | °C |
-| `clim_sst_sd` | Standard deviation of the station-month climatology | °C |
-| `clim_sst_n` | Number of valid daily observations used in the climatology | Count |
-| `sst_mean` | Mean SST for the station-year-month | °C |
-| `sst_n` | Number of valid daily observations used for the monthly mean | Count |
-| `sst_anomaly` | Monthly mean minus the station-month climatology | °C |
-
-## Data Interpretation and Caveats
-
-* SST values are daily averages, not instantaneous temperatures.
-* Station deployment periods differ, and missing years should not be interpreted as observed zero temperatures.
-* Coastal stations can experience shallow-water heating, freshwater, tidal, and harbour effects that differ from offshore buoys.
-* Quality-control procedures remove or exclude unsuitable observations, but refinements may continue as the data processing workflow develops.
-* The latest observations may be preliminary and should be checked against the data source before operational use.
-* Anomaly results depend on the chosen climatology, completeness threshold, and maximum missing-day run.
-* Point measurements can differ from OISST or model grid-cell values because of footprint size, interpolation, and observation timing.
-
-## Get the Data
-
-```{r get-data-buoy, echo=TRUE, eval=FALSE}
-library(pacea)
-
-buoy_metadata
-buoy_sst
-
-buoy_sst %>%
-  dplyr::filter(stn_id == "C46146")
-```
-
-Both objects are distributed with `pacea` and can be subset, summarized, exported, or analyzed directly in R.
-
-## References {.unnumbered}
+--->

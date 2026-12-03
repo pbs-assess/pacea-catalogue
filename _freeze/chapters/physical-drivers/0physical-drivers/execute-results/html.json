@@ -1,8 +1,8 @@
 {
-  "hash": "b4e34401d5ef578bb1fe4344273aaa3f",
+  "hash": "03c70bfdec29853f7cf5919fe0c43bef",
   "result": {
     "engine": "knitr",
-    "markdown": "# Physical Drivers {.unnumbered}\n\nThis section contains physical spatial and tabular data and provided by pacea.\n\n| Object | Data type | Description |\n|:--|:--|:--|\n| [`oisst_month`](oisst.Rmd) | Spatial | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| [`oisst_7day`](oisst.Rmd) | Spatial | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| Hotssea | Spatial | Salish Sea physical ocean model |\n| BCCM | Spatial | British Columbia Continental Margin physical ocean model |\n| Buoy data | Tabular | Buoy-based sea-surface-temperature observations |\n",
+    "markdown": "# Physical Drivers {.unnumbered}\n\nThis section contains physical spatial and tabular data and provided by pacea.\n\n| Object | Data type | Description |\n|:--|:--|:--|\n| [`oisst_month`](oisst.Rmd) | Spatial | Monthly mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| [`oisst_7day`](oisst.Rmd) | Spatial | 7-day mean sea-surface-temperature field on the British Columbia Exclusive Economic Zone grid |\n| Hotssea | Spatial | Salish Sea physical ocean model |\n| BCCM | Spatial | British Columbia Continental Margin physical ocean model |\n| [`buoy_sst`](buoy-data.Rmd) | Tabular | Daily sea-surface-temperature observations from 19 buoys in Canadian Pacific waters |\n",
     "supporting": [
       "0physical-drivers_files"
     ],
