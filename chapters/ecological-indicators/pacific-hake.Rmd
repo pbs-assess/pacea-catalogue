@@ -1,0 +1,171 @@
+# Pacific Hake
+
+```{r setup-hake, include=FALSE}
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+biomass_data <- hake_biomass
+recruitment_data <- hake_recruitment
+recent_biomass <- biomass_data[nrow(biomass_data), ]
+recent_recruitment <- recruitment_data[nrow(recruitment_data), ]
+recent_biomass_trend <- tryCatch(coef(lm(median ~ year,
+  data = biomass_data[biomass_data$year >= max(biomass_data$year) - 10, ]))[2],
+  error = function(e) NA)
+recent_recruitment_trend <- tryCatch(coef(lm(median ~ year,
+  data = recruitment_data[recruitment_data$year >= max(recruitment_data$year) - 10, ]))[2],
+  error = function(e) NA)
+trend_direction <- function(x) {
+  if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+}
+```
+
+**Data Type:** Annual coastwide stock assessment estimates
+
+**Spatial Scope:** Northeast Pacific, California to British Columbia; coastwide migratory stock
+
+**Duration:** 1966–2025
+
+**Source:** [2025 Pacific Hake/Whiting assessment](https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf)
+
+**Vignettes:** [Population estimates](https://pbs-assess.github.io/pacea/vignettes/populations.html)
+
+## Introduction
+
+Pacific Hake (or Pacific Whiting; `Merluccius productus`) is a large, highly migratory groundfish distributed along the west coast of North America. It is managed and assessed through the Joint U.S.-Canada Pacific Hake/Whiting Agreement. The stock assessment considers a single coastwide population extending from California to British Columbia [@johnson2025].
+
+Pacific Hake are important in Northeast Pacific ecosystem dynamics because of their abundance and their role as both predator and prey. Seasonal migration and variable recruitment can produce large interannual changes in biomass and in the proportion of the stock occurring in Canadian waters.
+
+In `pacea`, annual estimates are derived from a Bayesian statistical catch-at-age model fit to commercial catch-at-age data, acoustic survey biomass, an age-1 survey index, and survey and fishery age composition. The stock estimates represent uncertainty in the assessment model and are reported as posterior medians with 95% credible intervals.
+
+### Spawning biomass
+
+The `hake_biomass` object describes female spawning biomass at the start of each year. Values are in millions of tonnes:
+
+* `year`: assessment year;
+* `low`: 2.5th percentile;
+* `median`: posterior median; and
+* `high`: 97.5th percentile.
+
+Spawning biomass is distinct from total biomass because it represents mature females rather than the entire population.
+
+For more details:
+
+```{r help-hake-biomass, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?hake_biomass
+?hake_recruitment
+?hake_total_biomass_age_1
+```
+
+## View Data
+
+### Spawning biomass
+
+```{r fig-hake-biomass, echo=TRUE}
+#| label: fig-hake-biomass
+#| fig-cap: "Pacific Hake coastwide female spawning biomass from the most recent stock assessment."
+plot(hake_biomass)
+```
+
+The dots are annual posterior medians and the shaded region shows 95% credible intervals. The assessment estimates biomass at the start of the year.
+
+### Recruitment
+
+Recruitment is the estimated number of age-0 fish:
+
+```{r fig-hake-recruitment, echo=TRUE}
+#| label: fig-hake-recruitment
+#| fig-cap: "Pacific Hake coastwide age-0 recruitment from the most recent stock assessment."
+plot(hake_recruitment)
+```
+
+Recruitment estimates for the most recent years are highly uncertain because few or no observations inform these cohorts. These estimates may reflect recruitment priors and should generally be excluded from analyses that require data-informed recruitment.
+
+### Age-1 total biomass
+
+```{r fig-hake-age1, echo=TRUE}
+#| label: fig-hake-age1
+#| fig-cap: "Pacific Hake total age-1 biomass."
+plot(hake_total_biomass_age_1)
+```
+
+Unlike `hake_biomass`, `hake_total_biomass_age_1` includes female and male biomass and is measured in thousands of tonnes. Age-1 biomass may influence recruitment dynamics and has been linked to environmental and population processes.
+
+### Recruitment scaled to 2010 or R0
+
+Absolute recruitment estimates can be difficult to compare because of uncertainty in equilibrium recruitment scale. The package therefore provides recruitments divided by the 2010 estimate or by unfished equilibrium recruitment, $R_0$:
+
+```{r hake-scaled-recruitment, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot(hake_recruitment_over_2010)
+plot(hake_recruitment_over_R0)
+```
+
+Scaling removes some scale uncertainty and makes large recruitment events easier to compare across years.
+
+## Summary and Trends
+
+The latest available median female spawning biomass is `r round(recent_biomass$median, 3)` million tonnes in `r recent_biomass$year`, with a 95% credible interval from `r round(recent_biomass$low, 3)` to `r round(recent_biomass$high, 3)` million tonnes.
+
+The latest recruitment median is `r round(recent_recruitment$median, 3)` billion age-0 fish, with a credible interval from `r round(recent_recruitment$low, 3)` to `r round(recent_recruitment$high, 3)` billion fish. Recruitment estimates should be evaluated with caution for the final assessment year.
+
+| Metric | Value | Description |
+|:--|:--|:--|
+| Most recent biomass | `r round(recent_biomass$median, 3)` million tonnes | Female spawning biomass |
+| Recent biomass trend | `r trend_direction(recent_biomass_trend)` | Latest 10-year linear trend in posterior medians |
+| Most recent recruitment | `r round(recent_recruitment$median, 3)` billion fish | Age-0 recruitment |
+| Recent recruitment trend | `r trend_direction(recent_recruitment_trend)` | Latest 10-year linear trend in posterior medians |
+
+These trends describe posterior medians and do not account for uncertainty in every year. A flat or declining fitted trend should not be interpreted as a certainty of change.
+
+## Assessment Versions
+
+The assessment is updated annually. Unchanging versions are retained with the assessment year appended:
+
+```{r hake-assessment-versions, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hake_biomass_2023
+hake_biomass_2024
+hake_biomass_2025
+
+hake_recruitment_2023
+hake_recruitment_2024
+hake_recruitment_2025
+
+plot(hake_recruitment_over_R0_2025)
+```
+
+The un-suffixed objects contain the most recent assessment, while suffixes preserve repeatable scientific results. Historical estimates can change as survey and catch data are revised.
+
+## Relevance to Research and Stock Assessments
+
+Pacific Hake biomass and recruitment inform coastwide management, stock status, annual harvest advice, predator-prey relationships, and ecosystem models. Recruitment is also used to investigate ocean conditions and the drivers of strong and weak year classes [@vestfals2023].
+
+The coastwide scope is essential. A Canadian model or assessment that uses hake estimates should recognize that the biomass and recruitment values describe the full migratory stock, not a fixed Canadian population. Acoustic survey and environmental covariates may provide additional spatial or temporal resolution for Canadian waters.
+
+## Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Start year or assessment year | Year |
+| `low` | 2.5th percentile of the posterior | Millions of tonnes or billions of fish |
+| `median` | Posterior median estimate | Millions of tonnes or billions of fish |
+| `high` | 97.5th percentile of the posterior | Millions of tonnes or billions of fish |
+
+## Additional Data
+
+The package also includes recruitment deviations, recruitment ratios, age-1 biomass, and assessment-specific versions. These objects allow repeatable analyses and comparison among the 2023, 2024, and 2025 assessments.
+
+## Get the Data
+
+```{r get-data-hake, echo=TRUE, eval=FALSE}
+library(pacea)
+
+hake_biomass
+hake_recruitment
+hake_recruitment_deviations
+hake_total_biomass_age_1
+```
+
+## References {.unnumbered}
