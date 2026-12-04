@@ -3,7 +3,8 @@ author: "Travis Tai and Andrew Edwards"
 date: "December 1, 2026"
 bibliography: [book.bib, packages.bib]
 description: |
-  A catalogue of data and analytical resources provided by the pacea R package.
+  A catalogue of data and analytical resources provided by the pacea R package.\
+  Last rendered: *`r format(Sys.Date(), "%B %d, %Y")`*
 ---
 
 # Introduction {.unnumbered}
@@ -38,3 +39,9 @@ remotes::install_github("pbs-assess/pacea")
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 library(pacea)
 ```
+
+## Quick links
+
+- [News](https://github.com/pbs-assess/pacea/blob/main/NEWS.md) - get caught up in the latest pacea updates
+- [Vignettes table](chapters/vignettes-list.html) - browse the available vignettes and their descriptions
+- [pacea GitHub repository](https://github.com/pbs-assess/pacea) - access the source code, report issues, and contribute to the development of the pacea package

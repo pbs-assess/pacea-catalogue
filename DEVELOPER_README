@@ -1,0 +1,6 @@
+# NOTES TO DEVELOPERS
+
+Before rendering document locally, ensure latest version of pacea is installed using:
+remotes::install_github("pbs-assess/pacea")
+
+

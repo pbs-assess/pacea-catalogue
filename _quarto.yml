@@ -8,7 +8,7 @@ book:
   author: "Travis Tai"
   repo-url: https://github.com/MarEcosystemApproaches/pacea-catalogue
   sidebar:
-      title: "Table of Contents"
+      title: "Pacific Ecosystem Indicators Catalogue"
       collapse-level: 1
   chapters:
     # Introduction section =========================
@@ -37,11 +37,14 @@ book:
     # Ecological indicators section =========================
     - chapters/ecological-indicators/0ecological-indicators.Rmd
 
-    # Spatial data section =========================
+    # Spatial areas section =========================
     # - chapters/spatial-data/0spatial-data.Rmd
     
     # Ecosystem summaries section =========================
     # - chapters/ecosystem-summaries/0ecosystem-summaries.Rmd
+
+    # Vignettes section =========================
+    - chapters/vignettes-list.Rmd
 
     # References section =========================
     - chapters/references.Rmd

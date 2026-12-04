@@ -1235,5 +1235,35 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "chapters/vignettes-list.html",
+    "href": "chapters/vignettes-list.html",
+    "title": "Vignettes",
+    "section": "",
+    "text": "This section contains a list of vignettes available in the pacea package.\n\nSpatial & Oceanographic Models\nGridded physical, biogeochemical, and satellite ocean models (sf spatial objects).\n\n\nVignette\nDescription\n\n\n\nOISST\nOISST data and calculations and associated plotting functions.\n\n\nBCCM\nBCCM model results restricted to Canada’s Exclusive Economic Zone, calculations, and associated plotting functions.\n\n\nBCCM full\nBCCM model results over the full model domain, calculations, and associated plotting functions.\n\n\nHOTSSea\nHOTSSea model results and associated plotting functions.\n\n\nEnvironmental & Oceanographic Time Series\nPoint-location, river discharge, and broad-scale climate indices.\n\n\nVignette\nDescription\n\n\n\nClimate indices\nClimatic and oceanographic indices and associated plotting functions.\n\n\nBuoys\nCalculated daily mean sea surface temperatures and associated plotting functions.\n\n\nBuoy anomalies\nCalculating and plotting anomalies of the buoy sea surface temperatures in various ways. (NEW October 2026)\n\n\n\nFraser discharge\nFraser River discharge monthly means and peaks, and associated plotting functions.\n\n\nBiological & Population Data\nSpecies-specific abundance, biomass, and zooplankton estimates.\n\n\nVignette\nDescription\n\n\n\nPopulations\nEstimates of animal populations and associated plotting functions.\n\n\nZooplankton\nZooplankton anomalies for the Strait of Georgia, calculations, and associated plotting functions.\n\n\nSynthesis, Visualization & Spatial Tools\nCross-dataset summaries and spatial extraction utilities.\n\n\nVignette\nDescription\n\n\n\nEcosystem summary heatmaps\nProduce customisable ecosystem summary figures in a heatmap style, tailored to your species and area of interest. (NEW in October 2026)\n\n\n\nSpatial areas\nDetails of spatial areas in pacea and how to easily extract and plot values (such as from OISST and BCCM outputs) restricted to an area, list of predefined areas (lots of fisheries management areas coming soon), and how to create your own area. (NEW in October 2026)",
+    "crumbs": [
+      "Vignettes"
+    ]
+  },
+  {
+    "objectID": "chapters/vignettes-list.html#available-vignettes",
+    "href": "chapters/vignettes-list.html#available-vignettes",
+    "title": "Vignettes",
+    "section": "",
+    "text": "Vignette\nDescription\n\n\n\nEcosystem summary heatmaps\nProduce customisable ecosystem summary figures in a heatmap style, tailored to your species and area of interest. (NEW in October 2026)\n\n\n\nSpatial areas\nDetails of spatial areas in pacea and how to easily extract and plot values (such as from OISST and BCCM outputs) restricted to an area, list of predefined areas (lots of fisheries management areas coming soon), and how to create your own area. (NEW in October 2026)\n\n\n\nIndices\nClimatic and oceanographic indices and associated plotting functions.\n\n\nBuoys\nCalculated daily mean sea surface temperatures and associated plotting functions.\n\n\nBuoy anomalies\nCalculating and plotting anomalies of the buoy sea surface temperatures in various ways. (NEW October 2026)\n\n\n\nPopulations\nEstimates of animal populations and associated plotting functions.\n\n\nOISST\nOISST data and calculations and associated plotting functions.\n\n\nBCCM\nBCCM model results restricted to Canada’s Exclusive Economic Zone, calculations, and associated plotting functions.\n\n\nBCCM full\nBCCM model results over the full model domain, calculations, and associated plotting functions.\n\n\nHOTSSea\nHOTSSea model results and associated plotting functions.\n\n\nZooplankton\nZooplankton anomalies for the Strait of Georgia, calculations, and associated plotting functions.\n\n\nFraser discharge\nFraser River discharge monthly means and peaks, and associated plotting functions.",
+    "crumbs": [
+      "Vignettes"
+    ]
+  },
+  {
+    "objectID": "index.html#quick-links",
+    "href": "index.html#quick-links",
+    "title": "Pacific Ecosystem Indicators Catalogue",
+    "section": "Quick links",
+    "text": "Quick links\n\n\nNews - get caught up in the latest pacea updates\n\nVignettes table - browse the available vignettes and their descriptions\n\npacea GitHub repository - access the source code, report issues, and contribute to the development of the pacea package",
+    "crumbs": [
+      "Introduction"
+    ]
   }
 ]
