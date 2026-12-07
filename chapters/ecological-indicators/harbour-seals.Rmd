@@ -3,97 +3,46 @@
 ```{r setup-seals, include=FALSE}
 library(pacea)
 library(dplyr)
+library(lubridate)
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
 seal_data <- harbour_seals
 seal_start <- min(seal_data$date, na.rm = TRUE)
 seal_end <- max(seal_data$date, na.rm = TRUE)
+# latest 5-year seal abundance mean
 latest_seals <- seal_data %>%
-  dplyr::filter(date == max(date, na.rm = TRUE))
-coastwide_latest <- latest_seals %>% dplyr::filter(region == "Coastwide")
+  dplyr::filter(date >= max(date, na.rm = TRUE) - 5 * 365) %>%
+  dplyr::group_by(region) %>%
+  dplyr::summarise(
+    mean = mean(mean, na.rm = TRUE),
+    low = mean(low, na.rm = TRUE),
+    high = mean(high, na.rm = TRUE),
+    date_range = paste0(substr(min(date, na.rm = TRUE), 1, 4), " - ", substr(max(date, na.rm = TRUE), 1, 4)),
+    .groups = "drop"
+  )
 ```
 
-**Data Type:** Annual-to-subannual generalized additive model abundance estimates
+**Data Type:** Tabular annual-to-subannual GAM abundance estimates
 
-**Spatial Scope:** Seven British Columbia harbour-seal regions and coastwide
+**Spatial Scope:** Coastwide across British Columbia including seven harbour-seal regions
 
-**Duration:** 1965–2019
+**Duration:** `r substr(seal_start, 1, 4)`–`r substr(seal_end, 1, 4)`
 
 **Source:** [DFO Pacific Harbour Seal stock assessment, Science Advisory Report 2022/034](https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html)
 
-**Vignettes:** [Population estimates](https://pbs-assess.github.io/pacea/vignettes/populations.html)
+**Vignettes:** [Population estimates](https://pbs-assess.github.io/pacea/vignettes/populations.html#harbourseal)
 
 ## Introduction
 
-Pacific Harbour Seals (`Phoca vitulina richardsi`) are the most abundant pinniped species in the Northeast Pacific and occur in coastal and estuarine waters throughout British Columbia. Population trends are relevant to fish, shellfish, and ecosystem interactions, but abundance estimates are more difficult to derive than a fixed census because seals are counted while hauled out and adjust to environmental and survey conditions.
+Pacific Harbour Seals (*Phoca vitulina richardsi*) are the most abundant pinniped species in the Northeast Pacific and occur in coastal and estuarine waters throughout British Columbia. Population trends are relevant to fish, shellfish, and ecosystem interactions. Abundance estimates are more difficult to derive than a fixed census because seals are counted while hauled out and adjust to environmental and survey conditions.
 
-A coastwide survey conducted from 2015 to 2019 was used to inform the trends distributed by `pacea`. The estimates are from generalized additive models (GAMs) reproducing abundance trends developed for the DFO assessment [@dfo2022_seals].
+### Calculation and Interpretation
 
-The estimates are provided for:
+Pacific Harbour Seal abundance was estimated by using haul-out counts and aerial surveys in a Generalized Additive Models (GAMs) framework [@dfo2022_seals]. Estimates for regional abundance are corrected for survey coverage, survey timing relative to peak pupping, and the proportion of seals hauled out during surveys.
 
-* Strait of Georgia (SOG);
-* West Coast of Vancouver Island (WCVI);
-* Queen Charlotte Strait (QCS);
-* Discovery Passage (DP);
-* Central Mainland Coast (CMC);
-* Northern Mainland Coast (NMC);
-* Haida Gwaii (HG); and
-* Coastwide.
+The GAM framework produces smooth trends and confidence intervals. Therefore a smooth estimate should not be interpreted as a direct annual count. In addition, recent regional estimates can become uncertain as data availability or survey coverage changes.
 
-For details:
-
-```{r help-seals, echo=TRUE, eval=FALSE}
-#| code-fold: false
-?harbour_seals
-?harbour_seals_data_final_year
-```
-
-## View Data
-
-```{r fig-seals-coastwide, echo=TRUE}
-#| label: fig-seals-coastwide
-#| fig-cap: "Estimated Pacific Harbour Seal abundance across British Columbia regions and coastwide."
-plot(harbour_seals)
-```
-
-The plot follows the estimated abundance trends shown in DFO's assessment figure. A single region can be selected with `region`:
-
-```{r fig-seals-sog, echo=TRUE}
-#| label: fig-seals-sog
-#| fig-cap: "Estimated Pacific Harbour Seal abundance in the Strait of Georgia."
-plot(harbour_seals, region = "SOG")
-```
-
-Additional options include excluding the coastwide line or viewing only the estimated final data year for each region:
-
-```{r seal-options, echo=TRUE, eval=FALSE}
-#| code-fold: false
-plot(harbour_seals, include_coastwide = FALSE)
-harbour_seals_data_final_year
-```
-
-## Summary and Trends
-
-The GAM estimates are recorded at a time step of approximately 250 days, rather than at an exact annual interval. The `date` field should therefore be used instead of converting the estimates to a strict yearly time series.
-
-```{r seal-latest-table}
-knitr::kable(
-  latest_seals %>%
-    dplyr::mutate(
-      Estimate = paste0(formatC(round(mean), format = "f", digits = 0, big.mark = ","),
-                        " (", formatC(round(low), format = "f", digits = 0, big.mark = ","),
-                        "–", formatC(round(high), format = "f", digits = 0, big.mark = ","), ")")
-    ) %>%
-    dplyr::select(region, date, Estimate),
-  col.names = c("Region", "Latest estimate date", "Estimated abundance (95% confidence interval)")
-)
-```
-
-The latest coastwide estimate is `r if (nrow(coastwide_latest) == 1) formatC(round(coastwide_latest$mean), format = "f", digits = 0, big.mark = ",") else "not available"` seals. Confidence intervals are calculated on the log scale and then back-transformed.
-
-Regional estimates are not necessarily independent. Coastwide abundance is calculated from regional estimates, so adding the coastwide series to a regional dataset will duplicate the population estimate.
-
-## Regional Structure
+### Regional Structure
 
 | Region | Code | Approximate location |
 |:--|:--|:--|
@@ -105,31 +54,60 @@ Regional estimates are not necessarily independent. Coastwide abundance is calcu
 | Northern Mainland Coast | NMC | Northern mainland coast |
 | Haida Gwaii | HG | Haida Gwaii waters |
 | Coastwide | Coastwide | Sum of region-based estimates |
+\
+\
+For more details see pacea help file in R:
 
-## Calculation and Interpretation
-
-Pacific Harbour Seal abundance is estimated from surveys of haul-out counts and aerial survey information. Estimates for regional abundance are corrected for survey coverage, survey timing relative to peak pupping, and the proportion of seals hauled out during surveys.
-
-The GAM framework produces smooth trends and confidence intervals. A smooth estimate should not be interpreted as a direct annual count. In addition, recent regional estimates can become uncertain as data availability or survey coverage changes.
-
-```{r seal-region-summary, echo=TRUE, eval=FALSE}
+```{r help-seals, echo=TRUE, eval=FALSE}
 #| code-fold: false
-harbour_seals %>%
-  dplyr::filter(region != "Coastwide") %>%
-  dplyr::group_by(region) %>%
-  dplyr::summarise(
-    first_estimate = min(date),
-    final_estimate = max(date),
-    maximum_mean = max(mean, na.rm = TRUE),
-    .groups = "drop"
-  )
+?harbour_seals
 ```
+
+## View Data
+
+```{r fig-seals-coastwide, echo=TRUE}
+#| label: fig-seals-coastwide
+#| fig-cap: "Estimated Pacific Harbour Seal abundance across British Columbia regions and coastwide."
+plot(harbour_seals)
+```
+
+## Summary and Trends
+
+The GAM estimates are recorded at a time step of approximately 250 days, rather than at an exact annual interval. The `date` field should therefore be used instead of converting the estimates to a strict yearly time series.
+
+```{r seal-latest-table}
+knitr::kable(
+  latest_seals %>%
+    dplyr::mutate(
+      Estimate = paste0(
+        formatC(round(mean), format = "f", digits = 0, big.mark = ",")
+      ),
+      CI = paste0(
+        "(", formatC(round(low), format = "f", digits = 0, big.mark = ","),
+        "–", formatC(round(high), format = "f", digits = 0, big.mark = ","), ")"
+      )
+    ) %>%
+    dplyr::select(region, date_range, Estimate, CI),
+  col.names = c("Region", "Date range", "Estimated 5-year mean abundance", "95% confidence interval")
+)
+```
+
+Regional estimates are not necessarily independent. Coastwide abundance is calculated from regional estimates, so adding the coastwide series to a regional dataset will duplicate the population estimate. 
 
 ## Relevance to Research and Stock Assessments
 
 Harbour Seal abundance is relevant to predator-prey dynamics, marine mammal management, and ecosystem models. Seal predation has the potential to influence juvenile fish, salmon, shellfish, and local fisheries, although diet composition and foraging distribution vary among regions and seasons [@dfo2022_seals].
 
 These estimates can support trend comparisons, stock-status summaries, or ecosystem indicators. They should not be treated as a census or as spatially precise abundance within each region. Regional boundaries and survey limitations remain important.
+
+## Data Interpretation and Caveats
+
+* The GAM estimates are smoothed model outputs rather than direct annual population counts.
+* The time step is approximately 250 days, so the object is not a complete calendar-year series.
+* Regional confidence intervals and survey coverage differ by area.
+* Coastwide estimates are derived from regional estimates and should not be summed again.
+* Haul-out proportions and survey timing affect the relationship between counted seals and total abundance.
+* The assessment is based on surveys from 2015–2019 and should be used within that data context.
 
 ## Variable Definitions
 
@@ -141,18 +119,9 @@ These estimates can support trend comparisons, stock-status summaries, or ecosys
 | `mean` | Mean estimated abundance | Number of seals |
 | `high` | Upper 95% confidence-limit estimate on the log scale after back-transform | Number of seals |
 
-## Data Interpretation and Caveats
-
-* The GAM estimates are smoothed model outputs rather than direct annual population counts.
-* The time step is approximately 250 days, so the object is not a complete calendar-year series.
-* Regional confidence intervals and survey coverage differ by area.
-* Coastwide estimates are derived from regional estimates and should not be summed again.
-* Haul-out proportions and survey timing affect the relationship between counted seals and total abundance.
-* The assessment is based on surveys from 2015–2019 and should be used within that data context.
-
 ## Additional Data
 
-`harbour_seals_data_final_year` identifies the final data year used to inform each region. It is useful for distinguishing the last GAM estimate date from the final source observation year.
+The pacea object `harbour_seals_data_final_year` identifies the final data year used to inform each region. It is useful for distinguishing the last GAM estimate date from the final source observation year.
 
 ## Get the Data
 
@@ -161,8 +130,6 @@ library(pacea)
 
 harbour_seals
 harbour_seals_data_final_year
-
-plot(harbour_seals, region = "SOG")
 ```
 
 ## References {.unnumbered}

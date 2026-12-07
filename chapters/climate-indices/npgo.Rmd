@@ -20,7 +20,7 @@ recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_
 overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
-**Data Type:** Monthly tabular ocean climate index
+**Data Type:** Tabular monthly ocean climate index
 
 **Spatial Scope:** Northeast Pacific, 180° W–100° W and 25° N–62° N
 

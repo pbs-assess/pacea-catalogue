@@ -1,8 +1,8 @@
 {
-  "hash": "61d58da8538047f650bbfa94ae0ce972",
+  "hash": "513b3a3767e0c5321e99fd23f14d5c65",
   "result": {
     "engine": "knitr",
-    "markdown": "# Ecological Indicators {.unnumbered}\n\nThis section is reserved for ecological indicators provided by pacea.\n\nComing soon!\n",
+    "markdown": "# Ecological Indicators {.unnumbered}\n\nThis section contains biological and population time series data.\n\n| Object | Data type | Description |\n|:--|:--|:--|\n| [`Pacific hake`](pacific-hake.Rmd) | Tabular | Pacific hake population |\n| [`Pacific herring`](pacific-herring.Rmd) | Tabular | Pacific herring population |\n| [`Harbour seals`](harbour-seals.Rmd) | Tabular | Harbour seals population |\n| [`Zooplankton SOG`](zooplankton-sog.Rmd) | Tabular | Zooplankton population in the Strait of Georgia |\n\n",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"

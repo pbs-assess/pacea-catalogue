@@ -1,0 +1,147 @@
+# Zooplankton in the Strait of Georgia
+
+```{r setup-zooplankton, include=FALSE}
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+zooplankton_data <- zooplankton_sog
+zoo_latest <- zooplankton_data[nrow(zooplankton_data), ]
+zoo_start <- min(zooplankton_data$year, na.rm = TRUE)
+zoo_end <- max(zooplankton_data$year, na.rm = TRUE)
+zoo_species_count <- ncol(zooplankton_data) - 3
+
+# latest 10 year trend of total zooplankton anomalies
+zooplankton_lm <- zooplankton_data %>%
+  dplyr::filter(year >= (zoo_end - 9)) %>%
+  dplyr::summarise(trend = lm(total_biomass ~ year)$coefficients[2])
+zoo_trend <- zooplankton_lm$trend
+trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
+```
+
+**Data Type:** Annual biomass anomalies for zooplankton taxa
+
+**Spatial Scope:** Central and northern deep waters of the Strait of Georgia
+
+**Duration:** `r zoo_start`–`r zoo_end`
+
+**Source:** [DFO State of the Pacific Ocean reports](https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html)
+
+**Vignettes:** [Zooplankton anomalies in SOG](https://pbs-assess.github.io/pacea/vignettes/zooplankton.html)
+
+## Introduction
+
+Zooplankton biomass anomalies describe changes in lower-trophic-level community conditions in the central and northern Strait of Georgia. These data help link regional oceanography and productivity to fish recruitment and ecosystem dynamics [@perry2021; @young2023].
+
+The `zooplankton_sog` object in the `pacea` package extends estimates first calculated by Perry and collaborators through 2018. Kelly Young has subsequently updated the calculations through State of the Pacific Ocean reporting. The current object includes annual anomalies from `r zoo_start` through `r zoo_end`.
+
+### Spatial and sampling context
+
+Zooplankton are sampled at approximately 20 standardized stations on monthly surveys, mainly from February through October. Historical sampling is sporadic before 2015, while more recent sampling has greater spatial and temporal coverage.
+
+This dataset uses deep trawls from stations where bottom depth exceeds 50 m and vertical net hauls cover at least 70 m. Central and northern Strait of Georgia stations are averaged because they provide the most complete time series [@perry2021].
+
+The dataset represents a regional Strait of Georgia anomaly index, not a province-wide zooplankton estimate and not a species-by-species census.
+
+### Calculation of Zooplankton Biomass Anomalies
+
+For each species group, seasonal variability is removed by calculating a regional, log-scale biomass anomaly. A multi-year seasonal cycle is calculated as the climatological baseline and monthly conditions are compared against that baseline. Annual anomalies are then averaged within each year [@perry2021].
+
+Perry et al. (2021) used 1996–2010 for the historical climatology. The current `pacea` data use a multi-year climatology extending to the most recent year and include additional processed historical samples. Therefore, numerical values may differ from older publications.
+
+### Zooplankton Taxonomic Groups
+
+The `zooplankton_sog` object contains multiple taxonomic groups, each representing a different component of the zooplankton community:
+
+```{r zooplankton-groups, echo=TRUE}
+names(zooplankton_sog %>% select(-year, -number_samples, -volume_filtered))
+```
+
+For more details, consult the pacea help files:
+
+```{r help-zooplankton, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?zooplankton_sog
+```
+
+## View Data
+
+### Total biomass
+
+The default plot shows total zooplankton biomass anomalies:
+
+```{r fig-zooplankton-total, echo=TRUE}
+#| label: fig-zooplankton-total
+#| fig-cap: "Annual total zooplankton biomass anomaly in the central and northern Strait of Georgia."
+plot(zooplankton_sog)
+```
+
+### Individual species groups
+
+Another taxonomic group can be selected with `species_group`:
+
+```{r fig-zooplankton-cladocera, echo=TRUE}
+#| label: fig-zooplankton-cladocera
+#| fig-cap: "Annual cladoceran zooplankton biomass anomaly."
+plot(zooplankton_sog, species_group = "cladocera")
+```
+
+The axis label is selected automatically from `zooplankton_sog_axis_names`. A custom label can be supplied with the usual plotting `ylab` argument if needed.
+
+## Summary and Trends
+
+The latest annual total-biomass anomaly is `r round(zoo_latest$total_biomass, 3)` $\log_{10}(g\ m^{-2})$ in `r zoo_latest$year`, calculated from `r zoo_latest$number_samples` samples and `r format(round(zoo_latest$volume_filtered), big.mark = ",")` m³ of filtered water.
+
+The latest 10-year trend of total zooplankton anomalies is has increased at a rate of `r round(zoo_trend, 3)` $\log_{10}(g\ m^{-2})$ per year.
+
+## Relevance to Research and Stock Assessments
+
+Zooplankton biomass anomalies can indicate ecosystem-state changes that affect fish survival, growth, feeding conditions, and population dynamics. Perry et al. (2021) documented relationships between zooplankton variability and marine survival of Chinook and Coho salmon [@perry2021].
+
+Potential applications include:
+
+* salmon survival and recruitment models;
+* ecosystem and trophic comparisons;
+* marine heatwave and ocean-climate response analyses;
+* seasonal or annual State of the Pacific Ocean reporting; and
+* comparison of prey-community composition with predator or fisheries time series.
+
+An annual total-biomass anomaly may hide shifts in composition. Group-level analyses are useful because euphausiids, copepods, larvaceans, jellyfish, and other taxa vary in their phenology and have different ecological roles and relationships to fish.
+
+## Data Interpretation and Caveats
+
+* Anomalies describe departures from a seasonal climatology, not absolute biomass concentrations.
+* Historical sample coverage is less complete than recent surveys.
+* Data from 2019 onward were not included in the original Perry et al. (2021) study.
+* The current climatology used to calculate anomalies includes the entire span of years available in the dataset and differs from the 1996–2010 historical baseline used in older figures.
+* The central and northern Strait of Georgia are averaged, with emphasis on deep stations below 50 m.
+* Annual values can be affected by sampling frequency, net efficiency, processing, taxonomic revision, and geographic coverage.
+* The `number_samples` and `volume_filtered` values provide coverage context but do not eliminate sampling uncertainty.
+
+## Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Year of the calculated annual anomaly | Year |
+| `number_samples` | Number of samples used in annual calculations | Count |
+| `volume_filtered` | Total volume filtered across tows | m³ |
+| `total_biomass` | Total zooplankton biomass anomaly | $\log_{10}(g\ m^{-2})$ |
+| Species-group columns* | Annual anomaly for a taxonomic or functional group | $\log_{10}(g\ m^{-2})$ |
+ 
+\*the full list of the different taxonomic groups is listed above.
+
+## Additional Data
+
+* `zooplankton_sog_axis_names` provides standard axis labels and identifies taxa included in the Perry et al. Supplementary Figure S1. 
+* Annual snapshots such as `zooplankton_sog_2024` and `zooplankton_sog_2026` preserve the fixed version used in each State of the Pacific Ocean report.
+
+## Get the Data
+
+```{r get-data-zooplankton, echo=TRUE, eval=FALSE}
+library(pacea)
+
+zooplankton_sog
+zooplankton_sog_axis_names
+```
+
+## References {.unnumbered}

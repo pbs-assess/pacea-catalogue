@@ -23,7 +23,7 @@ recent_trend_direction <- trend_direction(recent_slope)
 overall_trend_direction <- trend_direction(overall_slope)
 ```
 
-**Data Type:** Monthly tabular climate index
+**Data Type:** Tabular monthly climate index
 
 **Spatial Scope:** North Pacific, poleward of 20° N
 

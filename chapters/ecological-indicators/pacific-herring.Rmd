@@ -7,6 +7,8 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
 herring_biomass <- herring_spawning_biomass
 herring_recruitment <- herring_recruitment
+earliest_biomass_year <- min(herring_biomass$year, na.rm = TRUE)
+earliest_recruitment_year <- min(herring_recruitment$year, na.rm = TRUE)
 latest_biomass_year <- max(herring_biomass$year, na.rm = TRUE)
 latest_recruitment_year <- max(herring_recruitment$year, na.rm = TRUE)
 latest_biomass <- herring_biomass %>%
@@ -15,11 +17,11 @@ latest_recruitment <- herring_recruitment %>%
   dplyr::filter(year == latest_recruitment_year)
 ```
 
-**Data Type:** Annual regional spawning-biomass and recruitment estimates
+**Data Type:** Tabular annual regional spawning-biomass and recruitment estimates
 
 **Spatial Scope:** Five major British Columbia stock-assessment regions
 
-**Duration:** Biomass 1951–2023; recruitment 1953–2023
+**Duration:** Biomass `r earliest_biomass_year`–`r latest_biomass_year`; recruitment `r earliest_recruitment_year`–`r latest_recruitment_year`
 
 **Source:** [DFO 2024 Pacific Herring stock-status update](https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf)
 
@@ -27,23 +29,31 @@ latest_recruitment <- herring_recruitment %>%
 
 ## Introduction
 
-Pacific Herring (`Clupea pallasii`) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) [@dfo2024_herring].
+Pacific Herring (*Clupea pallasii*) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) [@dfo2024_herring].
 
 The assessment results are generated with a Bayesian statistical catch-age model. `pacea` stores spawning-biomass estimates and age-2 recruitment estimates from the latest assessment, together with fixed assessment-year versions for reproducible analyses.
 
-### Spawning biomass
+### Data objects
 
-`herring_spawning_biomass` contains male and female spawning biomass in thousands of tonnes. It reports the median and 90% credible interval, defined by the 5th and 95th percentiles:
-
-* `year`: assessment year;
-* `region`: major herring region;
-* `low`: 5th percentile;
-* `median`: posterior median; and
-* `high`: 95th percentile.
+- `herring_spawning_biomass` contains male and female spawning biomass in thousands of tonnes. 
+- `herring_recruitment` contains age-2 recruitment estimates in billions of fish.
 
 The latest assessment projection for 2024 assumes zero catch and is not included in `pacea`. The values retained here cover the latest status estimates through 2023.
 
-For details:
+### Regional Structure
+
+| Region | Abbreviation | General area |
+|:--|:--|:--|
+| Haida Gwaii | HG | North-coast and Haida Gwaii waters |
+| Prince Rupert District | PRD | Prince Rupert and surrounding northern coast |
+| Central Coast | CC | Central British Columbia coast |
+| Strait of Georgia | SOG | Strait of Georgia assessment area |
+| West Coast of Vancouver Island | WCVI | West coast of Vancouver Island |
+
+Each region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.
+\
+\
+For more details on either object, consult the pacea help files:
 
 ```{r help-herring, echo=TRUE, eval=FALSE}
 #| code-fold: false
@@ -96,9 +106,11 @@ The latest status estimates for 2023 illustrate substantial differences among re
 ```{r herring-summary-table}
 summary_table <- latest_biomass %>%
   dplyr::left_join(
-    latest_recruitment %>% dplyr::select(region, recruitment_median = median,
-                                         recruitment_low = low,
-                                         recruitment_high = high),
+    latest_recruitment %>% dplyr::select(region,
+      recruitment_median = median,
+      recruitment_low = low,
+      recruitment_high = high
+    ),
     by = "region"
   ) %>%
   dplyr::mutate(
@@ -108,54 +120,30 @@ summary_table <- latest_biomass %>%
 
 knitr::kable(
   summary_table %>% dplyr::select(region, Biomass, Recruitment),
-  col.names = c("Region", "2023 spawning biomass, thousands of tonnes", "2023 age-2 recruitment, billions")
+  col.names = c("Region", "2023 spawning biomass, thousands of tonnes", "2023 age-2 recruitment, billions of fish")
 )
 ```
 
-The table gives posterior median estimates with 90% credible intervals. Regional values differ greatly in scale and in uncertainty, so ranks and trends should be calculated separately for each stock.
-
-```{r herring-recent-filter, echo=TRUE, eval=FALSE}
-#| code-fold: false
-herring_spawning_biomass %>%
-  dplyr::filter(region == "SOG", year >= 2010)
-
-herring_recruitment %>%
-  dplyr::filter(region == "SOG", year >= 2010)
-```
-
-## Regional Structure
-
-| Region | Abbreviation | General area |
-|:--|:--|:--|
-| Haida Gwaii | HG | North-coast and Haida Gwaii waters |
-| Prince Rupert District | PRD | Prince Rupert and surrounding northern coast |
-| Central Coast | CC | Central British Columbia coast |
-| Strait of Georgia | SOG | Strait of Georgia assessment area |
-| West Coast of Vancouver Island | WCVI | West coast of Vancouver Island |
-
-Each region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.
-
-## Assessment Updates
-
-Herring assessment results can change as model configurations and data are updated. `pacea` preserves the 2023 assessment separately:
-
-```{r herring-assessment-versions, echo=TRUE, eval=FALSE}
-#| code-fold: false
-herring_spawning_biomass_2023
-herring_recruitment_2023
-
-plot(herring_spawning_biomass_2023, region = "SOG")
-```
-
-The un-suffixed objects represent the latest assessment, whereas suffixed objects retain fixed results for repeatable analyses.
+The table gives posterior median estimates with 90% credible intervals. 
 
 ## Relevance to Research and Stock Assessments
 
-Pacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses.
+Pacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses. Additionally, herring spawning biomass and recruitment can also be used as correlates for other species, stock assessments, and  ecosystem models. 
 
 Herring recruitment can be used to compare cohort production with climate, prey, or predator conditions. Spawning biomass can indicate persistent changes in regional spawning stock, while year-specific biomass does not distinguish fishing effects from natural mortality or movement.
 
+## Data Interpretation and Caveats
+
+* Herring assessment results can change as model configurations and data are updated. 
+* Estimates for recent years may be revised as new data become available.
+* Very recent estimates may be particularly uncertain due to limited data informing the latest cohorts.
+* Spawning biomass and recruitment estimates are from Bayesian model posterior medians with 90% credible intervals.
+* Posterior medians and credible intervals reflect uncertainty in the model and data, and should be interpreted with caution, especially for recent years.
+* Minor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report [@dfo2024_herring].  
+
 ## Variable Definitions
+
+`herring_spawning_biomass` and `herring_recruitment` are measured as thousands of tonnes and billions of fish, respectively.
 
 | Variable | Description | Unit |
 |:--|:--|:--|
@@ -167,7 +155,9 @@ Herring recruitment can be used to compare cohort production with climate, prey,
 
 ## Additional Data
 
-Minor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report [@dfo2024_herring].
+As herring assessments are updated over time, spawning biomass and recruitment estimates can change. Therefore, `pacea` preserves the 2023 assessment separately:
+
+- `herring_spawning_biomass_2023` and `herring_recruitment_2023` contain the 2023 assessment results.
 
 ## Get the Data
 
@@ -176,8 +166,6 @@ library(pacea)
 
 herring_spawning_biomass
 herring_recruitment
-herring_spawning_biomass_2023
-herring_recruitment_2023
 ```
 
 ## References {.unnumbered}

@@ -20,7 +20,7 @@ recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_
 overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
-**Data Type:** Bi-monthly tabular El Niño–Southern Oscillation index
+**Data Type:** Tabular bi-monthly El Niño–Southern Oscillation index
 
 **Spatial Scope:** Tropical Pacific and global ENSO fields
 
