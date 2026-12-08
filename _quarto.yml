@@ -47,8 +47,11 @@ book:
     # Spatial areas section =========================
     # - chapters/spatial-data/0spatial-data.Rmd
     
-    # Ecosystem summaries section =========================
-    # - chapters/ecosystem-summaries/0ecosystem-summaries.Rmd
+    # Data synthesis, tools and summaries section =========================
+    # - part: chapters/synthesis-tools-summaries/0synthesis-tools-summaries.Rmd
+      # chapters:
+        # - chapters/synthesis-tools-summaries/heatmaps.Rmd
+        # - chapters/synthesis-tools-summaries/spatial-areas.Rmd
 
     # Vignettes section =========================
     - chapters/vignettes-list.Rmd
