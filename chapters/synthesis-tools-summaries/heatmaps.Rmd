@@ -1,62 +1,427 @@
-# Ecosystem Summaries:Heatmaps
+# Ecosystem Summary Heatmaps
 
-```{r setup-tabulardata-OBJECT, include=FALSE}
+```{r setup-ecosystem-heatmaps, include=FALSE}
 library(pacea)
 library(dplyr)
+
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
 
-**Data Type:**
+**Data Type:** Customisable ecosystem-synthesis tools
 
-**Spatial Scope:**
+**Spatial Scope:** Buoy stations, OISST grids, or user-defined ecosystem regions
 
-**Duration:**
+**Duration:** Species- and index-dependent
 
-**Source:**
+**Source:** `pacea` ecosystem-summary heatmap functions and vignette
 
-**Vignettes:**
+**Vignettes:** [Ecosystem summary heatmaps](https://pbs-assess.github.io/pacea/vignettes/ecosystem_summary_heatmaps.html); [Oceanographic and climate indices](https://pbs-assess.github.io/pacea/vignettes/indices.html)
 
 ## Introduction
 
-<!-- Add the scientific description and interpretation of this index. -->
+The ecosystem summary heatmap tools in `pacea` combine different kinds of ecosystem information into a common annual, dimensionless format [@paceaecosystemheatmaps]. They are intended for exploratory synthesis and for communicating relationships between climate, oceanographic, lower-trophic, fish, and mammal indicators.
 
-For more details see pacea help file in R:
+The workflow has two stages:
 
-```{r help-OBJECT, echo=TRUE, eval=FALSE}
+1. `create_index()` converts a supported `pacea` object into one annual standardised value for each year.
+2. `plot_indices()` combines several of those standardised indices into a single heatmap-style figure.
+
+This approach addresses a practical problem in ecosystem reporting: raw quantities are often measured in different units and over different scales. For example, sea-surface temperature is measured in degrees Celsius, herring biomass is measured in thousands of tonnes, and recruitment is measured in billions of fish. Standardising each series before plotting allows users to inspect relative patterns without one variable dominating only because of its units.
+
+The tools are exploratory and do not replace a statistical ecosystem model or causal analysis. Expert knowledge should determine whether an indicator is relevant to a stock or species of interest, whether an influence is expected in the same year or the following year, and whether a lower or higher value should be considered favourable.
+
+For function details:
+
+```{r help-ecosystem-heatmaps, echo=TRUE, eval=FALSE}
 #| code-fold: false
-?OBJECT
+?create_index
+?plot_indices
+?plot.pacea_index
 ```
 
-## View Data
+## Creating Annual Indices
 
-```{r plot-OBJECT, fig.cap="", echo=TRUE}
-plot(OBJECT)
+`create_index()` is a generic function. It dispatches to a method based on the class of the supplied `pacea` object. The returned object is a tibble of class `pacea_standardised_index` with:
+
+* `index`: the internal index name;
+* `year`: the year represented by the index;
+* `value`: the standardised annual value; and
+* `index_label`: a label used in plots.
+
+By default, the annual values are standardised by subtracting the mean and dividing by the standard deviation across the selected time series. The result is a dimensionless index. Negative values are below the mean and positive values are above the mean.
+
+The function currently supports population, recruitment, buoy, zooplankton, and climate or oceanographic objects, including OISST anomalies. Available calculations depend on the object class. For a particular input, check the corresponding method with `class(object)` and `?create_index.<class>`.
+
+### Population and zooplankton examples
+
+A few examples show how the same workflow applies to different ecological data:
+
+```{r create-population-indices, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hake_recruitment_index <- create_index(
+  hake_recruitment,
+  index_name = "hake_recruitment",
+  index_label = "Pacific Hake age-0 recruitment"
+)
+
+herring_recruitment_sog_index <- create_index(
+  herring_recruitment,
+  herring_region = "SOG",
+  index_name = "herring_recruitment_sog",
+  index_label = "Pacific Herring age-2 recruitment in SOG"
+)
+
+zooplankton_sog_index <- create_index(
+  zooplankton_sog,
+  zooplankton_species_group = "total_biomass",
+  index_name = "zooplankton_total_biomass",
+  index_label = "Total zooplankton biomass in SOG"
+)
+
+hake_recruitment_index
 ```
 
-## Summary and Trends
+Hake recruitment uses the posterior median by default. Herring recruitment uses the requested major stock region. Zooplankton uses the selected biomass anomaly column.
 
+### Buoy sea-surface temperature
 
+For `buoy_sst`, `create_index()` filters one station, calculates monthly anomalies with respect to a climatology, averages the requested months, and standardises the resulting annual series:
+
+```{r create-buoy-index, echo=TRUE, eval=FALSE}
+#| code-fold: false
+halibut_april_index <- create_index(
+  buoy_sst,
+  months = 4,
+  stn_id = "Halibut Bank",
+  index_name = "halibut_april_sst",
+  index_label = "Halibut Bank SST in April"
+)
+
+create_index(
+  buoy_sst,
+  months = 5:6,
+  stn_id = "C46205",
+  index_name = "west_dixon_may_june_sst"
+)
+```
+
+The default climatology uses a minimum of 15 daily SST values per month and rejects months with a long run of missing observations. These options can be relaxed or tightened, but the default data-quality criteria are generally recommended:
+
+```{r buoy-completeness, echo=TRUE, eval=FALSE}
+#| code-fold: false
+create_index(
+  buoy_sst,
+  months = 5:6,
+  stn_id = "C46205",
+  min_days_per_month = 6,
+  max_consecutive_missing_days = 24
+)
+```
+
+The `stn_id` argument accepts either a station identifier such as `C46146` or a common name such as `Halibut Bank`. Winter averages can wrap through January:
+
+```{r winter-buoy-index, echo=TRUE, eval=FALSE}
+#| code-fold: false
+create_index(
+  buoy_sst,
+  months = c(11, 12, 1, 2, 3),
+  stn_id = "Halibut Bank",
+  index_label = "Halibut Bank SST, Nov-Mar"
+)
+```
+
+For consecutive months, the result is assigned to the year containing those months. For December-to-March averages, the year is assigned to the year of January.
+
+### Climate and oceanographic indices
+
+All tabular indices with class `pacea_index` can be passed to `create_index()`. For example, a three-month ONI index can be made from November through January:
+
+```{r create-climate-index, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oni_nov_jan_index <- create_index(
+  oni,
+  months = c(11, 12, 1),
+  index_name = "oni_nov_jan",
+  index_label = "ONI, November-January"
+)
+
+pdo_april_september_index <- create_index(
+  pdo,
+  months = 4:9,
+  index_name = "pdo_apr_sep",
+  index_label = "PDO, April-September"
+)
+```
+
+The resulting ONI values are standardised like the rest of the heatmap index, so they should not be mistaken for the standard operational ONI anomaly definition.
+
+## OISST Spatial Indices
+
+OISST indices represent the mean anomaly over a selected set of months and, when requested, a specific polygon or spatial area. It is useful to inspect the spatial anomaly maps before creating an index.
+
+Calculate the monthly anomalies and plot them first:
+
+```{r oisst-anomaly-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oisst_anomalies <- calculate_anomalies(oisst_month)
+
+plot(oisst_anomalies,
+     months = 1:12,
+     years = 2014:2016)
+```
+
+Create a mean OISST anomaly for April through June across the full available EEZ domain:
+
+```{r oisst-index-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oisst_eez_apr_jun_index <- create_index(
+  oisst_anomalies,
+  months = 4:6,
+  index_name = "oisst_apr_to_jun_over_eez",
+  index_label = "OISST, April-June over EEZ"
+)
+
+oisst_eez_apr_jun_index
+```
+
+To create an area-specific index, calculate anomalies with the area, or pass the area directly into `create_index()`:
+
+```{r oisst-area-index, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oisst_area_126_apr_index <- create_index(
+  oisst_anomalies,
+  months = 4,
+  area = pfma_area_126_temp,
+  index_name = "oisst_apr_area_126",
+  index_label = "OISST in April over Area 126"
+)
+
+# Direct approach using oisst_month
+
+oisst_area_126_direct_index <- create_index(
+  oisst_month,
+  months = 4,
+  area = pfma_area_126_temp,
+  index_name = "oisst_apr_area_126",
+  index_label = "OISST in April over Area 126"
+)
+```
+
+The direct approach calculates the required anomalies internally. The two-stage approach is often preferable for a spatial analysis because the anomaly maps can be checked before aggregation.
+
+## Combining Indices with `plot_indices()`
+
+`plot_indices()` combines any number of objects created by `create_index()` into a rectangular heatmap. Arguments accept names corresponding to the supplied objects, not the raw data objects.
+
+```{r plot-indices-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot_indices(
+  halibut_april_index,
+  zooplankton_sog_index,
+  herring_recruitment_sog_index,
+  hake_recruitment_index,
+  years = 1996:2026,
+  gap_after = c("halibut_april_index",
+                "zooplankton_sog_index")
+)
+```
+
+The first argument becomes the top row and each subsequent argument is placed underneath in the order supplied.
+
+Each tile shows the standardised anomaly numerically and uses a diverging colour scale. Red indicates above-average conditions and blue indicates below-average conditions unless `flip` is used.
+
+Key arguments include:
+
+* `years`: restrict the year columns shown;
+* `gap_after`: add a small space after selected rows to separate ecosystem groups;
+* `gap_size`: control the size of those gaps;
+* `heatmap_colours`: change the colour palette;
+* `scale_limits`: set fixed upper and lower colour limits;
+* `angle_year_labels`: rotate crowded year labels;
+* `flip`: reverse the colour interpretation for an index;
+* `shift`: align an index with a later or earlier response year;
+* `shift_years`: choose the number of years to shift; and
+* `return_results`: return the plotting data alongside the ggplot object.
+
+### Restricting and standardising years
+
+`plot_indices()` may be restricted to a shared study period:
+
+```{r plot-index-years, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot_indices(
+  oisst_area_126_apr_index,
+  halibut_april_index,
+  years = 1995:2026
+)
+```
+
+Year restriction affects the values shown in the figure. If the index was not recalculated over the restricted period, it remains standardised over its original full time series. Restricting the plotted years may therefore change the visual mean of each row.
+
+For consistent standardisation, an index can be recalculated with `years = 1995:2026`:
+
+```{r recalc-index-years, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oisst_area_126_index_1995 <- create_index(
+  oisst_anomalies,
+  years = 1995:2026,
+  months = 4,
+  area = pfma_area_126_temp,
+  index_name = "oisst_apr_area_126_1995",
+  index_label = "OISST in April over Area 126"
+)
+```
+
+The choice between restricting the plot and recalculating the index depends on whether the standardisation should include values outside the shared study period.
+
+### Flipping colours
+
+`flip` reverses the colour scale for an indicator while retaining the original numeric standardised value. It is useful when a negative value is considered favourable for a stock or process. An asterisk is added to the row label:
+
+```{r flip-index-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot_indices(
+  hake_recruitment_index,
+  pdo_index,
+  npgo_index,
+  herring_recruitment_sog_index,
+  flip = c("pdo_index", "herring_recruitment_sog_index")
+)
+```
+
+The reversed row is visually coloured as favourable or unfavourable according to the selected ecological hypothesis, not because the raw data changed. The positive or negative printed value remains the original standardised anomaly.
+
+### Shifting indices across years
+
+`shift` moves an index along the year axis. Positive shift values align an indicator with a later response year. It is useful when April–September ocean conditions in 2024 are expected to influence recruitment in 2025.
+
+For example:
+
+```{r shift-index-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot_indices(
+  hake_recruitment_index,
+  pdo_april_september_index,
+  npgo_index,
+  years = 1995:2026,
+  shift = c("pdo_april_september_index", "npgo_index"),
+  shift_years = c(1, 1)
+)
+```
+
+The shifted PDO or NPGO value moves from 2024 into the 2025 column. Plus signs in the row label indicate the number of years shifted, and the x-axis becomes the year of the first, stock-response index.
+
+## Difference Between the Plotting Functions
+
+The two main plotting interfaces serve different purposes:
+
+| Function | Input | Output | Typical use |
+|:--|:--|:--|:--|
+| `plot_indices()` | Several `pacea_standardised_index` objects | One ggplot ecosystem heatmap with rows for indices | Compare disparate annual ecosystem indicators in one figure |
+| `plot(pacea_index)` / `plot.pacea_index()` | A single climate or oceanographic `pacea_index` object | A time-series, event-overlay, or monthly heatmap plot | Examine one PDO, ONI, NPI, NPGO, MEI, or related series in detail |
+
+`plot_indices()` standardises every row and combines multiple variables. `plot.pacea_index()` is the temporal plotting method for one climate or oceanographic index and preserves the original anomaly or value scale unless the `heatmap_style` option is selected.
+
+For a monthly climate index, `plot.pacea_index(..., heatmap_style = TRUE)` produces a month-by-year heatmap:
+
+```{r pacea-index-heatmap, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot(oni,
+     heatmap_style = TRUE,
+     years = 1980:2026,
+     neutral_oni_one_colour = TRUE)
+```
+
+The same climate object can then be transformed to an annual ecosystem index:
+
+```{r pacea-index-to-summary, echo=TRUE, eval=FALSE}
+#| code-fold: false
+oni_nov_jan_index <- create_index(
+  oni,
+  months = c(11, 12, 1),
+  index_name = "oni_nov_jan",
+  index_label = "ONI, November-January"
+)
+
+plot_indices(
+  oni_nov_jan_index,
+  oisst_area_126_apr_index,
+  halibut_april_index,
+  years = 1982:2026
+)
+```
+
+This conversion is the key difference: `plot.pacea_index()` explains one original time series, while `create_index()` plus `plot_indices()` compares that series with other ecosystem variables.
+
+## Working with Plot Results
+
+`plot_indices(..., return_results = TRUE)` returns both the ggplot object and the table used to create it. This is useful for inspecting colours, shifts, flips, and missing values:
+
+```{r plot-indices-results, echo=TRUE, eval=FALSE}
+#| code-fold: false
+summary_result <- plot_indices(
+  hake_recruitment_index,
+  pdo_april_september_index,
+  return_results = TRUE,
+  flip = "pdo_april_september_index",
+  shift = "pdo_april_september_index",
+  shift_years = 1
+)
+
+summary_result$plot
+summary_result$results
+```
+
+The returned `value` column reflects any sign flips or year shifts. The original index object remains unchanged.
 
 ## Relevance to Research and Stock Assessments
 
-<!-- Describe ecosystem or stock-assessment relevance. -->
+Ecosystem summary heatmaps can:
+
+* identify patterns shared by recruitment and environmental indicators;
+* compare conditions among stock-specific spatial areas;
+* show whether a response follows a one-year or shorter lag;
+* communicate several indicators in one stock-assessment figure;
+* support exploratory hypothesis formation; and
+* document which indicators were considered before formal statistical modelling.
+
+Heatmap correlations should not be interpreted as causal relationships. Missing years, standardisation windows, spatial masks, lag hypotheses, and sign orientations can all change the displayed pattern.
+
+Before using a heatmap in assessment advice, analysts should verify the source data, repeat the analysis with restricted or recalculated standardisation periods, test the sensitivity of `flip` and `shift` hypotheses, and compare the summary with formal multivariate or time-series models.
 
 ## Variable Definitions
 
-| Variable | Description | Unit |
-|:--|:--|:--|
-| |  |  |
-| |  |  |
-| |  |  |
+| Argument or object | Description |
+|:--|:--|
+| `create_index()` | Creates one annual standardised index from a pacea data object |
+| `plot_indices()` | Combines multiple standardised indices into a heatmap |
+| `plot.pacea_index()` | Plots one original pacea climate or oceanographic index |
+| `index_name` | Internal name used by `plot_indices()` and option arguments |
+| `index_label` | Row label displayed in a heatmap |
+| `value` | Standardised or original plotted value, depending on function |
+| `years` | Year range shown or used to calculate an index |
+| `months` | Months averaged to create a buoy, climate, or OISST annual index |
+| `area` | Spatial polygon or named region used to aggregate OISST |
+| `flip` | Reverses heatmap colours for selected ecological hypotheses |
+| `shift` | Moves selected rows forward or backward along the year axis |
+| `standardise_index` | If `FALSE`, avoids standardising the final annual index; use cautiously |
 
 ## Additional Data
 
-<!-- Describe any additional data available in the `pacea` package. -->
+The functions can combine data across the population, climate, oceanographic, buoy, zooplankton, and OISST objects distributed by `pacea`. BCCM and HOTSSea products are not yet fully integrated into the ecosystem-summary index workflow, although their spatial structures can inform future adaptations.
 
-## Get the Data
+## Get the Tools
 
-```{r get-data-OBJECT, echo=TRUE, eval=FALSE}
+```{r get-data-ecosystem-heatmaps, echo=TRUE, eval=FALSE}
 library(pacea)
+
+?create_index
+?plot_indices
+?plot.pacea_index
+
+create_index(hake_recruitment)
 ```
+
+The heatmap workflow is a standardisation and plotting toolkit rather than a single fixed dataset. Its output depends on the selected pacea objects, spatial areas, months, standardisation years, and biological hypotheses.
 
 ## References {.unnumbered}

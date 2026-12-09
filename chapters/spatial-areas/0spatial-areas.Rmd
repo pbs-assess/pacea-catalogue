@@ -1,5 +1,0 @@
-# Spatial Areas {.unnumbered}
-
-This section contains spatial data provided by pacea.
-
-Coming soon!
