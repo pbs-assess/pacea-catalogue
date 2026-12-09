@@ -1,0 +1,326 @@
+# Hindcast of the Salish Sea (HOTSSea)
+
+```{r setup-hotssea, include=FALSE}
+library(pacea)
+library(dplyr)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+hotssea_variable_count <- nrow(hotssea_data)
+```
+
+**Data Type:** Monthly gridded physical ocean-model hindcast
+
+**Spatial Scope:** Salish Sea, including Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound
+
+**Duration:** January 1980–December 2018
+
+**Source:** [HOTSSea v1 model description](https://doi.org/10.5194/gmd-18-211-2025)
+
+**Vignettes:** [HOTSSea results](https://pbs-assess.github.io/pacea/vignettes/hotssea.html); [BCCM](https://pbs-assess.github.io/pacea/vignettes/bccm.html)
+
+## Introduction
+
+The Hindcast of the Salish Sea (`HOTSSea`) is a physical ocean model reconstruction of conditions in the Salish Sea between 1980 and 2018 [@oldford2025]. Based on the Nucleus for European Modelling of the Ocean (NEMO) framework, it combines atmospheric forcing and ocean-model dynamics to create spatially complete estimates of temperature and salinity where observations are sparse or patchy.
+
+HOTSSea was developed to support ecosystem-model development and to improve understanding of changes in physical conditions across a region with complex bathymetry, tides, estuarine circulation, and freshwater influence [@oldford2025]. Its hindcast provides a continuous 39-year reconstruction that can describe seasonal patterns, spatial differences, interannual variability, and longer-term trends in waters that are difficult to observe uniformly.
+
+The model includes 40 monthly temperature and salinity variables distributed through `pacea`. Five depth categories and four summary statistics are combined for each of two variables:
+
+* depth: surface, 0–30 m, 30–150 m, 150 m to bottom, or bottom;
+* statistics: minimum, mean, maximum, or standard deviation of daily means; and
+* variables: temperature or salinity.
+
+The resulting $5 \times 4 \times 2 = 40$ combinations include products such as `hotssea_avg0to30m_temperature_mean`, `hotssea_bottom_temperature_min`, and `hotssea_surface_salinity_max`.
+
+### Model domain and grid
+
+HOTSSea covers the Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound. The original model grid is approximately 1.5 km in horizontal resolution and was rotated 29° counterclockwise to align with the axis of the Strait of Georgia.
+
+For `pacea`, the model outputs were translated to a north-south-aligned grid with approximately 2 km resolution. The results contain 6,165 spatial cells in a horizontal grid and preserve the regular data structure used for `pacea` physical spatial products.
+
+The vertical grid is divided into 40 vertical levels, with fine resolution near the surface and coarser resolution at depth. The upper 10 m is resolved at approximately 1 m, while layer widths increase toward the deepest model levels near 420 m. Because layer thickness changes with sea-surface height, the HOTSSea outputs use the model's depth categories rather than a series of fixed-depth vertical interpolation calculations.
+
+### Processing and summary statistics
+
+The model advances with a two-minute timestep and saves hourly means of the two-minute values. Daily means are calculated from those hourly means. For each month, four statistics are calculated:
+
+* `_min`: minimum daily mean;
+* `_mean`: mean daily mean;
+* `_max`: maximum daily mean; and
+* `_std`: standard deviation of daily means.
+
+For depth-averaged variables, the statistic is first calculated at the native model depth cells, and then the values in the requested depth range are averaged for each horizontal grid location. For example, `hotssea_avg0to30m_temperature_min` is the spatial average over 0–30 m of the minimum monthly daily mean temperature at each model depth cell.
+
+`surface` represents a 0–4 m depth range in the monthly output rather than a 1 m surface value. This range was selected to reduce the influence of shallow model bias and is consistent across similar monthly conditions. `bottom` represents the bottom model cell at each horizontal location. The 30–150 m and 150 m-to-bottom categories are depth-integrated averages, with the actual range bounded by local bathymetry.
+
+For more details, consult the common and individual help entries:
+
+```{r help-hotssea, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?pacea::hotssea_surface_temperature_mean
+?pacea::hotssea_bottom_salinity_min
+?pacea::hotssea_all_variables
+```
+
+## Available Variables
+
+The complete `hotssea_data` inventory contains `r hotssea_variable_count` model variables:
+
+```{r hotssea-data-table}
+knitr::kable(hotssea_data)
+```
+
+The prefix indicates depth, while the suffix indicates variable and summary statistic:
+
+| Component | Options | Meaning |
+|:--|:--|:--|
+| Depth prefix | `surface`, `avg0to30m`, `avg30to150m`, `avg150toBot`, `bottom` | Surface or depth-integrated model layer |
+| Variable | `temperature`, `salinity` | Physical model output |
+| Statistic | `min`, `mean`, `max`, `std` | Monthly statistic calculated from daily means |
+
+### Examples of variable interpretation
+
+* `hotssea_surface_temperature_mean`: mean over the 0–4 m surface layer of the monthly mean daily temperature.
+* `hotssea_avg30to150m_temperature_max`: mean over 30–150 m of the maximum daily mean temperature during the month.
+* `hotssea_bottom_salinity_min`: minimum monthly daily mean salinity in the bottom model cell.
+* `hotssea_avg150toBot_salinity_std`: depth-integrated standard deviation of daily mean salinity from 150 m to the bottom.
+
+Temperature is reported in degrees Celsius. Salinity is reported in practical salinity units (PSU), although the exact unit attribute for a loaded object should be checked because the plotting and data interfaces retain variable-specific metadata.
+
+## Downloading and Loading the Data
+
+HOTSSea files are stored on Zenodo rather than being included directly in the downloadable `pacea` package. This keeps the package size reasonable while allowing individual variables or the complete collection to be cached locally.
+
+### One-time download of all variables
+
+The simplest approach is to download all `r hotssea_variable_count` variables once:
+
+```{r hotssea-all-download, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hotssea_all_variables()
+```
+
+The function uses parallel processing when available and places the downloaded files in the `hotssea` subfolder of the local pacea cache:
+
+```{r hotssea-cache, echo=TRUE, eval=FALSE}
+#| code-fold: false
+pacea_cache()
+# Windows example:
+# C:/Users/<username>/AppData/Local/pacea/Cache
+```
+
+Subsequent calls load data from the cache. Individual files are generally around 3–9 MB, although total download time depends on internet speed and the number of variables.
+
+### Loading one variable
+
+Each download function loads a specific simple-features data frame into R:
+
+```{r hotssea-load-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+surface_temperature <- hotssea_surface_temperature_mean()
+
+bottom_salinity <- hotssea_bottom_salinity_min(
+  update = FALSE,
+  ask = FALSE,
+  force = FALSE,
+  version = "01",
+  cache_subfolder = "hotssea"
+)
+```
+
+Set `update = TRUE` to check for a newer Zenodo version. `force = TRUE` overrides the interactive download prompt, while `ask = FALSE` suppresses it. The currently available data version is `"01"`.
+
+If a function has already been downloaded, it loads the cached copy rather than contacting Zenodo. For analyses that use many variables, downloading the complete collection in advance avoids repeated download checks.
+
+## View Data
+
+HOTSSea outputs are wide-format simple features (`sf`) objects. Columns represent year-month combinations, while a `geometry` column identifies each 2 km grid cell. Each object also carries attributes for units, depth category, and plotting behavior.
+
+```{r hotssea-object-inspection, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hot <- hotssea_avg0to30m_temperature_max()
+
+head(hot[, 1:5])
+names(attributes(hot))
+attributes(hot)$units
+attributes(hot)$depth
+class(hot)
+```
+
+The pacea plotting method recognizes `pacea_st` objects and uses `plot.pacea_st()`. The default plot is April 2018, which provides a quick first look at a monthly field:
+
+```{r plot-hotssea-default, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hot <- hotssea_avg0to30m_temperature_max()
+plot(hot)
+```
+
+Months and years can be selected independently. Multiple combinations create a row-by-column panel:
+
+```{r plot-hotssea-comparison, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot(hot,
+     months = c("January", "September"),
+     years = c(1995, 2010, 2018),
+     bc = TRUE,
+     eez = FALSE)
+```
+
+The full 1980–2018 monthly time series can also be displayed, although the resulting panel is large and time-consuming to render:
+
+```{r plot-hotssea-full, echo=TRUE, eval=FALSE}
+#| code-fold: false
+plot(hot,
+     months = 1:12,
+     years = 1980:2018,
+     bc = TRUE,
+     eez = FALSE)
+```
+
+Both British Columbia coastline and Exclusive Economic Zone overlays can be enabled or disabled. The `eez = FALSE` option is useful when focusing specifically on the model domain.
+
+## Summary and Trends
+
+HOTSSea results can be summarized spatially or temporally across all model cells. The model's continuous monthly fields allow calculation of regional means, monthly climatologies, annual trends, and spatial anomalies.
+
+For a simple spatial summary, cells can be converted to an ordinary table and the mean or standard deviation of a selected month computed:
+
+```{r hotssea-summary-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+hot <- hotssea_avg0to30m_temperature_max()
+
+selected <- hot %>%
+  dplyr::select(dplyr::matches("^(2018_04|2018_09)$"))
+
+sf::st_drop_geometry(selected) %>%
+  dplyr::summarise(
+    dplyr::across(dplyr::where(is.numeric),
+                  list(mean = ~mean(.x, na.rm = TRUE),
+                       sd = ~sd(.x, na.rm = TRUE)))
+  )
+```
+
+The physical interpretation of trends depends on depth and statistic. Surface mean temperature trends describe seasonal or long-term warming and cooling in the upper 4 m, while bottom minimum temperature emphasizes low-temperature conditions in near-bottom habitats. The standard-deviation fields show monthly within-month variability rather than interannual variability and should not be treated as uncertainty estimates.
+
+## Climatologies and Anomalies
+
+The same climatology and anomaly framework used for BCCM and OISST can be applied to HOTSSea. `calc_clim()` produces a long-format climatology, and `calc_anom()` produces spatial anomalies relative to a selected baseline period.
+
+For example, minimum bottom temperature can be compared between April and September in 2010 and 2018 relative to an 1980–2000 climatology:
+
+```{r hotssea-climatology, echo=TRUE, eval=FALSE}
+#| code-fold: false
+bottom_temperature_min <- hotssea_bottom_temperature_min()
+
+climatology <- calc_clim(
+  bottom_temperature_min,
+  clim_years = 1980:2000
+)
+
+anomalies <- calc_anom(
+  bottom_temperature_min,
+  clim_years = 1980:2000,
+  time_period_return = c("Apr", "Sep"),
+  years_return = c(2010, 2018)
+)
+
+plot(anomalies,
+     months.plot = c("Apr", "Sep"),
+     years.plot = c(2010, 2018),
+     bc = FALSE,
+     eez = FALSE)
+```
+
+An anomaly is calculated separately for each grid cell and month. It represents a departure from the 1980–2000 monthly climatology for that model location. Positive temperature anomalies indicate warmer-than-baseline conditions, while negative salinity anomalies indicate fresher-than-baseline conditions.
+
+The baseline period should be stated clearly. Comparing fields produced with different climatology years or depth categories can produce misleading differences, and model climatologies should be distinguished from observational climatologies.
+
+### Spatial summaries of model values
+
+The wide-format HOTSSea and BCCM products can be converted to long format and summarized within a region, survey stratum, or ecological boundary:
+
+```{r hotssea-region-example, echo=TRUE, eval=FALSE}
+#| code-fold: false
+bottom_temperature_min <- hotssea_bottom_temperature_min()
+
+bottom_temperature_long <- tidyr::pivot_longer(
+  bottom_temperature_min,
+  cols = -geometry,
+  names_to = "year_month",
+  values_to = "temperature"
+)
+```
+
+Regional boundaries from `pacea` or another spatial dataset can be used to mask or intersect the model grid. The grid cells have unequal apparent areas in some projections, so area-weighted summaries may be needed if cells are not represented on an equal-area grid.
+
+## Relevance to Research and Stock Assessments
+
+HOTSSea can support marine ecosystem research and stock assessment by supplying temporally continuous, spatially resolved environmental conditions:
+
+* habitat analysis for species associated with bottom or depth-integrated temperature and salinity;
+* environmental covariates in recruitment, survival, growth, or distribution models;
+* reconstruction of conditions in years or locations with limited monitoring;
+* identification of warm or fresh anomalies that may affect physiological stress, oxygen conditions, or primary production;
+* comparison of shelf and coastal conditions with observations or other model products; and
+* use as forcing or baseline information for ecosystem and food-web models.
+
+The model is especially useful for representing broad physical patterns and testing hypotheses across the entire Salish Sea. However, a hindcast is not a direct observation record. Model bias, resolution, forcing uncertainty, bathymetry, and ocean boundaries can affect agreement with measurements at a specific location or time.
+
+Results should be validated against observations where possible, and analyses should avoid transferring model precision to ecological processes that operate at finer scales than the 2 km gridded output.
+
+## Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `surface_*` | 0–4 m surface-layer monthly statistic | Temperature: °C; salinity: PSU |
+| `avg0to30m_*` | Depth-integrated statistic from 0 to 30 m | Temperature: °C; salinity: PSU |
+| `avg30to150m_*` | Depth-integrated statistic from 30 to 150 m | Temperature: °C; salinity: PSU |
+| `avg150toBot_*` | Depth-integrated statistic from 150 m to bottom | Temperature: °C; salinity: PSU |
+| `bottom_*` | Monthly statistic in the bottom model cell | Temperature: °C; salinity: PSU |
+| `_min` | Minimum daily mean during the month | °C or PSU |
+| `_mean` | Mean daily mean during the month | °C or PSU |
+| `_max` | Maximum daily mean during the month | °C or PSU |
+| `_std` | Standard deviation of daily means during the month | °C or PSU |
+| `geometry` | Horizontal model grid location | 2 km grid; simple features geometry |
+
+| Output field | Description |
+|:--|:--|
+| Year-month columns | Monthly model values with names such as `1980_01` |
+| Climatic attribute | Reference years and units carried with loaded objects |
+| Depth attribute | Depth category associated with the requested variable |
+| Simple-features geometry | Polygon or grid-cell location used for mapping and spatial operations |
+
+## Data Interpretation and Caveats
+
+* HOTSSea is a model reconstruction, not a continuous observational record.
+* Monthly statistics are based on daily means and do not retain within-day variability.
+* Depth averaging suppresses fine vertical gradients and should be interpreted at the scale of the selected layer.
+* Variable volume and sea-surface height changes mean that nominal depth ranges vary slightly in the original model grid.
+* The surface category represents approximately 0–4 m; it is not an exact 1 m surface observation.
+* A 2 km pacea grid is still much coarser than some narrow fjords, nearshore channels, or complex coastal habitats.
+* Model hindcast periods do not imply direct observational uncertainty at every grid cell.
+* Salinity and temperature anomalies represent modeled departures from the model climatology and not necessarily direct departures from observed conditions.
+* Downloaded files must be cached locally; an internet connection is required for the initial download or update.
+
+## Additional Data
+
+The HOTSSea outputs complement the `pacea` buoy observations and gridded OISST fields. These products describe different measurement or modelling systems: buoy data are fixed-location observations, OISST is a gap-filled SST analysis, and HOTSSea is a three-dimensional physical hindcast of the Salish Sea.
+
+Combining these sources can help identify local versus regional signals, but differences in footprint, depth, resolution, reference period, and bias should be assessed explicitly.
+
+## Get the Data
+
+```{r get-data-hotssea, echo=TRUE, eval=FALSE}
+library(pacea)
+
+hotssea_data
+hotssea_all_variables()
+
+hotssea_surface_temperature_mean()
+hotssea_bottom_temperature_min()
+hotssea_avg0to30m_salinity_mean()
+```
+
+Individual model variables are downloaded and cached by the corresponding function. Use `hotssea_all_variables()` when many variables are needed for a workflow.
+
+## References {.unnumbered}

@@ -280,6 +280,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin (BCCM) model</span></span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,25 +300,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-hake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-herring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/harbour-seals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/zooplankton-sog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
   </div>
 </li>
       </ul>
@@ -371,7 +377,8 @@ window.Quarto = {
   
 
 
-</header><p><strong>Data Type:</strong> Tabular monthly atmospheric El Niño–Southern Oscillation index</p>
+</header><p><strong>Data Type:</strong> Tabular El Niño–Southern Oscillation atmospheric index</p>
+<p><strong>Temporal Resolution:</strong> Monthly</p>
 <p><strong>Spatial Scope:</strong> Pacific Ocean atmospheric pressure stations</p>
 <p><strong>Duration:</strong> 1951–2026</p>
 <p><strong>Source:</strong> <a href="http://www.bom.gov.au/climate/enso/soi/">Australian Bureau of Meteorology</a></p>
@@ -1089,84 +1096,86 @@ Troup, A. J. 1965. <span>“The ’Southern Oscillation’.”</span> <em>Quarte
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular monthly atmospheric El Niño–Southern Oscillation index</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular El Niño–Southern Oscillation atmospheric index</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Pacific Ocean atmospheric pressure stations</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>**Temporal Resolution:** Monthly</span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Pacific Ocean atmospheric pressure stations</span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">Australian Bureau of Meteorology</span><span class="co">](http://www.bom.gov.au/climate/enso/soi/)</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">Australian Bureau of Meteorology</span><span class="co">](http://www.bom.gov.au/climate/enso/soi/)</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>The Southern Oscillation Index (<span class="in">`SOI`</span>) measures the standardized difference in surface atmospheric pressure between Tahiti and Darwin, Australia—two primary centers of the Walker Circulation associated with El Niño–Southern Oscillation (ENSO) variability <span class="co">[</span><span class="ot">@troup1965</span><span class="co">]</span>. Serving as a complementary atmospheric indicator to the oceanic ONI, the <span class="in">`SOI`</span> helps characterize large-scale climate regimes affecting Northeast Pacific oceanography and marine ecosystems <span class="co">[</span><span class="ot">@bom_soi</span><span class="co">]</span>.</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Phase Impacts</span></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>The <span class="in">`SOI`</span> reflects fluctuations in the trade winds across the tropical Pacific, with effects that propagate poleward via atmospheric bridges and coastal Kelvin waves to influence sea surface temperatures (SSTs), upwelling, and nutrient supply along the North American coast <span class="co">[</span><span class="ot">@troup1965; @bom_soi</span><span class="co">]</span>:</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase (El Niño):** Indicates below-normal air pressure at Tahiti and above-normal pressure at Darwin, reflecting weakened or reversed equatorial trade winds . In the Northeast Pacific, sustained negative <span class="in">`SOI`</span> values drive anomalous coastal warming from Baja California to the Gulf of Alaska, weaken northwesterly upwelling-favorable winds, deepen the thermocline, and increase upper-ocean stratification—suppressing nutrient delivery to surface waters.</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase (La Niña):** Reflects above-normal pressure at Tahiti and below-normal pressure at Darwin, corresponding to strengthened easterly trade winds. Along the North American west coast, positive <span class="in">`SOI`</span> conditions deepen the winter mixed layer and strengthen summer coastal upwelling, bringing cold, nitrate-rich waters to the surface that support marine productivity.</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>Unlike the ONI—which tracks oceanic SST anomalies in the central equatorial Pacific—the <span class="in">`SOI`</span> is a purely atmospheric metric derived from sea level pressure stations and collected by the <span class="co">[</span><span class="ot">Australian Bureau of Meteorology</span><span class="co">](http://www.bom.gov.au/climate/enso/soi/)</span>:</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Computed using the Troup method as the standardized anomaly of the mean sea level pressure difference between Tahiti and Darwin (typically expressed as $10 \times \frac{P_{\text{diff}} - \overline{P_{\text{diff}}}}{\text{SD}(P_{\text{diff}})}$, where $P_{\text{diff}} = P_{\text{Tahiti}} - P_{\text{Darwin}}$) <span class="co">[</span><span class="ot">@troup1965; @bom_soi</span><span class="co">]</span>. Sustained values below $-7$ (or $-8$) generally indicate El Niño episodes, while sustained values above $+7$ (or $+8$) indicate La Niña episodes.</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>The Southern Oscillation Index (<span class="in">`SOI`</span>) measures the standardized difference in surface atmospheric pressure between Tahiti and Darwin, Australia—two primary centers of the Walker Circulation associated with El Niño–Southern Oscillation (ENSO) variability <span class="co">[</span><span class="ot">@troup1965</span><span class="co">]</span>. Serving as a complementary atmospheric indicator to the oceanic ONI, the <span class="in">`SOI`</span> helps characterize large-scale climate regimes affecting Northeast Pacific oceanography and marine ecosystems <span class="co">[</span><span class="ot">@bom_soi</span><span class="co">]</span>.</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Phase Impacts</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>The <span class="in">`SOI`</span> reflects fluctuations in the trade winds across the tropical Pacific, with effects that propagate poleward via atmospheric bridges and coastal Kelvin waves to influence sea surface temperatures (SSTs), upwelling, and nutrient supply along the North American coast <span class="co">[</span><span class="ot">@troup1965; @bom_soi</span><span class="co">]</span>:</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase (El Niño):** Indicates below-normal air pressure at Tahiti and above-normal pressure at Darwin, reflecting weakened or reversed equatorial trade winds . In the Northeast Pacific, sustained negative <span class="in">`SOI`</span> values drive anomalous coastal warming from Baja California to the Gulf of Alaska, weaken northwesterly upwelling-favorable winds, deepen the thermocline, and increase upper-ocean stratification—suppressing nutrient delivery to surface waters.</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase (La Niña):** Reflects above-normal pressure at Tahiti and below-normal pressure at Darwin, corresponding to strengthened easterly trade winds. Along the North American west coast, positive <span class="in">`SOI`</span> conditions deepen the winter mixed layer and strengthen summer coastal upwelling, bringing cold, nitrate-rich waters to the surface that support marine productivity.</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>Unlike the ONI—which tracks oceanic SST anomalies in the central equatorial Pacific—the <span class="in">`SOI`</span> is a purely atmospheric metric derived from sea level pressure stations and collected by the <span class="co">[</span><span class="ot">Australian Bureau of Meteorology</span><span class="co">](http://www.bom.gov.au/climate/enso/soi/)</span>:</span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No actual helpfile</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="co">For more details see pacea help file in R:</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="co">```{r help-soi, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co">?soi</span></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="co">```</span></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">--&gt;</span></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Computed using the Troup method as the standardized anomaly of the mean sea level pressure difference between Tahiti and Darwin (typically expressed as $10 \times \frac{P_{\text{diff}} - \overline{P_{\text{diff}}}}{\text{SD}(P_{\text{diff}})}$, where $P_{\text{diff}} = P_{\text{Tahiti}} - P_{\text{Darwin}}$) <span class="co">[</span><span class="ot">@troup1965; @bom_soi</span><span class="co">]</span>. Sustained values below $-7$ (or $-8$) generally indicate El Niño episodes, while sustained values above $+7$ (or $+8$) indicate La Niña episodes.</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No actual helpfile</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="co">For more details see pacea help file in R:</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co">```{r help-soi, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">?soi</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="co">```</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="co">--&gt;</span></span>
 <span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-soi</span></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Southern Oscillation Index monthly anomaly."</span></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(soi)</span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-soi</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Southern Oscillation Index monthly anomaly."</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(soi)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
 <span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
 <span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="in">`SOI`</span> is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
 <span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a><span class="in">`SOI`</span> is an atmospheric indicator of El Niño–Southern Oscillation variability and helps identify large-scale climate periods affecting Pacific ocean conditions.</span>
 <span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Standardized Southern Oscillation pressure index <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Standardized Southern Oscillation pressure index <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
 <span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="in">`SOI`</span> has no standalone pacea help topic. The complete object is distributed with pacea.</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
 <span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a><span class="in">`SOI`</span> has no standalone pacea help topic. The complete object is distributed with pacea.</span>
 <span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-soi, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>soi</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-soi, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>soi</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

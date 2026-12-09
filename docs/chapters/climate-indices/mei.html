@@ -280,6 +280,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin (BCCM) model</span></span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,25 +300,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-hake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-herring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/harbour-seals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/zooplankton-sog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
   </div>
 </li>
       </ul>
@@ -372,7 +378,8 @@ window.Quarto = {
   
 
 
-</header><p><strong>Data Type:</strong> Tabular bi-monthly El Niño–Southern Oscillation index</p>
+</header><p><strong>Data Type:</strong> Tabular El Niño–Southern Oscillation ocean-atmosphere index</p>
+<p><strong>Temporal Resolution:</strong> Bi-monthly</p>
 <p><strong>Spatial Scope:</strong> Tropical Pacific and global ENSO fields</p>
 <p><strong>Duration:</strong> 1979–2026</p>
 <p><strong>Source:</strong> <a href="https://www.psl.noaa.gov/enso/mei/">NOAA PSL MEI.v2</a></p>
@@ -1100,93 +1107,95 @@ Zhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. <span>“Towards Probab
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular bi-monthly El Niño–Southern Oscillation index</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular El Niño–Southern Oscillation ocean-atmosphere index</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Tropical Pacific and global ENSO fields</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Temporal Resolution:** Bi-monthly</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Tropical Pacific and global ENSO fields</span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NOAA PSL MEI.v2</span><span class="co">](https://www.psl.noaa.gov/enso/mei/)</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NOAA PSL MEI.v2</span><span class="co">](https://www.psl.noaa.gov/enso/mei/)</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The Multivariate El Niño–Southern Oscillation (ENSO) Index (<span class="in">`MEI`</span>, specifically version 2) provides a holistic assessment of ENSO variability by combining both oceanic and atmospheric variables across the tropical Pacific into a single coupled metric <span class="co">[</span><span class="ot">@wolter1993; @wolter2011; @zhang2019</span><span class="co">]</span>. Unlike single-variable indicators such as the oceanic ONI or the atmospheric SOI, the <span class="in">`MEI`</span> captures the coupled ocean–atmosphere dynamics governing ENSO evolution and its teleconnections to Northeast Pacific climate and marine ecosystems <span class="co">[</span><span class="ot">@wolter1998; @zhang2019</span><span class="co">]</span>.</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Phase Features</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>The <span class="in">`MEI`</span> is computed over the tropical Pacific basin ($30^\circ\text{S}$ to $30^\circ\text{N}$, $100^\circ\text{E}$ to $70^\circ\text{W}$) across 12 overlapping bi-monthly seasons (Dec–Jan, Jan–Feb, ..., Nov–Dec) to account for ENSO seasonality and filter out high-frequency intraseasonal noise <span class="co">[</span><span class="ot">@wolter2011; @zhang2019</span><span class="co">]</span>. Canonical event thresholds are set at $\pm 0.5$ standard deviations <span class="co">[</span><span class="ot">@zhang2019</span><span class="co">]</span>:</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase ($\ge +0.5$, El Niño):** Characterized by anomalously warm sea surface temperatures (SSTs) across the east-central equatorial Pacific, anomalously high sea level pressure (SLP) over Indonesia and the western tropical Pacific paired with low SLP in the eastern Pacific, weakened or reversed easterly trade winds, suppressed tropical convection (positive outgoing longwave radiation, OLR) over Indonesia and the western Pacific, and enhanced convection (negative OLR) over the central Pacific.</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase ($\le -0.5$, La Niña):** Exhibits largely opposite anomalies, featuring cooler east-central equatorial SSTs, strengthened easterly trade winds, lower SLP and enhanced convection over the western Pacific/Indonesia, and higher SLP with suppressed convection over the central and eastern tropical Pacific.</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>The bi-monthly <span class="in">`MEI`</span> represents the leading combined Empirical Orthogonal Function (EOF) of five standardized variables over the tropical Pacific, referenced to a **1980–2018** climatological base period <span class="co">[</span><span class="ot">@zhang2019</span><span class="co">]</span>:</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Sea level pressure (SLP)</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Sea surface temperature (SST)</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Zonal ($u$) component of surface wind</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>Meridional ($v$) component of surface wind</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>Outgoing longwave radiation (OLR)</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data Versioning in `pacea`</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the <span class="in">`mei`</span> object is sourced from NOAA's Physical Sciences Laboratory (<span class="co">[</span><span class="ot">NOAA PSL MEI.v2</span><span class="co">](https://www.psl.noaa.gov/enso/mei/)</span>), which updates monthly around the 10th of each month:</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Reanalysis Transition and Revisions:** Following the December 2023 recalculation of an upstream input dataset by NOAA PSL (incorporated into <span class="in">`pacea`</span> after December 21, 2023) and the discontinuation of the Japanese Meteorological Agency's JRA-55 reanalysis in January 2024, NOAA transitioned <span class="in">`MEI`</span> production to the JRA-3Q reanalysis ($1.5^\circ \times 1.5^\circ$ resolution, correlated at $r = 0.998$ with JRA-55). As of the March 2026 <span class="in">`pacea`</span> update, only five early values shifted slightly (by $0.01$).</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>The Multivariate El Niño–Southern Oscillation (ENSO) Index (<span class="in">`MEI`</span>, specifically version 2) provides a holistic assessment of ENSO variability by combining both oceanic and atmospheric variables across the tropical Pacific into a single coupled metric <span class="co">[</span><span class="ot">@wolter1993; @wolter2011; @zhang2019</span><span class="co">]</span>. Unlike single-variable indicators such as the oceanic ONI or the atmospheric SOI, the <span class="in">`MEI`</span> captures the coupled ocean–atmosphere dynamics governing ENSO evolution and its teleconnections to Northeast Pacific climate and marine ecosystems <span class="co">[</span><span class="ot">@wolter1998; @zhang2019</span><span class="co">]</span>.</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Phase Features</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>The <span class="in">`MEI`</span> is computed over the tropical Pacific basin ($30^\circ\text{S}$ to $30^\circ\text{N}$, $100^\circ\text{E}$ to $70^\circ\text{W}$) across 12 overlapping bi-monthly seasons (Dec–Jan, Jan–Feb, ..., Nov–Dec) to account for ENSO seasonality and filter out high-frequency intraseasonal noise <span class="co">[</span><span class="ot">@wolter2011; @zhang2019</span><span class="co">]</span>. Canonical event thresholds are set at $\pm 0.5$ standard deviations <span class="co">[</span><span class="ot">@zhang2019</span><span class="co">]</span>:</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase ($\ge +0.5$, El Niño):** Characterized by anomalously warm sea surface temperatures (SSTs) across the east-central equatorial Pacific, anomalously high sea level pressure (SLP) over Indonesia and the western tropical Pacific paired with low SLP in the eastern Pacific, weakened or reversed easterly trade winds, suppressed tropical convection (positive outgoing longwave radiation, OLR) over Indonesia and the western Pacific, and enhanced convection (negative OLR) over the central Pacific.</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase ($\le -0.5$, La Niña):** Exhibits largely opposite anomalies, featuring cooler east-central equatorial SSTs, strengthened easterly trade winds, lower SLP and enhanced convection over the western Pacific/Indonesia, and higher SLP with suppressed convection over the central and eastern tropical Pacific.</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>The bi-monthly <span class="in">`MEI`</span> represents the leading combined Empirical Orthogonal Function (EOF) of five standardized variables over the tropical Pacific, referenced to a **1980–2018** climatological base period <span class="co">[</span><span class="ot">@zhang2019</span><span class="co">]</span>:</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Sea level pressure (SLP)</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Sea surface temperature (SST)</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Zonal ($u$) component of surface wind</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>Meridional ($v$) component of surface wind</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>Outgoing longwave radiation (OLR)</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="fu">### Data Versioning in `pacea`</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the <span class="in">`mei`</span> object is sourced from NOAA's Physical Sciences Laboratory (<span class="co">[</span><span class="ot">NOAA PSL MEI.v2</span><span class="co">](https://www.psl.noaa.gov/enso/mei/)</span>), which updates monthly around the 10th of each month:</span>
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>Run <span class="in">`pacea_installed()`</span> to check when your local version of <span class="in">`pacea`</span> was installed.</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Reanalysis Transition and Revisions:** Following the December 2023 recalculation of an upstream input dataset by NOAA PSL (incorporated into <span class="in">`pacea`</span> after December 21, 2023) and the discontinuation of the Japanese Meteorological Agency's JRA-55 reanalysis in January 2024, NOAA transitioned <span class="in">`MEI`</span> production to the JRA-3Q reanalysis ($1.5^\circ \times 1.5^\circ$ resolution, correlated at $r = 0.998$ with JRA-55). As of the March 2026 <span class="in">`pacea`</span> update, only five early values shifted slightly (by $0.01$).</span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>Run <span class="in">`pacea_installed()`</span> to check when your local version of <span class="in">`pacea`</span> was installed.</span>
 <span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-mei, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>?mei</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-mei, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>?mei</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-mei</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Multivariate ENSO Index bi-monthly anomaly."</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mei)</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-mei</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Multivariate ENSO Index bi-monthly anomaly."</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mei)</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
 <span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
 <span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">`MEI`</span> integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
 <span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="in">`MEI`</span> integrates oceanic and atmospheric ENSO conditions and can support ecosystem or stock-assessment analyses of recruitment, growth, distributions, and environmental forcing.</span>
 <span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the bi-monthly period <span class="pp">|</span> Year <span class="pp">|</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Ending month of the two-month period <span class="pp">|</span> Month <span class="pp">|</span></span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> MEI anomaly relative to the 1980–2018 reference period <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the bi-monthly period <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Ending month of the two-month period <span class="pp">|</span> Month <span class="pp">|</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> MEI anomaly relative to the 1980–2018 reference period <span class="pp">|</span> Standardized anomaly <span class="pp">|</span></span>
 <span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`MEI`</span> object is distributed with pacea.</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
 <span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`MEI`</span> object is distributed with pacea.</span>
 <span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-mei, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>mei</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-mei, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>mei</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

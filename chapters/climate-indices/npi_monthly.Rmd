@@ -20,7 +20,9 @@ recent_trend_direction <- trend_direction(tryCatch(coef(lm(recent_period[[value_
 overall_trend_direction <- trend_direction(tryCatch(coef(lm(index_data[[value_column]] ~ index_data$year))[2], error = function(e) NA))
 ```
 
-**Data Type:** Tabular monthly atmospheric index
+**Data Type:** Tabular atmospheric index
+
+**Temporal Resolution:** Monthly
 
 **Spatial Scope:** North Pacific, 30° N–65° N and 160° E–140° W
 

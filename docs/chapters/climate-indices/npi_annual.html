@@ -280,6 +280,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin (BCCM) model</span></span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,25 +300,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-hake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-herring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/harbour-seals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/zooplankton-sog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
   </div>
 </li>
       </ul>
@@ -372,7 +378,8 @@ window.Quarto = {
   
 
 
-</header><p><strong>Data Type:</strong> Tabular annual winter atmospheric index</p>
+</header><p><strong>Data Type:</strong> Tabular winter atmospheric index</p>
+<p><strong>Temporal Resolution:</strong> Annual</p>
 <p><strong>Spatial Scope:</strong> North Pacific, 30° N–65° N and 160° E–140° W</p>
 <p><strong>Duration:</strong> 1899–2026</p>
 <p><strong>Source:</strong> <a href="https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter">NCAR Climate Analysis Section</a></p>
@@ -1102,94 +1109,96 @@ Trenberth, K. E., and J. W. Hurrell. 1994. <span>“Decadal Atmosphere-Ocean Var
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular annual winter atmospheric index</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular winter atmospheric index</span>
 <span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** North Pacific, 30° N–65° N and 160° E–140° W</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>**Temporal Resolution:** Annual</span>
 <span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** North Pacific, 30° N–65° N and 160° E–140° W</span>
 <span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NCAR Climate Analysis Section</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NCAR Climate Analysis Section</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span></span>
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>The North Pacific Index (<span class="in">`NPI`</span>) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system <span class="co">[</span><span class="ot">@trenberth1994; @ross2022</span><span class="co">]</span>. It is defined as the area-weighted sea level pressure over the region $30^\circ\text{N}$ to $65^\circ\text{N}$ and $160^\circ\text{E}$ to $140^\circ\text{W}$ <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>.</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Ocean Coupling</span></span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>In the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>. The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="fu">### Historical Regimes</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>Over the modern record, the <span class="in">`NPI`</span> has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>:</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1950–1976:** Generally positive <span class="in">`NPI`</span> values, reflecting a weaker Aleutian Low pressure system <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1977–2008:** Predominantly negative <span class="in">`NPI`</span> values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**2008–2021:** Mostly positive <span class="in">`NPI`</span> values, indicating a return to weaker Aleutian Low conditions <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Caclulation of the index and Attribution in `pacea`</span></span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, <span class="in">`NPI`</span> data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (<span class="co">[</span><span class="ot">NCAR Climate Data Guide</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span>) <span class="co">[</span><span class="ot">@hurrell2026</span><span class="co">]</span> and stored as two objects:</span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_monthly`</span>: Monthly absolute sea level pressure values (in $\text{hPa}$).</span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_annual`</span>: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following @ross2022).</span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-npi-annual, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>?npi_annual</span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>The North Pacific Index (<span class="in">`NPI`</span>) measures interannual to decadal variations in atmospheric circulation across the North Pacific, serving as a key indicator of the intensity and areal extent of the Aleutian Low pressure system <span class="co">[</span><span class="ot">@trenberth1994; @ross2022</span><span class="co">]</span>. It is defined as the area-weighted sea level pressure over the region $30^\circ\text{N}$ to $65^\circ\text{N}$ and $160^\circ\text{E}$ to $140^\circ\text{W}$ <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>.</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Ocean Coupling</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>In the North Pacific, atmospheric circulation drives upper-ocean variability, with atmospheric changes leading shifts in sea surface temperature (SST) by one to two months <span class="co">[</span><span class="ot">@trenberth1994</span><span class="co">]</span>. The region is also strongly coupled to the tropical Pacific, where changes in tropical SSTs lead North Pacific SSTs by approximately three months.</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### Historical Regimes</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>Over the modern record, the <span class="in">`NPI`</span> has shifted across distinct multi-decadal regimes linked to the strength of the Aleutian Low <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>:</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1950–1976:** Generally positive <span class="in">`NPI`</span> values, reflecting a weaker Aleutian Low pressure system <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**1977–2008:** Predominantly negative <span class="in">`NPI`</span> values, driven by a marked strengthening and expansion of the Aleutian Low after the 1977 regime shift <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**2008–2021:** Mostly positive <span class="in">`NPI`</span> values, indicating a return to weaker Aleutian Low conditions <span class="co">[</span><span class="ot">@ross2022</span><span class="co">]</span>.</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="fu">### Caclulation of the index and Attribution in `pacea`</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, <span class="in">`NPI`</span> data are sourced from the National Center for Atmospheric Research (NCAR) Climate Analysis Section (<span class="co">[</span><span class="ot">NCAR Climate Data Guide</span><span class="co">](https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter)</span>) <span class="co">[</span><span class="ot">@hurrell2026</span><span class="co">]</span> and stored as two objects:</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_monthly`</span>: Monthly absolute sea level pressure values (in $\text{hPa}$).</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span><span class="in">`npi_annual`</span>: Annual winter average values (November–March, assigned to the January year) and anomalies (calculated by removing the 1950–2018 mean, following @ross2022).</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-npi-annual, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>?npi_annual</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npi-annual</span></span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Annual North Pacific Index anomaly."</span></span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npi_annual)</span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npi-annual-value</span></span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Annual North Pacific Index absolute winter values."</span></span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npi_annual, <span class="at">value =</span> <span class="st">"value"</span>, <span class="at">style =</span> <span class="st">"plain"</span>, <span class="at">ylab =</span> <span class="st">"North Pacific Index (hPa)"</span>)</span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npi-annual</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Annual North Pacific Index anomaly."</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npi_annual)</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npi-annual-value</span></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Annual North Pacific Index absolute winter values."</span></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npi_annual, <span class="at">value =</span> <span class="st">"value"</span>, <span class="at">style =</span> <span class="st">"plain"</span>, <span class="at">ylab =</span> <span class="st">"North Pacific Index (hPa)"</span>)</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
 <span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
-<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
-<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
-<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!--| Overall Trend | `r overall_trend_direction` | Full-series linear trend |--&gt;</span></span>
-<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!--| Overall Trend | `r overall_trend_direction` | Full-series linear trend |--&gt;</span></span>
 <span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>The annual winter <span class="in">`NPI`</span> summarizes atmospheric circulation across the North Pacific and may explain variation in winter climate forcing, growth, survival, recruitment, or ecosystem productivity.</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
 <span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>The annual winter <span class="in">`NPI`</span> summarizes atmospheric circulation across the North Pacific and may explain variation in winter climate forcing, growth, survival, recruitment, or ecosystem productivity.</span>
 <span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
-<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Annual period year <span class="pp">|</span> Year <span class="pp">|</span></span>
-<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`value`</span> <span class="pp">|</span> Average winter sea-level pressure, November–March <span class="pp">|</span> hPa <span class="pp">|</span></span>
-<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Winter value relative to the 1925–1989 mean <span class="pp">|</span> hPa <span class="pp">|</span></span>
-<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Annual period year <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`value`</span> <span class="pp">|</span> Average winter sea-level pressure, November–March <span class="pp">|</span> hPa <span class="pp">|</span></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Winter value relative to the 1925–1989 mean <span class="pp">|</span> hPa <span class="pp">|</span></span>
 <span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>The complete annual <span class="in">`NPI`</span> object is distributed with pacea.</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
 <span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>The complete annual <span class="in">`NPI`</span> object is distributed with pacea.</span>
 <span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-npi-annual, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>npi_annual</span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-npi-annual, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>npi_annual</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

@@ -48,7 +48,9 @@ coldest_latest_buoy <- latest_anomaly %>%
   dplyr::slice_min(sst_anomaly, n = 1, with_ties = FALSE)
 ```
 
-**Data Type:** Daily tabular sea-surface-temperature observations
+**Data Type:** Tabular data with spatial coordinates of sea-surface temperature observations
+
+**Temporal Resolution:** Daily hindcast
 
 **Spatial Scope:** 19 fixed and coastal buoys in Canadian Pacific waters
 
@@ -77,9 +79,9 @@ knitr::kable(
   align = c("l", "l", "l", "r", "r", "r")
 )
 ```
-
-
-For more details, consult the package help files:
+\
+\
+For more details see pacea help files in R:
 
 ```{r help-buoy-data, echo=TRUE, eval=FALSE}
 #| code-fold: false

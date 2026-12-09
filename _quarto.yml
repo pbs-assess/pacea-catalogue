@@ -32,9 +32,10 @@ book:
     - part: chapters/physical-drivers/0physical-drivers.Rmd
       chapters:
         - chapters/physical-drivers/oisst.Rmd
+        - chapters/physical-drivers/hotssea.Rmd
+        - chapters/physical-drivers/bccm.Rmd
         - chapters/physical-drivers/buoy-data.Rmd
-        # - chapters/physical-drivers/hotssea.Rmd
-        # - chapters/physical-drivers/bccm.Rmd
+
     
     # Ecological indicators section =========================
     - part: chapters/ecological-indicators/0ecological-indicators.Rmd
@@ -43,9 +44,6 @@ book:
         - chapters/ecological-indicators/pacific-herring.Rmd
         - chapters/ecological-indicators/harbour-seals.Rmd
         - chapters/ecological-indicators/zooplankton-sog.Rmd    
-
-    # Spatial areas section =========================
-    # - chapters/spatial-data/0spatial-data.Rmd
     
     # Data synthesis, tools and summaries section =========================
     # - part: chapters/synthesis-tools-summaries/0synthesis-tools-summaries.Rmd

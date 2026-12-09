@@ -22,7 +22,9 @@ latest_seals <- seal_data %>%
   )
 ```
 
-**Data Type:** Tabular annual-to-subannual GAM abundance estimates
+**Data Type:** Tabular GAM abundance estimates 
+
+**Temporal Resolution:** Annual-to-subannual
 
 **Spatial Scope:** Coastwide across British Columbia including seven harbour-seal regions
 

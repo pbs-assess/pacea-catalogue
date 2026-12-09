@@ -280,6 +280,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/hotssea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,25 +306,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-hake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-herring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/harbour-seals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/zooplankton-sog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
   </div>
 </li>
       </ul>
@@ -371,7 +383,8 @@ window.Quarto = {
   
 
 
-</header><p><strong>Data Type:</strong> Tabular monthly atmospheric index</p>
+</header><p><strong>Data Type:</strong> Tabular atmospheric index</p>
+<p><strong>Temporal Resolution:</strong> Monthly</p>
 <p><strong>Spatial Scope:</strong> Northern Hemisphere, 20° N–90° N</p>
 <p><strong>Duration:</strong> 1950–2026</p>
 <p><strong>Source:</strong> <a href="https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml">NOAA CPC Arctic Oscillation</a></p>
@@ -1085,82 +1098,84 @@ Thompson, David W. J., and John M. Wallace. 2001. <span>“Regional Climate Impa
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular monthly atmospheric index</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular atmospheric index</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Northern Hemisphere, 20° N–90° N</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Temporal Resolution:** Monthly</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Northern Hemisphere, 20° N–90° N</span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NOAA CPC Arctic Oscillation</span><span class="co">](https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml)</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Source:** <span class="co">[</span><span class="ot">NOAA CPC Arctic Oscillation</span><span class="co">](https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml)</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The Arctic Oscillation (<span class="in">`AO`</span>), also referred to as the Northern Annular Mode (NAM), is a hemispheric-scale atmospheric seesaw characterized by a back-and-forth shifting of atmospheric pressure between the Arctic region and the mid-latitudes of the North Pacific and North Atlantic <span class="co">[</span><span class="ot">@thompson1998; @thompson2001</span><span class="co">]</span>. By governing the latitudinal position and strength of the storm-steering mid-latitude jet stream, the <span class="in">`AO`</span> strongly influences winter weather extremes and ocean-atmosphere interactions across North America, Europe, and Asia <span class="co">[</span><span class="ot">@thompson2001; @higgins2002</span><span class="co">]</span>.</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Phase Spatial Patterns and Jet Stream Dynamics</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>The <span class="in">`AO`</span> exhibits a ring-like ("annular") pattern of non-seasonal sea-level pressure anomalies of one sign over the polar cap (north of $55^\circ\text{N}$), balanced by anomalies of the opposite sign centered around $37^\circ\text{N}$–$45^\circ\text{N}$ <span class="co">[</span><span class="ot">@thompson1998; @thompson2001</span><span class="co">]</span>:</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase:** Characterized by lower-than-average air pressure over the Arctic paired with higher-than-average pressure over the northern Pacific and Atlantic oceans. This steeper meridional pressure gradient strengthens the westerly jet stream and shifts storm tracks northward, keeping frigid Arctic air locked within the polar region and resulting in fewer cold-air outbreaks across mid-latitude North America, Europe, and East Asia (while bringing wetter conditions to Alaska and Scandinavia and drier conditions to the western United States).</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase:** Features higher-than-average air pressure over the Arctic and lower-than-average pressure across the mid-latitudes. The polar jet stream weakens and meanders farther toward the equator, allowing frigid polar air to spill southward into mid-latitude population centers and increasing the frequency of intense coastal storms (such as New England Nor'easters).</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the monthly <span class="in">`ao`</span> time series is sourced from NOAA's National Weather Service Climate Prediction Center (<span class="co">[</span><span class="ot">NOAA CPC Arctic Oscillation</span><span class="co">](https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml)</span>)</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Derived by applying Empirical Orthogonal Function (EOF) analysis to year-round monthly mean $1000\text{ hPa}$ geopotential height anomalies poleward of $20^\circ\text{N}$ (weighted by the square root of the cosine of latitude) over the 1979–2000 base period. Monthly height anomalies are projected onto this leading EOF loading pattern and normalized by the standard deviation of the 1979–2000 monthly index.</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>The Arctic Oscillation (<span class="in">`AO`</span>), also referred to as the Northern Annular Mode (NAM), is a hemispheric-scale atmospheric seesaw characterized by a back-and-forth shifting of atmospheric pressure between the Arctic region and the mid-latitudes of the North Pacific and North Atlantic <span class="co">[</span><span class="ot">@thompson1998; @thompson2001</span><span class="co">]</span>. By governing the latitudinal position and strength of the storm-steering mid-latitude jet stream, the <span class="in">`AO`</span> strongly influences winter weather extremes and ocean-atmosphere interactions across North America, Europe, and Asia <span class="co">[</span><span class="ot">@thompson2001; @higgins2002</span><span class="co">]</span>.</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Phase Spatial Patterns and Jet Stream Dynamics</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>The <span class="in">`AO`</span> exhibits a ring-like ("annular") pattern of non-seasonal sea-level pressure anomalies of one sign over the polar cap (north of $55^\circ\text{N}$), balanced by anomalies of the opposite sign centered around $37^\circ\text{N}$–$45^\circ\text{N}$ <span class="co">[</span><span class="ot">@thompson1998; @thompson2001</span><span class="co">]</span>:</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase:** Characterized by lower-than-average air pressure over the Arctic paired with higher-than-average pressure over the northern Pacific and Atlantic oceans. This steeper meridional pressure gradient strengthens the westerly jet stream and shifts storm tracks northward, keeping frigid Arctic air locked within the polar region and resulting in fewer cold-air outbreaks across mid-latitude North America, Europe, and East Asia (while bringing wetter conditions to Alaska and Scandinavia and drier conditions to the western United States).</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase:** Features higher-than-average air pressure over the Arctic and lower-than-average pressure across the mid-latitudes. The polar jet stream weakens and meanders farther toward the equator, allowing frigid polar air to spill southward into mid-latitude population centers and increasing the frequency of intense coastal storms (such as New England Nor'easters).</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the monthly <span class="in">`ao`</span> time series is sourced from NOAA's National Weather Service Climate Prediction Center (<span class="co">[</span><span class="ot">NOAA CPC Arctic Oscillation</span><span class="co">](https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml)</span>)</span>
 <span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Derived by applying Empirical Orthogonal Function (EOF) analysis to year-round monthly mean $1000\text{ hPa}$ geopotential height anomalies poleward of $20^\circ\text{N}$ (weighted by the square root of the cosine of latitude) over the 1979–2000 base period. Monthly height anomalies are projected onto this leading EOF loading pattern and normalized by the standard deviation of the 1979–2000 monthly index.</span>
 <span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-ao, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>?ao</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-ao, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>?ao</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-ao</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Arctic Oscillation monthly anomaly."</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ao)</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-ao</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Arctic Oscillation monthly anomaly."</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ao)</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
 <span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
 <span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>AO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
 <span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>AO can shift storm tracks and cold-air outbreaks, influencing temperature and circulation relevant to marine species distributions and survival.</span>
 <span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Normalized 1000 hPa geopotential-height anomaly <span class="pp">|</span> Normalized anomaly <span class="pp">|</span></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Normalized 1000 hPa geopotential-height anomaly <span class="pp">|</span> Normalized anomaly <span class="pp">|</span></span>
 <span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`AO`</span> object is distributed with pacea.</span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
 <span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`AO`</span> object is distributed with pacea.</span>
 <span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-ao, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>ao</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-ao, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>ao</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

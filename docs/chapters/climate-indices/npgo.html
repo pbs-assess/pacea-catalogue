@@ -280,6 +280,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin (BCCM) model</span></span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,25 +300,25 @@ window.Quarto = {
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-hake.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Hake</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/pacific-herring.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Herring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/harbour-seals.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Pacific Harbour Seals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/ecological-indicators/zooplankton-sog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Zooplankton in the Strait of Georgia</span></span></a>
   </div>
 </li>
       </ul>
@@ -372,7 +378,8 @@ window.Quarto = {
   
 
 
-</header><p><strong>Data Type:</strong> Tabular monthly ocean climate index</p>
+</header><p><strong>Data Type:</strong> Tabular ocean climate index</p>
+<p><strong>Temporal Resolution:</strong> Monthly</p>
 <p><strong>Spatial Scope:</strong> Northeast Pacific, 180° W–100° W and 25° N–62° N</p>
 <p><strong>Duration:</strong> 1950–2026</p>
 <p><strong>Source:</strong> Emanuele Di Lorenzo’s NPGO project data (<a href="http://www.o3d.org/npgo/">NPGO Index</a>)</p>
@@ -1112,91 +1119,93 @@ Kilduff, D. Patrick et al. 2015. <span>“Changing Central Pacific El Ni<span>ñ
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>overall_trend_direction <span class="ot">&lt;-</span> <span class="fu">trend_direction</span>(<span class="fu">tryCatch</span>(<span class="fu">coef</span>(<span class="fu">lm</span>(index_data[[value_column]] <span class="sc">~</span> index_data<span class="sc">$</span>year))[<span class="dv">2</span>], <span class="at">error =</span> <span class="cf">function</span>(e) <span class="cn">NA</span>))</span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular monthly ocean climate index</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>**Data Type:** Tabular ocean climate index</span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Northeast Pacific, 180° W–100° W and 25° N–62° N</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>**Temporal Resolution:** Monthly</span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>**Spatial Scope:** Northeast Pacific, 180° W–100° W and 25° N–62° N</span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Source:** Emanuele Di Lorenzo's NPGO project data (<span class="co">[</span><span class="ot">NPGO Index</span><span class="co">](http://www.o3d.org/npgo/)</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>**Duration:** <span class="in">`r metadata[["Start year"]]`</span>–<span class="in">`r metadata[["End year"]]`</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>**Source:** Emanuele Di Lorenzo's NPGO project data (<span class="co">[</span><span class="ot">NPGO Index</span><span class="co">](http://www.o3d.org/npgo/)</span>)</span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>**Vignettes:** <span class="co">[</span><span class="ot">Climate and oceanographic indices</span><span class="co">](https://pbs-assess.github.io/pacea/vignettes/indices.html)</span></span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The North Pacific Gyre Oscillation (<span class="in">`NPGO`</span>) is a climate pattern defined as the second dominant mode (2nd EOF) of sea surface height variability in the Northeast Pacific <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. It is significantly correlated with decadal fluctuations in salinity, nutrients, and chlorophyll-*a* across long-term observational programs in the California Current (CalCOFI) and the Gulf of Alaska (Line P) <span class="co">[</span><span class="ot">@dilorenzo2008; @dilorenzo2009</span><span class="co">]</span>.</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Gyre Circulation</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>The <span class="in">`NPGO`</span> reflects changes in the intensity of the central and eastern branches of the North Pacific gyre circulations, driven by regional and basin-scale variations in wind-driven upwelling and horizontal advection <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. Physically, it represents the oceanic expression of the North Pacific Oscillation (NPO), an atmospheric dipole mode whose wind stress curl anomalies excite westward-propagating oceanic Rossby waves that modulate both eastern boundary upwelling and the Kuroshio–Oyashio Extension <span class="co">[</span><span class="ot">@ceballos2009</span><span class="co">]</span>.</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>Key physical and ecological characteristics include:</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>The North Pacific Gyre Oscillation (<span class="in">`NPGO`</span>) is a climate pattern defined as the second dominant mode (2nd EOF) of sea surface height variability in the Northeast Pacific <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. It is significantly correlated with decadal fluctuations in salinity, nutrients, and chlorophyll-*a* across long-term observational programs in the California Current (CalCOFI) and the Gulf of Alaska (Line P) <span class="co">[</span><span class="ot">@dilorenzo2008; @dilorenzo2009</span><span class="co">]</span>.</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Physical Mechanisms and Gyre Circulation</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>The <span class="in">`NPGO`</span> reflects changes in the intensity of the central and eastern branches of the North Pacific gyre circulations, driven by regional and basin-scale variations in wind-driven upwelling and horizontal advection <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. Physically, it represents the oceanic expression of the North Pacific Oscillation (NPO), an atmospheric dipole mode whose wind stress curl anomalies excite westward-propagating oceanic Rossby waves that modulate both eastern boundary upwelling and the Kuroshio–Oyashio Extension <span class="co">[</span><span class="ot">@ceballos2009</span><span class="co">]</span>.</span>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Link to SST Modes:** The <span class="in">`NPGO`</span> closely tracks the second EOF of North Pacific sea surface temperature anomalies—often termed the "Victoria Mode"—making it dynamically distinct from the <span class="in">`PDO`</span> (which represents the first EOF of SST) <span class="co">[</span><span class="ot">@bond2003; @dilorenzo2008</span><span class="co">]</span>.</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Latitudinal Upwelling Modulation:** While <span class="in">`PDO`</span>-related atmospheric forcing strongly modulates coastal upwelling north of $38^\circ\text{N}$, <span class="in">`NPGO`</span> variability dominates upwelling cell dynamics south of $38^\circ\text{N}$ along the California Current System <span class="co">[</span><span class="ot">@chhak2007</span><span class="co">]</span>.</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Ecosystem and Trophic Impacts:** By governing horizontal advection and upwelling-driven nutrient supply, positive <span class="in">`NPGO`</span> phases enhance nitrate concentrations and primary productivity (chlorophyll-*a*), propagating bottom-up variability through zooplankton and higher trophic levels, including Pacific salmon survival <span class="co">[</span><span class="ot">@dilorenzo2008; @dilorenzo2013; @kilduff2015</span><span class="co">]</span>.</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">### Phase Spatial Patterns</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>The <span class="in">`NPGO`</span> exhibits a meridional dipole pattern in sea surface height (SSH) anomalies separated near $40^\circ\text{N}$ along the path of the North Pacific Current (NPC) <span class="co">[</span><span class="ot">@dilorenzo2008; @chhak2009</span><span class="co">]</span>:</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase:** Characterized by negative SSH anomalies north of $40^\circ\text{N}$ (in the Gulf of Alaska) and positive SSH anomalies south of $40^\circ\text{N}$ (in the Subtropical Gyre). This steeper meridional pressure gradient intensifies the eastward-flowing NPC and simultaneously strengthens both branches at its coastal bifurcation—the northward Alaskan Coastal Current and the southward California Current. Along the California Current System, a positive <span class="in">`NPGO`</span> drives stronger upwelling-favorable winds and an earlier spring transition (by 1–2 months), elevating surface salinity, nitrate concentrations, and chlorophyll-*a* productivity across both the California Current and Gulf of Alaska.</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase:** Displays the opposite SSH dipole (positive anomalies north of $40^\circ\text{N}$ and negative anomalies to the south), reflecting a weakened NPC and reduced transport in the central and eastern branches of the North Pacific gyres. Reduced coastal upwelling and weaker horizontal advection lead to fresher surface waters, lower nutrient supply, delayed spring upwelling onset, and reduced primary productivity.</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the monthly <span class="in">`npgo`</span> time series is sourced from Emanuele Di Lorenzo's research portal (<span class="co">[</span><span class="ot">NPGO Index</span><span class="co">](http://www.o3d.org/npgo/)</span>):</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Computed as the second empirical orthogonal function (2nd EOF) of sea surface height anomalies over the Northeast Pacific ($180^\circ\text{W}$ to $110^\circ\text{W}$, $25^\circ\text{N}$ to $62^\circ\text{N}$) and expressed in standard deviation units <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. Values after December 2004 are updated using delayed-time satellite altimetry products (AVISO/Copernicus Marine Service), which accounts for minor numerical differences relative to the original 2008 publication figures.</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>Key physical and ecological characteristics include:</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Link to SST Modes:** The <span class="in">`NPGO`</span> closely tracks the second EOF of North Pacific sea surface temperature anomalies—often termed the "Victoria Mode"—making it dynamically distinct from the <span class="in">`PDO`</span> (which represents the first EOF of SST) <span class="co">[</span><span class="ot">@bond2003; @dilorenzo2008</span><span class="co">]</span>.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Latitudinal Upwelling Modulation:** While <span class="in">`PDO`</span>-related atmospheric forcing strongly modulates coastal upwelling north of $38^\circ\text{N}$, <span class="in">`NPGO`</span> variability dominates upwelling cell dynamics south of $38^\circ\text{N}$ along the California Current System <span class="co">[</span><span class="ot">@chhak2007</span><span class="co">]</span>.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Ecosystem and Trophic Impacts:** By governing horizontal advection and upwelling-driven nutrient supply, positive <span class="in">`NPGO`</span> phases enhance nitrate concentrations and primary productivity (chlorophyll-*a*), propagating bottom-up variability through zooplankton and higher trophic levels, including Pacific salmon survival <span class="co">[</span><span class="ot">@dilorenzo2008; @dilorenzo2013; @kilduff2015</span><span class="co">]</span>.</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="fu">### Phase Spatial Patterns</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>The <span class="in">`NPGO`</span> exhibits a meridional dipole pattern in sea surface height (SSH) anomalies separated near $40^\circ\text{N}$ along the path of the North Pacific Current (NPC) <span class="co">[</span><span class="ot">@dilorenzo2008; @chhak2009</span><span class="co">]</span>:</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Positive Phase:** Characterized by negative SSH anomalies north of $40^\circ\text{N}$ (in the Gulf of Alaska) and positive SSH anomalies south of $40^\circ\text{N}$ (in the Subtropical Gyre). This steeper meridional pressure gradient intensifies the eastward-flowing NPC and simultaneously strengthens both branches at its coastal bifurcation—the northward Alaskan Coastal Current and the southward California Current. Along the California Current System, a positive <span class="in">`NPGO`</span> drives stronger upwelling-favorable winds and an earlier spring transition (by 1–2 months), elevating surface salinity, nitrate concentrations, and chlorophyll-*a* productivity across both the California Current and Gulf of Alaska.</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Negative Phase:** Displays the opposite SSH dipole (positive anomalies north of $40^\circ\text{N}$ and negative anomalies to the south), reflecting a weakened NPC and reduced transport in the central and eastern branches of the North Pacific gyres. Reduced coastal upwelling and weaker horizontal advection lead to fresher surface waters, lower nutrient supply, delayed spring upwelling onset, and reduced primary productivity.</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="fu">### Calculation of the index</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>In <span class="in">`pacea`</span>, the monthly <span class="in">`npgo`</span> time series is sourced from Emanuele Di Lorenzo's research portal (<span class="co">[</span><span class="ot">NPGO Index</span><span class="co">](http://www.o3d.org/npgo/)</span>):</span>
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="ss">*   </span>**Methodology:** Computed as the second empirical orthogonal function (2nd EOF) of sea surface height anomalies over the Northeast Pacific ($180^\circ\text{W}$ to $110^\circ\text{W}$, $25^\circ\text{N}$ to $62^\circ\text{N}$) and expressed in standard deviation units <span class="co">[</span><span class="ot">@dilorenzo2008</span><span class="co">]</span>. Values after December 2004 are updated using delayed-time satellite altimetry products (AVISO/Copernicus Marine Service), which accounts for minor numerical differences relative to the original 2008 publication figures.</span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-npgo, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>?npgo</span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>For more details see pacea help file in R:</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="in">```{r help-npgo, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>?npgo</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npgo</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "North Pacific Gyre Oscillation monthly anomaly."</span></span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npgo)</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a><span class="fu">## View Data</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-npgo</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "North Pacific Gyre Oscillation monthly anomaly."</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(npgo)</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary and Trends</span></span>
 <span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>The most recent value is <span class="in">`r round(recent_value, 3)`</span> (<span class="in">`r recent_row$year`</span>). The recent trend is **`r recent_trend_direction`** and the overall trend is **`r overall_trend_direction`**.</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric <span class="pp">|</span> Value <span class="pp">|</span> Description <span class="pp">|</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Most Recent Value <span class="pp">|</span> <span class="in">`r round(recent_value, 3)`</span> <span class="pp">|</span> Latest available value <span class="pp">|</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recent Trend <span class="pp">|</span> <span class="in">`r recent_trend_direction`</span> <span class="pp">|</span> Latest 10-year linear trend <span class="pp">|</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Highest Value <span class="pp">|</span> <span class="in">`r round(highest_row[[value_column]], 3)`</span> (<span class="in">`r highest_row$year`</span>) <span class="pp">|</span> Maximum available value <span class="pp">|</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lowest Value <span class="pp">|</span> <span class="in">`r round(lowest_row[[value_column]], 3)`</span> (<span class="in">`r lowest_row$year`</span>) <span class="pp">|</span> Minimum available value <span class="pp">|</span></span>
 <span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="in">`NPGO`</span> variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Relevance to Research and Stock Assessments</span></span>
 <span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">`NPGO`</span> variation can indicate basin-scale circulation influences on productivity and higher-trophic-level population dynamics.</span>
 <span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Sea-surface-height anomaly corresponding to NPGO <span class="pp">|</span> Standard deviation units <span class="pp">|</span></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## Variable Definitions</span></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Description <span class="pp">|</span> Unit <span class="pp">|</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`year`</span> <span class="pp">|</span> Year of the monthly value <span class="pp">|</span> Year <span class="pp">|</span></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`month`</span> <span class="pp">|</span> Month number, 1–12 <span class="pp">|</span> Month <span class="pp">|</span></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`anomaly`</span> <span class="pp">|</span> Sea-surface-height anomaly corresponding to NPGO <span class="pp">|</span> Standard deviation units <span class="pp">|</span></span>
 <span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`NPGO`</span> object is distributed with pacea.</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Additional Data</span></span>
 <span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>The complete <span class="in">`NPGO`</span> object is distributed with pacea.</span>
 <span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-npgo, echo=TRUE, eval=FALSE}</span></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>npgo</span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Get the Data</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="in">```{r get-data-npgo, echo=TRUE, eval=FALSE}</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacea)</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>npgo</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## References {.unnumbered}</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

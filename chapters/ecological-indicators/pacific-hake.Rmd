@@ -36,7 +36,9 @@ trend_direction <- function(x) {
 }
 ```
 
-**Data Type:** Tabular annual coastwide stock assessment estimates
+**Data Type:** Tabular coastwide stock assessment estimates
+
+**Temporal Resolution:** Annual
 
 **Spatial Scope:** Northeast Pacific, California to British Columbia; coastwide migratory stock
 

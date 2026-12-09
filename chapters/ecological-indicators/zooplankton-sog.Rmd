@@ -19,7 +19,9 @@ zoo_trend <- zooplankton_lm$trend
 trend_direction <- function(x) if (is.na(x)) "undetermined" else if (x > 0) "increasing" else if (x < 0) "decreasing" else "unchanged"
 ```
 
-**Data Type:** Annual biomass anomalies for zooplankton taxa
+**Data Type:** Tabular biomass anomalies for zooplankton taxa
+
+**Temporal Resolution:** Annual
 
 **Spatial Scope:** Central and northern deep waters of the Strait of Georgia
 
@@ -57,7 +59,7 @@ The `zooplankton_sog` object contains multiple taxonomic groups, each representi
 names(zooplankton_sog %>% select(-year, -number_samples, -volume_filtered))
 ```
 
-For more details, consult the pacea help files:
+For more details see pacea help file in R:
 
 ```{r help-zooplankton, echo=TRUE, eval=FALSE}
 #| code-fold: false

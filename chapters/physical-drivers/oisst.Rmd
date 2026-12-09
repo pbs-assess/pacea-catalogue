@@ -67,7 +67,9 @@ if (comparison_available) {
 }
 ```
 
-**Data Type:** Monthly and 7-day gridded sea-surface-temperature fields
+**Data Type:** Spatially gridded interpolated sea-surface temperature fields 
+
+**Temporal Resolution:** Monthly and 7-day hindcast
 
 **Spatial Scope:** British Columbia Exclusive Economic Zone, $0.25^\circ \times 0.25^\circ$ grid
 
@@ -92,7 +94,7 @@ The `pacea` package distributes two temporal resolutions of these gridded data:
 
 Both objects are simple features (`sf`) data frames masked to the British Columbia Exclusive Economic Zone (EEZ). The original NOAA product is global and uses a $0.25^\circ$ grid, whereas the pacea objects retain grid-cell-centroid points for this regional domain. The WGS 84 geographic coordinate system is stored with both objects as EPSG:4326.
 
-For more details on either object, consult the pacea help files:
+For more details see pacea help files in R:
 
 ```{r help-oisst, echo=TRUE, eval=FALSE}
 #| code-fold: false

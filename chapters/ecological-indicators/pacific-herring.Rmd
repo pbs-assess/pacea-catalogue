@@ -17,7 +17,9 @@ latest_recruitment <- herring_recruitment %>%
   dplyr::filter(year == latest_recruitment_year)
 ```
 
-**Data Type:** Tabular annual regional spawning-biomass and recruitment estimates
+**Data Type:** Tabular regional spawning-biomass and recruitment estimates
+
+**Temporal Resolution:** Annual
 
 **Spatial Scope:** Five major British Columbia stock-assessment regions
 
@@ -53,7 +55,7 @@ The latest assessment projection for 2024 assumes zero catch and is not included
 Each region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.
 \
 \
-For more details on either object, consult the pacea help files:
+For more details see pacea help files in R:
 
 ```{r help-herring, echo=TRUE, eval=FALSE}
 #| code-fold: false
