@@ -1139,91 +1139,311 @@
     ]
   },
   {
-    "objectID": "chapters/physical-drivers/buoy-data.html",
-    "href": "chapters/physical-drivers/buoy-data.html",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "objectID": "chapters/physical-drivers/hotssea.html",
+    "href": "chapters/physical-drivers/hotssea.html",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
     "section": "",
-    "text": "12.1 Introduction\nData Type: Tabular data with spatial coordinates of sea-surface temperature observations\nTemporal Resolution: Daily hindcast\nSpatial Scope: 19 fixed and coastal buoys in Canadian Pacific waters\nDuration: 21 September 1987–20 October 2026\nSource: Data access: Environment and Climate Change Canada and Fisheries and Oceans Canada\n     Dataset: ECCC MSC Buoys and DFO MEDS Buoys\nVignettes: Buoy SST data; Buoy SST anomalies\nThe pacea package includes daily mean sea-surface temperature (SST) measurements from 19 weather buoys in Canadian Pacific waters. These observations provide an operational record of coastal and offshore ocean temperature at fixed locations from September 1987 through the current package update.\nThe data combine historical and near-real-time records from Environment and Climate Change Canada (ECCC) and Fisheries and Oceans Canada (DFO). DFO supplies historical and updated observations for 17 stations, while ECCC supplies the two most recent stations associated with the Oceans Protection Plan. Data are downloaded and quality controlled when pacea is updated (Kellogg et al. 2021).\nThe data-wrangling process applies buoy quality-control flags, accounts for Pacific Standard Time rather than daylight-saving time, removes flagged or unsuitable observations, and calculates a daily mean from high-frequency measurements. The result is a daily SST record suitable for examining seasonal cycles, short-term events, interannual variability, and station-specific climatologies.\nThe buoy_metadata object provides the station identifier, common name, buoy type, coordinates, water depth, and plotting labels for all 19 buoys.\nStation ID\nName\nType\nLatitude\nLongitude\nWater depth (m)\n\n\n\nC46184\nNorth NOMAD\nNOMAD\n53.90000\n-138.8670\n3200\n\n\nC46205\nWest Dixon Entrance\n3 metre discus\n54.16700\n-134.3300\n2675\n\n\nC46145\nCentral Dixon Entrance\n3 metre discus\n54.38300\n-132.4270\n257\n\n\nC46183\nNorth Hecate Strait\n3 metre discus\n53.61700\n-131.1050\n60\n\n\nC46181\nNanakwa Shoal\n3 metre discus\n53.83000\n-128.8317\n22\n\n\nC46208\nWest Moresby\n3 metre discus\n52.50000\n-132.7000\n2950\n\n\nC46147\nSouth Moresby\n3 metre discus\n51.83000\n-131.2170\n2000\n\n\nC46185\nSouth Hecate Strait\n3 metre discus\n52.40700\n-129.7830\n228\n\n\nC46004\nMiddle NOMAD\nNOMAD\n50.98300\n-135.7830\n3600\n\n\nC46207\nEast Dellwood Knolls\n3 metre discus\n50.87500\n-129.9170\n2215\n\n\nC46204\nWest Sea Otter\n3 metre discus\n51.36830\n-128.7500\n222\n\n\nC46036\nSouth NOMAD\nNOMAD\n48.35000\n-133.9300\n3500\n\n\nC46132\nSouth Brooks\n3 metre discus\n49.73000\n-127.9167\n2040\n\n\nC46206\nLa Perouse Bank\n3 metre discus\n48.83500\n-125.9983\n73\n\n\nC46131\nSentry Shoal\n3 metre discus\n49.90670\n-124.9850\n18\n\n\nC46146\nHalibut Bank\n3 metre discus\n49.34000\n-123.7270\n43\n\n\nC46304\nEntrance English Bay\nNA\n49.30167\n-123.3570\n—\n\n\nC46303\nS. Georgia Strait\nNA\n49.02500\n-123.4300\n—\n\n\nC46134\nECOBUOY_1\n3 metre discus\n48.65600\n-123.4830\n65\nFor more details see pacea help files in R:\n?pacea::buoy_metadata\n?pacea::buoy_sst",
+    "text": "12.1 Introduction\nData Type: Spatially gridded physical ocean-model hindcast\nTemporal Resolution: Monthly\nSpatial Scope: Salish Sea, including Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound\nDuration: January 1980–December 2018\nSource: HOTSSea v1 model description\nVignettes: HOTSSea results; BCCM\nThe Hindcast of the Salish Sea (HOTSSea) is a physical ocean model reconstruction of conditions in the Salish Sea between 1980 and 2018 (Oldford et al. 2025). Based on the Nucleus for European Modelling of the Ocean (NEMO) framework, it combines atmospheric forcing and ocean-model dynamics to create spatially complete estimates of temperature and salinity where observations are sparse or patchy.\nHOTSSea was developed to support ecosystem-model development and to improve understanding of changes in physical conditions across a region with complex bathymetry, tides, estuarine circulation, and freshwater influence (Oldford et al. 2025). Its hindcast provides a continuous 39-year reconstruction that can describe seasonal patterns, spatial differences, interannual variability, and longer-term trends in waters that are difficult to observe uniformly.",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#introduction",
+    "href": "chapters/physical-drivers/hotssea.html#introduction",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "",
+    "text": "12.1.1 Model Structure and Data in pacea\n\nThe model includes 40 monthly temperature and salinity variables distributed through pacea. Five depth categories and four summary statistics are combined for each of two variables:\n\n\ndepth: surface, 0–30 m, 30–150 m, 150 m to bottom, or bottom;\n\nstatistics: minimum, mean, maximum, or standard deviation of monthly means; and\n\nvariables: temperature or salinity.\n\nThe resulting 40 combinations of variables are listed in R as hotssea_data.\nEach HOTSSea object is a simple-features (sf) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.\n\n12.1.2 Model domain and grid\nHOTSSea covers the Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound. The original model grid is approximately 1.5 km in horizontal resolution and was rotated 29° counterclockwise to align with the axis of the Strait of Georgia.\nFor pacea, the model outputs were translated to a north-south-aligned grid with approximately 2 km resolution. The results contain 6,165 spatial cells in a horizontal grid and preserve the regular data structure used for other pacea physical spatial products (e.g. bccm).\nThe vertical grid is divided into 40 vertical levels, with fine resolution near the surface and coarser resolution at depth. The upper 10 m is resolved at approximately 1 m, while layer widths increase toward the deepest model levels near 420 m.\n\n12.1.3 Processing and summary statistics\nThe model advances with a two-minute timestep and saves hourly means of the two-minute values. Daily means are calculated from those hourly means. Then for each month, four statistics of the daily means are calculated:\n\n\n_min: minimum daily mean of a given month;\n\n_mean: mean of the daily means of a given month;\n\n_max: maximum daily mean of a given month; and\n\n_std: standard deviation of daily means of a given month.\n\nFor depth-averaged variables, the statistic is first calculated at the native model depth cells, and then the values in the requested depth range are averaged for each horizontal grid location. For example, hotssea_avg0to30m_temperature_min is the spatial average over 0–30 m of the minimum monthly daily mean temperature at each model depth cell. surface represents a 0–4 m depth range in the monthly output rather than a 1 m surface value. This range was selected to reduce the influence of shallow model bias and is consistent across similar monthly conditions. bottom represents the bottom model cell at each horizontal location. The 30–150 m and 150 m-to-bottom categories are depth-integrated averages, with the actual range bounded by local bathymetry.\nFor more details see pacea help files in R (examples below):\n\n?pacea::hotssea_surface_temperature_mean\n?pacea::hotssea_bottom_salinity_min\n?pacea::hotssea_all_variables",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#view-data",
+    "href": "chapters/physical-drivers/hotssea.html#view-data",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.2 View Data",
+    "text": "12.2 View Data\n\nShow codehot &lt;- hotssea_avg0to30m_temperature_max()\nplot(hot)\n\n\n\n\n\n\nDefault plot of surface temperature from the HOTSSea dataset.\n\n\n\nMonths and years can be selected independently. Multiple combinations create a row-by-column panel:\n\nShow codeplot(hot,\n  months = c(\"June\", \"September\"),\n  years = c(1995, 2010, 2018)\n)\n\n\n\n\n\n\nComparison of surface temperature from the HOTSSea dataset for selected months and years.\n\n\n\nThe plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are bc=TRUE and eez=TRUE).",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#summary-and-trends",
+    "href": "chapters/physical-drivers/hotssea.html#summary-and-trends",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.3 Summary and Trends",
+    "text": "12.3 Summary and Trends\nHOTSSea supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a spatial subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data\nBelow is an example of the calculation and plotting of climatologies and anomalies for maximum monthly surface temperature.\n\n12.3.1 Climatologies and Anomalies\nAnomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. calc_clim() calculates a monthly climatology at each grid cell, and calc_anom() calculates departures from that baseline:\n\nShow codehot &lt;- hotssea_surface_temperature_max()\n\nclim_sst &lt;- calc_clim(\n  hot,\n  clim_years = 1980:2018,\n  time_period_return = c(\"Apr\", \"Sep\")\n)\n\nanom_sst &lt;- calc_anom(\n  hot,\n  clim_years = 1980:2018,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2018)\n)\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim.dat = clim_sst\n)\n\n\n\n\n\n\nAnomalies of maximum surface temperature for selected months and years with contour lines at 90 and 99th percentiles relative to the 1980-2018 climatology\n\n\n\nThe default climatology period spans the entire HOTSSea time series. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.\nAnomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for salinity indicate higher-than-baseline salinity and negative anomalies indicate lower salinity conditions (i.e. more freshwater runoff and input into the system).",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/physical-drivers/hotssea.html#relevance-to-research-and-stock-assessments",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.4 Relevance to Research and Stock Assessments",
+    "text": "12.4 Relevance to Research and Stock Assessments\nHOTSSea can support marine ecosystem research and stock assessment by supplying temporally continuous, spatially resolved environmental conditions within the Salish Sea:\n\nhabitat analyses for species associated with bottom or depth-integrated temperature and salinity;\nenvironmental covariates in recruitment, survival, growth, or distribution models;\nreconstruction of conditions in years or locations with limited monitoring;\nidentification of warm or fresh anomalies that may affect physiological stress, oxygen conditions, or primary production;\nuse as forcing or baseline information for ecosystem and food-web models;\n\nThe model is especially useful for representing broad physical patterns and testing hypotheses across the entire Salish Sea.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#data-interpretation-and-caveats",
+    "href": "chapters/physical-drivers/hotssea.html#data-interpretation-and-caveats",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.5 Data Interpretation and Caveats",
+    "text": "12.5 Data Interpretation and Caveats\n\nHOTSSea is a model reconstruction, not a continuous observational record.\nMonthly statistics are based on daily means and do not retain within-day variability.\nDepth averaging suppresses fine vertical gradients and should be interpreted at the scale of the selected layer.\nVariable volume and sea-surface height changes mean that nominal depth ranges vary slightly in the original model grid.\nThe surface category represents approximately 0–4 m; it is not an exact 1 m surface observation.\nA 2 km pacea grid is still much coarser than some narrow fjords, nearshore channels, or complex coastal habitats. Therefore, fine-scale coastal features may not be accurately represented.\nAnalyses should avoid transferring model precision to ecological processes that operate at finer scales than the 2 km gridded output.\nSalinity and temperature anomalies represent modeled departures from the model climatology and not necessarily direct departures from observed conditions.\nModel bias, resolution, forcing uncertainty, bathymetry, and ocean boundaries can affect agreement with measurements at a specific location or time.\nDownloaded files must be cached locally; an internet connection is required for the initial download or update.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#variable-definitions",
+    "href": "chapters/physical-drivers/hotssea.html#variable-definitions",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.6 Variable Definitions",
+    "text": "12.6 Variable Definitions\nTemperature values are reported in degrees Celsius (°C), while salinity values are reported in practical salinity units (PSU).\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nhotssea_*depth*_*variable*_*statistic*\nHOTSSea variable at specified depth and statistic\n°C or PSU\n\n\n\nyear_month columns\nMonthly model field\nModel output\n\n\ngeometry\nPolygon of grid-cell location\nSimple-features geometry",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#additional-data",
+    "href": "chapters/physical-drivers/hotssea.html#additional-data",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.7 Additional Data",
+    "text": "12.7 Additional Data\n\n\nbc_coast is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#get-the-data",
+    "href": "chapters/physical-drivers/hotssea.html#get-the-data",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "\n12.8 Get the Data",
+    "text": "12.8 Get the Data\nIndividual model variables are downloaded and cached by the corresponding function. Use hotssea_all_variables() when many variables are needed for a workflow.\n\nShow codelibrary(pacea)\n\n# list of available variables\nhotssea_data\n\n# download individual variables\nhotssea_surface_temperature_mean()\nhotssea_bottom_temperature_min()\nhotssea_avg0to30m_salinity_mean()\n\n# download all variables\nhotssea_all_variables()",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/hotssea.html#references",
+    "href": "chapters/physical-drivers/hotssea.html#references",
+    "title": "\n12  Hindcast of the Salish Sea model (HOTSSea)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nOldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025. “HOTSSea v1: A NEMO-Based Physical Hindcast of the Salish Sea (1980–2018) Supporting Ecosystem Model Development.” Geoscientific Model Development 18: 211–37. https://doi.org/10.5194/gmd-18-211-2025.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html",
+    "href": "chapters/physical-drivers/bccm.html",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "",
+    "text": "13.1 Introduction\nData Type: Spatially gridded modelled hindcast\nTemporal Resolution: Monthly\nSpatial Scope: Canadian Exclusive Economic Zone (restricted product) or northeast Pacific full model domain extending into US waters (_full product)\nDuration: 1993–2025\nSource: ROMS BCCM documentation; adapted from the work of Angelica Peña and Institute of Ocean Sciences collaborators\nVignettes: BCCM Results; BCCM Results Over Full Domain\nThe British Columbia Continental Margin model (BCCM) is a physical and biogeochemical hindcast of the northeast Pacific Ocean implemented with the Regional Ocean Modeling System (ROMS) (Peña et al. 2019). BCCM represents ocean circulation and environmental conditions along the British Columbia continental margin, including temperature, salinity, dissolved oxygen, pH, currents, phytoplankton biomass, and primary production.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#introduction",
+    "href": "chapters/physical-drivers/bccm.html#introduction",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "",
+    "text": "13.1.1 Model Structure and Data in pacea\n\nBCCM is a three-dimensional ROMS implementation with 42 vertical levels. Resolution increases near the surface, following bathymetry and allowing the model to represent shallow shelf and deeper offshore layers.\nBCCM outputs are on a native 3 km × 3 km curvilinear grid and are summarized into monthly means. In pacea, the BCCM outputs are interpolated to a regular grid for ease of further processing, analysis, and visualization for users.\nBCCM output is available in two forms:\n\n\nRestricted-domain outputs use a variable name without _full (e.g. bccm_surface_temperature). They cover Canada’s Exclusive Economic Zone (EEZ) and use an inshore 2 km × 2 km grid from coastal areas to a line approximately following the 200 m isobath (i.e. continental shelf), along with a coarser offshore 6 km × 6 km grid extending to the EEZ boundary.\n\nFull-domain outputs use a variable name ending in _full (e.g. bccm_surface_temperature_full). They extend north and south into US waters and are mapped to a uniform 2 km × 2 km grid.\n\nBoth products have the same general structure and use the same pacea plotting and anomaly functions. The _full objects are much larger because they cover a broader domain on the uniform grid, making them particularly suitable for cross-border, spatiotemporal, or grid-aligned analyses. Each BCCM object is a simple-features (sf) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.\nThe package provides spatial reference objects including bc_coast, bc_eez, bccm_eez_poly, inshore_poly, offshore_poly, grid26, and isobath_200m. These objects can be used to identify the model domain, distinguish inshore from offshore shelves, and display coastline or EEZ boundaries.\n\n13.1.1.1 Vertical categories\nThe pacea data are organized into depth or depth-integrated categories:\n\n\n\n\n\n\nDepth label\nInterpretation\n\n\n\nsurface\nCentre of the top BCCM grid cell; top-cell thickness varies approximately from 0.2 to 1.6 m\n\n\navg0to40m\nAverage from 0 to 40 m\n\n\navg40to100m\nAverage from 40 to 100 m\n\n\navg100mtoBot\nAverage from 100 m to the sea bottom\n\n\nbottom\nSea-bottom model value\n\n\n\nSurface and bottom categories are available for ocean currents. Depth-average variables are available for temperature, salinity, dissolved oxygen, and pH.\n\n13.1.1.2 Available variables\nThe restricted object inventory contains 22 unique variable and depth combinations. The full-domain inventory contains 22 variables. Variables can be accessed by combining the depth and variable suffixes, preceded by bccm_ (e.g. bccm_avg0to40m_salinity_full). The available variables are:\n\n\n\n\n\n\n\n\nVariable\nRestricted suffix\nFull-domain suffix\nUnits\n\n\n\nDissolved oxygen\noxygen\noxygen_full\nmmol oxygen m⁻³\n\n\npH\nph\nph_full\npH\n\n\nSalinity\nsalinity\nsalinity_full\nppt\n\n\nTemperature\ntemperature\ntemperature_full\n°C\n\n\nPhytoplankton biomass\nphytoplankton\nphytoplankton_full\nmmol nitrogen m⁻²\n\n\nPrimary production\nprimaryproduction\nprimaryproduction_full\ngC m⁻² d⁻¹\n\n\nEastward current\nnot included in the restricted inventory shown above\n\nsurface_u_currentvelocity_full, bottom_u_currentvelocity_full\n\nm s⁻¹\n\n\nNorthward current\nnot included in the restricted inventory shown above\n\nsurface_v_currentvelocity_full, bottom_v_currentvelocity_full\n\nm s⁻¹\n\n\n\nThe full domain inventory includes only surface and bottom eastward and northward velocities, while all depth categories (listed above) are available for the remaining variables.\nThe full list of available variables and depth categories are stored in bccm_data and bccm_data_full.\nFor more details see pacea help files in R (examples below):\n\n?pacea::bccm_surface_temperature\n?pacea::bccm_bottom_oxygen_full\n?pacea::bccm_primaryproduction_full\n?pacea::bccm_all_variables\n?pacea::bccm_all_variables_full",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#view-data",
+    "href": "chapters/physical-drivers/bccm.html#view-data",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.2 View Data",
+    "text": "13.2 View Data\nThe generic plot method provides a fast look at selected monthly fields:\n\nShow codepdata &lt;- bccm_surface_temperature_full()\nplot(pdata)\n\n\n\n\n\n\nDefault plot of surface temperature from the BCCM full-domain dataset.\n\n\n\nMultiple months and years can be included:\n\nShow codeplot(pdata,\n  months = c(\"June\", \"September\"),\n  years = c(1995, 2010, 2019)\n)\n\n\n\n\n\n\nComparison of surface temperature from the BCCM full-domain dataset for selected months and years.\n\n\n\nThe plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are bc=TRUE and eez=TRUE).",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#summary-and-trends",
+    "href": "chapters/physical-drivers/bccm.html#summary-and-trends",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.3 Summary and Trends",
+    "text": "13.3 Summary and Trends\nBCCM supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a coastal or shelf subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data\nBelow is an example of the calculation and plotting of climatologies and anomalies for surface temperature.\n\n13.3.1 Climatologies and Anomalies\nAnomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. calc_clim() calculates a monthly climatology at each grid cell, and calc_anom() calculates departures from that baseline:\n\nShow codepdata &lt;- bccm_surface_temperature_full()\n\nclim_sst &lt;- calc_clim(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\")\n)\n\nanom_sst &lt;- calc_anom(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2019)\n)\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim.dat = clim_sst\n)\n\n\n\n\n\n\nAnomalies of surface temperature for selected months and years with contour lines at 90 and 99th percentiles relative to the 1993:2019 climatology\n\n\n\nThe default climatology period is 1991–2020, but BCCM only spans 1993–2019. The climatology period should therefore be noted, and specified explicitly where appropriate. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.\nAnomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for oxygen indicate higher than baseline oxygen concentrations and negative anomalies indicate less oxygen.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/physical-drivers/bccm.html#relevance-to-research-and-stock-assessments",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.4 Relevance to Research and Stock Assessments",
+    "text": "13.4 Relevance to Research and Stock Assessments\nBCCM gridded outputs can support:\n\nhabitat analysis for species associated with various environmental variables including temperature, salinity, oxygen, pH, or primary production;\nenvironmental covariates in recruitment, growth, survival, and distribution models;\nreconstruction of physical conditions across years or locations with sparse observations;\nidentification of marine heatwaves, hypoxia, or productivity anomalies;\nexploration of spatial and temporal patterns in environmental variables;\nmanagement and conservation planning that requires spatially explicit environmental information;\npolicy and decision-making that relies on spatially and temporally resolved environmental data;\nsupport for integrated assessments that combine physical, chemical, and biological data;",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#data-interpretation-and-caveats",
+    "href": "chapters/physical-drivers/bccm.html#data-interpretation-and-caveats",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.5 Data Interpretation and Caveats",
+    "text": "13.5 Data Interpretation and Caveats\n\nBCCM is a model hindcast, not a set of direct observations at every grid cell.\nBCCM fields reflect the skill and biases of the ROMS implementation, forcing data, bathymetry, and boundary conditions.\nThe restricted product uses a 2 km inshore grid and 6 km offshore grid; the full-domain product uses 2 km throughout.\nRestricted and full-domain fields may not be numerically identical in every overlap location because of processing and gridding choices.\nAdjacent grid cells are spatially correlated and should not be treated as independent samples.\nMonthly fields represent monthly means and do not represent all hourly or daily variability.\nFull-domain files are large; cache storage and network bandwidth should be considered before downloading the entire collection.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#variable-definitions",
+    "href": "chapters/physical-drivers/bccm.html#variable-definitions",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.6 Variable Definitions",
+    "text": "13.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nbccm_*depth*_*variable*_*full*\nBCCM variable at specified depth and domain\nVariable specific (see above)\n\n\n\nyear_month columns\nMonthly model field\nModel output\n\n\ngeometry\nPolygon of grid-cell location\nSimple-features geometry",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#additional-data",
+    "href": "chapters/physical-drivers/bccm.html#additional-data",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.7 Additional Data",
+    "text": "13.7 Additional Data\n\n\nbc_coast is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.\n\nbccm_eez_poly is the polygon used in the BCCM restricted-domain grid, and includes the Canadian EEZ and a 10 km buffer around it.\n\ninshore_poly is the polygon of the inshore 2 km × 2 km grid.\n\noffshore_poly is the polygon of the offshore 6 km × 6 km grid.\n\nisobath_200m is the 200 m isobath line that roughly follows the 200 m depth contour.\n\nbc_eez is the polygon of the British Columbia EEZ.\n\ngrid26 is the polygon of the 2 km × 2 km grid used in the full-domain product.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#get-the-data",
+    "href": "chapters/physical-drivers/bccm.html#get-the-data",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "\n13.8 Get the Data",
+    "text": "13.8 Get the Data\nUse variable names without _full for the Canadian EEZ product and names ending in _full for the complete model domain.\n\nShow codelibrary(pacea)\n\n# list of available variables\nbccm_data\nbccm_data_full\n\n# download individual variables\nbccm_surface_temperature()\nbccm_surface_temperature_full()\nbccm_primaryproduction_full()\nbccm_bottom_oxygen_full()\n\n# download all variables\nbccm_all_variables()\nbccm_all_variables_full()",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/bccm.html#references",
+    "href": "chapters/physical-drivers/bccm.html#references",
+    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/physical-drivers/buoy-data.html",
+    "href": "chapters/physical-drivers/buoy-data.html",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "",
+    "text": "14.1 Introduction\nData Type: Tabular data with spatial coordinates of sea-surface temperature observations\nTemporal Resolution: Daily hindcast\nSpatial Scope: 19 fixed and coastal buoys in Canadian Pacific waters\nDuration: 21 September 1987–20 October 2026\nSource: Data access: Environment and Climate Change Canada and Fisheries and Oceans Canada\n     Dataset: ECCC MSC Buoys and DFO MEDS Buoys\nVignettes: Buoy SST data; Buoy SST anomalies\nThe pacea package includes daily mean sea-surface temperature (SST) measurements from 19 weather buoys in Canadian Pacific waters. These observations provide an operational record of coastal and offshore ocean temperature at fixed locations from September 1987 through the current package update.\nThe data combine historical and near-real-time records from Environment and Climate Change Canada (ECCC) and Fisheries and Oceans Canada (DFO). DFO supplies historical and updated observations for 17 stations, while ECCC supplies the two most recent stations associated with the Oceans Protection Plan. Data are downloaded and quality controlled when pacea is updated (Kellogg et al. 2021).\nThe data-wrangling process applies buoy quality-control flags, accounts for Pacific Standard Time rather than daylight-saving time, removes flagged or unsuitable observations, and calculates a daily mean from high-frequency measurements. The result is a daily SST record suitable for examining seasonal cycles, short-term events, interannual variability, and station-specific climatologies.\nThe buoy_metadata object provides the station identifier, common name, buoy type, coordinates, water depth, and plotting labels for all 19 buoys.\nStation ID\nName\nType\nLatitude\nLongitude\nWater depth (m)\n\n\n\nC46184\nNorth NOMAD\nNOMAD\n53.90000\n-138.8670\n3200\n\n\nC46205\nWest Dixon Entrance\n3 metre discus\n54.16700\n-134.3300\n2675\n\n\nC46145\nCentral Dixon Entrance\n3 metre discus\n54.38300\n-132.4270\n257\n\n\nC46183\nNorth Hecate Strait\n3 metre discus\n53.61700\n-131.1050\n60\n\n\nC46181\nNanakwa Shoal\n3 metre discus\n53.83000\n-128.8317\n22\n\n\nC46208\nWest Moresby\n3 metre discus\n52.50000\n-132.7000\n2950\n\n\nC46147\nSouth Moresby\n3 metre discus\n51.83000\n-131.2170\n2000\n\n\nC46185\nSouth Hecate Strait\n3 metre discus\n52.40700\n-129.7830\n228\n\n\nC46004\nMiddle NOMAD\nNOMAD\n50.98300\n-135.7830\n3600\n\n\nC46207\nEast Dellwood Knolls\n3 metre discus\n50.87500\n-129.9170\n2215\n\n\nC46204\nWest Sea Otter\n3 metre discus\n51.36830\n-128.7500\n222\n\n\nC46036\nSouth NOMAD\nNOMAD\n48.35000\n-133.9300\n3500\n\n\nC46132\nSouth Brooks\n3 metre discus\n49.73000\n-127.9167\n2040\n\n\nC46206\nLa Perouse Bank\n3 metre discus\n48.83500\n-125.9983\n73\n\n\nC46131\nSentry Shoal\n3 metre discus\n49.90670\n-124.9850\n18\n\n\nC46146\nHalibut Bank\n3 metre discus\n49.34000\n-123.7270\n43\n\n\nC46304\nEntrance English Bay\nNA\n49.30167\n-123.3570\n—\n\n\nC46303\nS. Georgia Strait\nNA\n49.02500\n-123.4300\n—\n\n\nC46134\nECOBUOY_1\n3 metre discus\n48.65600\n-123.4830\n65\nFor more details see pacea help files in R:\n?pacea::buoy_metadata\n?pacea::buoy_sst",
+    "crumbs": [
+      "Physical Drivers",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#view-data",
     "href": "chapters/physical-drivers/buoy-data.html#view-data",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.2 View Data",
-    "text": "12.2 View Data\nThe pacea plotting method shows all available years for one buoy. The red line identifies the current year, and gaps indicate missing or excluded observations rather than an SST value of zero.\n\nShow codeplot(buoy_sst, stn_id = \"C46205\")\n\n\n\n\n\n\nFigure 12.1: Daily SST time series for West Dixon Entrance, C46205.\n\n\n\n\nFor a different station, change stn_id to one of the values shown in buoy_metadata. The plotting method accepts one station at a time.\n\nplot(buoy_sst, stn_id = \"C46146\") # Halibut Bank\nplot(buoy_sst, stn_id = \"C46184\") # North NOMAD",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.2 View Data",
+    "text": "14.2 View Data\nThe pacea plotting method shows all available years for one buoy. The red line identifies the current year, and gaps indicate missing or excluded observations rather than an SST value of zero.\n\nShow codeplot(buoy_sst, stn_id = \"C46205\")\n\n\n\n\n\n\nFigure 14.1: Daily SST time series for West Dixon Entrance, C46205.\n\n\n\n\nFor a different station, change stn_id to one of the values shown in buoy_metadata. The plotting method accepts one station at a time.\n\nplot(buoy_sst, stn_id = \"C46146\") # Halibut Bank\nplot(buoy_sst, stn_id = \"C46184\") # North NOMAD",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#summary-and-trends",
     "href": "chapters/physical-drivers/buoy-data.html#summary-and-trends",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.3 Summary and Trends",
-    "text": "12.3 Summary and Trends\n\n\n12.3.1 Current year buoy SST anomalies\nBuoy SST anomalies are calculated relative to the historical daily climatology for each station. The interactive plot below allows you to hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).\n\n\n\n\n\n\n\nFigure 12.2: Hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.3 Summary and Trends",
+    "text": "14.3 Summary and Trends\n\n\n14.3.1 Current year buoy SST anomalies\nBuoy SST anomalies are calculated relative to the historical daily climatology for each station. The interactive plot below allows you to hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).\n\n\n\n\n\n\n\nFigure 14.2: Hover over a buoy on the map (left) to highlight its current year daily SST anomaly (right).",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#relevance-to-research-and-stock-assessments",
     "href": "chapters/physical-drivers/buoy-data.html#relevance-to-research-and-stock-assessments",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.4 Relevance to Research and Stock Assessments",
-    "text": "12.4 Relevance to Research and Stock Assessments\nFixed buoy observations can support environmental monitoring, model validation, marine heatwave detection, and local habitat interpretation. They are particularly useful for nearshore and shelf conditions that gridded products may smooth or mask.\nBuoy SST can be used to:\n\ndescribe local seasonal and interannual temperature patterns;\nprovide environmental covariates for recruitment, growth, survival, and distribution analyses;\nexamine the timing and intensity of warm events such as marine heatwaves;\nvalidate or compare with satellite and ocean-model temperature fields; and\nseparate unusual conditions from each station’s typical seasonal cycle.\n\nA buoy is not necessarily representative of an entire management area. Station position, depth, local circulation, freshwater influence, coastline exposure, and sensor history should be considered before extrapolating one record to a broader region.",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.4 Relevance to Research and Stock Assessments",
+    "text": "14.4 Relevance to Research and Stock Assessments\nFixed buoy observations can support environmental monitoring, model validation, marine heatwave detection, and local habitat interpretation. They are particularly useful for nearshore and shelf conditions that gridded products may smooth or mask.\nBuoy SST can be used to:\n\ndescribe local seasonal and interannual temperature patterns;\nprovide environmental covariates for recruitment, growth, survival, and distribution analyses;\nexamine the timing and intensity of warm events such as marine heatwaves;\nvalidate or compare with satellite and ocean-model temperature fields; and\nseparate unusual conditions from each station’s typical seasonal cycle.\n\nA buoy is not necessarily representative of an entire management area. Station position, depth, local circulation, freshwater influence, coastline exposure, and sensor history should be considered before extrapolating one record to a broader region.",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#data-interpretation-and-caveats",
     "href": "chapters/physical-drivers/buoy-data.html#data-interpretation-and-caveats",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.5 Data Interpretation and Caveats",
-    "text": "12.5 Data Interpretation and Caveats\n\nSST values are daily averages, not instantaneous temperatures.\nStation deployment periods differ, and missing years should not be interpreted as observed zero temperatures.\nCoastal stations can experience shallow-water heating, freshwater, tidal, and harbour effects that differ from offshore buoys.\nQuality-control procedures remove or exclude unsuitable observations, but refinements may continue as the data processing workflow develops.\nThe latest observations may be preliminary and should be checked against the data source before operational use.\nAnomaly results depend on the chosen climatology, completeness threshold, and maximum missing-day run.\nPoint measurements can differ from OISST or model grid-cell values because of footprint size, interpolation, and observation timing.",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.5 Data Interpretation and Caveats",
+    "text": "14.5 Data Interpretation and Caveats\n\nSST values are daily averages, not instantaneous temperatures.\nStation deployment periods differ, and missing years should not be interpreted as observed zero temperatures.\nCoastal stations can experience shallow-water heating, freshwater, tidal, and harbour effects that differ from offshore buoys.\nQuality-control procedures remove or exclude unsuitable observations, but refinements may continue as the data processing workflow develops.\nThe latest observations may be preliminary and should be checked against the data source before operational use.\nAnomaly results depend on the chosen climatology, completeness threshold, and maximum missing-day run.\nPoint measurements can differ from OISST or model grid-cell values because of footprint size, interpolation, and observation timing.",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#variable-definitions",
     "href": "chapters/physical-drivers/buoy-data.html#variable-definitions",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.6 Variable Definitions",
-    "text": "12.6 Variable Definitions\n\n12.6.1 buoy_sst\n\n\n\nVariable\nDescription\nUnit\n\n\n\ndate\nDate of the daily mean, based on UTC−8 hours\nDate\n\n\nstn_id\nBuoy station identifier\nIdentifier\n\n\nsst\nDaily mean sea-surface temperature\n°C\n\n\n\n12.6.2 buoy_metadata\n\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nwmo_id\nWorld Meteorological Organization station identifier\nIdentifier\n\n\nname\nCommon station name\nText\n\n\ntype\nBuoy or mooring type\nText\n\n\nlatitude\nStation latitude\nDecimal degrees north\n\n\nlongitude\nStation longitude\nDecimal degrees east\n\n\nwater_depth_m\nWater depth at the station\nmetres\n\n\ncol_key\nColour used in pacea plotting\nHex colour\n\n\nstn_id\nStation identifier prefixed with C\n\nIdentifier\n\n\nname_key\nStation identifier combined with common name\nText",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.6 Variable Definitions",
+    "text": "14.6 Variable Definitions\n\n14.6.1 buoy_sst\n\n\n\nVariable\nDescription\nUnit\n\n\n\ndate\nDate of the daily mean, based on UTC−8 hours\nDate\n\n\nstn_id\nBuoy station identifier\nIdentifier\n\n\nsst\nDaily mean sea-surface temperature\n°C\n\n\n\n14.6.2 buoy_metadata\n\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nwmo_id\nWorld Meteorological Organization station identifier\nIdentifier\n\n\nname\nCommon station name\nText\n\n\ntype\nBuoy or mooring type\nText\n\n\nlatitude\nStation latitude\nDecimal degrees north\n\n\nlongitude\nStation longitude\nDecimal degrees east\n\n\nwater_depth_m\nWater depth at the station\nmetres\n\n\ncol_key\nColour used in pacea plotting\nHex colour\n\n\nstn_id\nStation identifier prefixed with C\n\nIdentifier\n\n\nname_key\nStation identifier combined with common name\nText",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#get-the-data",
     "href": "chapters/physical-drivers/buoy-data.html#get-the-data",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
-    "section": "\n12.7 Get the Data",
-    "text": "12.7 Get the Data\n\nShow codelibrary(pacea)\n\nbuoy_metadata\nbuoy_sst\n\nbuoy_sst %&gt;%\n  dplyr::filter(stn_id == \"C46146\")\n\n\nBoth objects are distributed with pacea and can be subset, summarized, exported, or analyzed directly in R.",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
+    "section": "\n14.7 Get the Data",
+    "text": "14.7 Get the Data\n\nShow codelibrary(pacea)\n\nbuoy_metadata\nbuoy_sst\n\nbuoy_sst %&gt;%\n  dplyr::filter(stn_id == \"C46146\")\n\n\nBoth objects are distributed with pacea and can be subset, summarized, exported, or analyzed directly in R.",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
     "objectID": "chapters/physical-drivers/buoy-data.html#references",
     "href": "chapters/physical-drivers/buoy-data.html#references",
-    "title": "\n12  Ocean Buoy Sea-Surface Temperatures\n",
+    "title": "\n14  Ocean Buoy Sea-Surface Temperatures\n",
     "section": "References",
     "text": "References\n\n\n\n\n\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.",
     "crumbs": [
       "Physical Drivers",
-      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Ocean Buoy Sea-Surface Temperatures</span>"
     ]
   },
   {
@@ -1239,221 +1459,221 @@
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html",
     "href": "chapters/ecological-indicators/pacific-hake.html",
-    "title": "\n14  Pacific Hake\n",
+    "title": "\n15  Pacific Hake\n",
     "section": "",
-    "text": "14.1 Introduction\nData Type: Tabular coastwide stock assessment estimates\nTemporal Resolution: Annual\nSpatial Scope: Northeast Pacific, California to British Columbia; coastwide migratory stock\nDuration: 1966–2025\nSource: 2025 Pacific Hake assessment\nVignettes: Population estimates\nPacific Hake (Merluccius productus) are a large, highly migratory groundfish distributed along the west coast of North America. It is managed through the Joint U.S.-Canada Pacific Hake/Whiting Agreement, and assessed as a single coastwide population extending from California to British Columbia (Johnson et al. 2025).\nPacific Hake are important in Northeast Pacific ecosystem dynamics because of their abundance and their role as both predator and prey. Seasonal migration and variable recruitment can produce large interannual changes in biomass and in the proportion of the stock occurring in Canadian waters.\nIn pacea, annual estimates are derived from a Bayesian statistical catch-at-age model fit to commercial catch-at-age data, acoustic survey biomass, an age-1 survey index, and survey and fishery age composition. The stock estimates represent uncertainty in the assessment model and are reported as posterior medians with 95% credible intervals.",
+    "text": "15.1 Introduction\nData Type: Tabular coastwide stock assessment estimates\nTemporal Resolution: Annual\nSpatial Scope: Northeast Pacific, California to British Columbia; coastwide migratory stock\nDuration: 1966–2025\nSource: 2025 Pacific Hake assessment\nVignettes: Population estimates\nPacific Hake (Merluccius productus) are a large, highly migratory groundfish distributed along the west coast of North America. It is managed through the Joint U.S.-Canada Pacific Hake/Whiting Agreement, and assessed as a single coastwide population extending from California to British Columbia (Johnson et al. 2025).\nPacific Hake are important in Northeast Pacific ecosystem dynamics because of their abundance and their role as both predator and prey. Seasonal migration and variable recruitment can produce large interannual changes in biomass and in the proportion of the stock occurring in Canadian waters.\nIn pacea, annual estimates are derived from a Bayesian statistical catch-at-age model fit to commercial catch-at-age data, acoustic survey biomass, an age-1 survey index, and survey and fishery age composition. The stock estimates represent uncertainty in the assessment model and are reported as posterior medians with 95% credible intervals.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#introduction",
     "href": "chapters/ecological-indicators/pacific-hake.html#introduction",
-    "title": "\n14  Pacific Hake\n",
+    "title": "\n15  Pacific Hake\n",
     "section": "",
-    "text": "14.1.1 Data objects\n\n\nhake_biomass describes female spawning biomass at the start of each year.\n\nhake_total_biomass_age_1 describes age-1 total biomass for each year.\n\nhake_total_biomass_at_age describes total biomass at each age for each year.\n\nhake_recruitment describes age-0 recruitment for each year.\n\nhake_recruitment_deviations describes deviations from the expected age-0 recruitment for each year.\n\nhake_recruitment_over_2010 describes recruitment relative to the 2010 recruitment for each year.\n\nhake_recruitment_over_R0 describes recruitment relative to the unfished equilibrium recruitment for each year.\n\nFor more details see pacea help files in R:\n\n?hake_biomass\n?hake_total_biomass_age_1\n?hake_recruitment\n?hake_recruitment_deviations\n?hake_recruitment_over_2010\n?hake_recruitment_over_R0",
+    "text": "15.1.1 Data objects\n\n\nhake_biomass describes female spawning biomass at the start of each year.\n\nhake_total_biomass_age_1 describes age-1 total biomass for each year.\n\nhake_total_biomass_at_age describes total biomass at each age for each year.\n\nhake_recruitment describes age-0 recruitment for each year.\n\nhake_recruitment_deviations describes deviations from the expected age-0 recruitment for each year.\n\nhake_recruitment_over_2010 describes recruitment relative to the 2010 recruitment for each year.\n\nhake_recruitment_over_R0 describes recruitment relative to the unfished equilibrium recruitment for each year.\n\nFor more details see pacea help files in R:\n\n?hake_biomass\n?hake_total_biomass_age_1\n?hake_recruitment\n?hake_recruitment_deviations\n?hake_recruitment_over_2010\n?hake_recruitment_over_R0",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#view-data",
     "href": "chapters/ecological-indicators/pacific-hake.html#view-data",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.2 View Data",
-    "text": "14.2 View Data\n\n14.2.1 Spawning biomass\n\nShow codeplot(hake_biomass)\n\n\n\n\n\n\nFigure 14.1: Pacific Hake coastwide female spawning biomass from the most recent stock assessment.\n\n\n\n\nThe dots are annual posterior medians and the shaded region shows 95% credible intervals. The assessment estimates biomass at the start of the year.\n\n14.2.2 Age-1 total biomass\n\nShow codeplot(hake_total_biomass_age_1)\n\n\n\n\n\n\nFigure 14.2: Pacific Hake total age-1 biomass.\n\n\n\n\nhake_total_biomass_age_1 includes both age-1 female and male biomass. Age-1 biomass has been shown to influence recruitment dynamics through cannibalism (Johnson et al. 2025).\n\n14.2.3 Recruitment\n\nShow codeplot(hake_recruitment)\n\n\n\n\n\n\nFigure 14.3: Pacific Hake coastwide age-0 recruitment from the most recent stock assessment.\n\n\n\n\n\nShow codeplot(hake_recruitment_deviations)\n\n\n\n\n\n\nFigure 14.4: Pacific Hake coastwide age-0 recruitment deviations from the most recent stock assessment.",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.2 View Data",
+    "text": "15.2 View Data\n\n15.2.1 Spawning biomass\n\nShow codeplot(hake_biomass)\n\n\n\n\n\n\nFigure 15.1: Pacific Hake coastwide female spawning biomass from the most recent stock assessment.\n\n\n\n\nThe dots are annual posterior medians and the shaded region shows 95% credible intervals. The assessment estimates biomass at the start of the year.\n\n15.2.2 Age-1 total biomass\n\nShow codeplot(hake_total_biomass_age_1)\n\n\n\n\n\n\nFigure 15.2: Pacific Hake total age-1 biomass.\n\n\n\n\nhake_total_biomass_age_1 includes both age-1 female and male biomass. Age-1 biomass has been shown to influence recruitment dynamics through cannibalism (Johnson et al. 2025).\n\n15.2.3 Recruitment\n\nShow codeplot(hake_recruitment)\n\n\n\n\n\n\nFigure 15.3: Pacific Hake coastwide age-0 recruitment from the most recent stock assessment.\n\n\n\n\n\nShow codeplot(hake_recruitment_deviations)\n\n\n\n\n\n\nFigure 15.4: Pacific Hake coastwide age-0 recruitment deviations from the most recent stock assessment.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
     "href": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.3 Summary and Trends",
-    "text": "14.3 Summary and Trends\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\n2022 biomass\n0.918 million tonnes\nFemale spawning biomass\n\n\nRecent (2013-2022) biomass trend\ndecreasing\nLatest 10-year linear trend in female spawning biomass posterior medians\n\n\n2022 recruitment\n0.131 billion fish\nAge-0 recruitment\n\n\nRecent (2013-2022) recruitment trend\ndecreasing\nLatest 10-year linear trend in hake recruitment posterior medians\n\n\n\nThese trends describe posterior medians and do not account for uncertainty in every year. A flat or declining fitted trend should not be interpreted as a certainty of change.",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.3 Summary and Trends",
+    "text": "15.3 Summary and Trends\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\n2022 biomass\n0.918 million tonnes\nFemale spawning biomass\n\n\nRecent (2013-2022) biomass trend\ndecreasing\nLatest 10-year linear trend in female spawning biomass posterior medians\n\n\n2022 recruitment\n0.131 billion fish\nAge-0 recruitment\n\n\nRecent (2013-2022) recruitment trend\ndecreasing\nLatest 10-year linear trend in hake recruitment posterior medians\n\n\n\nThese trends describe posterior medians and do not account for uncertainty in every year. A flat or declining fitted trend should not be interpreted as a certainty of change.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
     "href": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.4 Relevance to Research and Stock Assessments",
-    "text": "14.4 Relevance to Research and Stock Assessments\nPacific Hake biomass and recruitment can inform coastwide management, stock status, annual harvest advice, predator-prey relationships, and ecosystem models. Hake recruitment is used to investigate ocean conditions and the drivers of strong and weak year classes (Vestfals et al. 2023), but could also be used as correlates with other species recruitment and abundance patterns, and potentially even ecosystem models.",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.4 Relevance to Research and Stock Assessments",
+    "text": "15.4 Relevance to Research and Stock Assessments\nPacific Hake biomass and recruitment can inform coastwide management, stock status, annual harvest advice, predator-prey relationships, and ecosystem models. Hake recruitment is used to investigate ocean conditions and the drivers of strong and weak year classes (Vestfals et al. 2023), but could also be used as correlates with other species recruitment and abundance patterns, and potentially even ecosystem models.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
     "href": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.5 Data Interpretation and Caveats",
-    "text": "14.5 Data Interpretation and Caveats\n\nHake biomass and recruitment estimates represent the full migratory stock from the U.S. and Canadian waters.\nBiomass and recruitment values are posterior median estimates with 95% credible intervals.\nRecruitment deviations are used to assess the relative strength of individual year classes and should be interpreted in the context of the full stock assessment model.\nRecruitment estimates are influenced by both the stock assessment model and the available data, and should be interpreted with caution, especially for recent years.\nHake survey data have very few observations of age 0 and age 1 fish, making recent recruitment estimates highly uncertain.\nThus, recruitment estimates for the most recent years (~3 years) are highly uncertain because few or no observations inform these cohorts.",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.5 Data Interpretation and Caveats",
+    "text": "15.5 Data Interpretation and Caveats\n\nHake biomass and recruitment estimates represent the full migratory stock from the U.S. and Canadian waters.\nBiomass and recruitment values are posterior median estimates with 95% credible intervals.\nRecruitment deviations are used to assess the relative strength of individual year classes and should be interpreted in the context of the full stock assessment model.\nRecruitment estimates are influenced by both the stock assessment model and the available data, and should be interpreted with caution, especially for recent years.\nHake survey data have very few observations of age 0 and age 1 fish, making recent recruitment estimates highly uncertain.\nThus, recruitment estimates for the most recent years (~3 years) are highly uncertain because few or no observations inform these cohorts.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
     "href": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.6 Variable Definitions",
-    "text": "14.6 Variable Definitions\n*hake_total_biomass_at_age and hake_total_biomass_age_1 have no credible interval values included\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nStart year or assessment year\nYear\n\n\nlow\n2.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\nmedian\nPosterior median estimate\nMillions or thousands of tonnes of fish\n\n\nhigh\n97.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\n\n\n14.6.1 Units\n\n\n\n\n\n\nObject\nUnits\n\n\n\nhake_biomass\nMillions of tonnes of fish\n\n\nhake_total_biomass_age_1\nThousands of tonnes of fish\n\n\nhake_total_biomass_at_age\nThousands of tonnes of fish\n\n\nhake_recruitment\nBillions of fish\n\n\nhake_recruitment_deviations\nLog-scale recruitment deviation (unitless)\n\n\nhake_recruitment_over_2010\nRecruitment relative to the 2010 recruitment (unitless)\n\n\nhake_recruitment_over_R0\nRecruitment relative to the unfished equilibrium recruitment (unitless)",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.6 Variable Definitions",
+    "text": "15.6 Variable Definitions\n*hake_total_biomass_at_age and hake_total_biomass_age_1 have no credible interval values included\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nStart year or assessment year\nYear\n\n\nlow\n2.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\nmedian\nPosterior median estimate\nMillions or thousands of tonnes of fish\n\n\nhigh\n97.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\n\n\n15.6.1 Units\n\n\n\n\n\n\nObject\nUnits\n\n\n\nhake_biomass\nMillions of tonnes of fish\n\n\nhake_total_biomass_age_1\nThousands of tonnes of fish\n\n\nhake_total_biomass_at_age\nThousands of tonnes of fish\n\n\nhake_recruitment\nBillions of fish\n\n\nhake_recruitment_deviations\nLog-scale recruitment deviation (unitless)\n\n\nhake_recruitment_over_2010\nRecruitment relative to the 2010 recruitment (unitless)\n\n\nhake_recruitment_over_R0\nRecruitment relative to the unfished equilibrium recruitment (unitless)",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#additional-data",
     "href": "chapters/ecological-indicators/pacific-hake.html#additional-data",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.7 Additional Data",
-    "text": "14.7 Additional Data\nEstimates from the hake stock assessment model change from year to year as new data are incorporated and the model is updated. Estimates from the most recent assesment are included without a year appended to the object name (e.g. hake_recruitment, hake_biomass), whereas estimates from a specific stock assessment can be identified by appending the assessment year to the object name (e.g. hake_recruitment_2023, hake_biomass_2023). Below is a list of available estimates from recent stock assessments.\n\n\nhake_biomass_2023, hake_biomass_2024, hake_biomass_2025\n\n\nhake_total_biomass_age_1_2023, hake_total_biomass_age_1_2024, hake_total_biomass_age_1_2025\n\nhake_total_biomass_at_age_2025\n\nhake_recruitment_2023, hake_recruitment_2024, hake_recruitment_2025\n\n\nhake_recruitment_deviations_2024, hake_recruitment_deviations_2025\n\n\nhake_recruitment_over_2010_2023, hake_recruitment_over_2010_2024, hake_recruitment_over_2010_2025\n\n\nhake_recruitment_over_R0_2023, hake_recruitment_over_R0_2024, hake_recruitment_over_R0_2025\n\n\nFor more information on using estimates from specific stock assessment years, refer to the hake_recruitment help file.",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.7 Additional Data",
+    "text": "15.7 Additional Data\nEstimates from the hake stock assessment model change from year to year as new data are incorporated and the model is updated. Estimates from the most recent assesment are included without a year appended to the object name (e.g. hake_recruitment, hake_biomass), whereas estimates from a specific stock assessment can be identified by appending the assessment year to the object name (e.g. hake_recruitment_2023, hake_biomass_2023). Below is a list of available estimates from recent stock assessments.\n\n\nhake_biomass_2023, hake_biomass_2024, hake_biomass_2025\n\n\nhake_total_biomass_age_1_2023, hake_total_biomass_age_1_2024, hake_total_biomass_age_1_2025\n\nhake_total_biomass_at_age_2025\n\nhake_recruitment_2023, hake_recruitment_2024, hake_recruitment_2025\n\n\nhake_recruitment_deviations_2024, hake_recruitment_deviations_2025\n\n\nhake_recruitment_over_2010_2023, hake_recruitment_over_2010_2024, hake_recruitment_over_2010_2025\n\n\nhake_recruitment_over_R0_2023, hake_recruitment_over_R0_2024, hake_recruitment_over_R0_2025\n\n\nFor more information on using estimates from specific stock assessment years, refer to the hake_recruitment help file.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
     "href": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
-    "title": "\n14  Pacific Hake\n",
-    "section": "\n14.8 Get the Data",
-    "text": "14.8 Get the Data\n\nShow codelibrary(pacea)\n\nhake_biomass\nhake_recruitment\nhake_recruitment_deviations\nhake_total_biomass_age_1",
+    "title": "\n15  Pacific Hake\n",
+    "section": "\n15.8 Get the Data",
+    "text": "15.8 Get the Data\n\nShow codelibrary(pacea)\n\nhake_biomass\nhake_recruitment\nhake_recruitment_deviations\nhake_total_biomass_age_1",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-hake.html#references",
     "href": "chapters/ecological-indicators/pacific-hake.html#references",
-    "title": "\n14  Pacific Hake\n",
+    "title": "\n15  Pacific Hake\n",
     "section": "References",
     "text": "References\n\n\n\n\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Pacific Hake</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html",
     "href": "chapters/ecological-indicators/pacific-herring.html",
-    "title": "\n15  Pacific Herring\n",
+    "title": "\n16  Pacific Herring\n",
     "section": "",
-    "text": "15.1 Introduction\nData Type: Tabular regional spawning-biomass and recruitment estimates\nTemporal Resolution: Annual\nSpatial Scope: Five major British Columbia stock-assessment regions\nDuration: Biomass 1951–2023; recruitment 1953–2023\nSource: DFO 2024 Pacific Herring stock-status update\nVignettes: Population estimates\nPacific Herring (Clupea pallasii) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) (Fisheries and Oceans Canada 2024).\nThe assessment results are generated with a Bayesian statistical catch-age model. pacea stores spawning-biomass estimates and age-2 recruitment estimates from the latest assessment, together with fixed assessment-year versions for reproducible analyses.",
+    "text": "16.1 Introduction\nData Type: Tabular regional spawning-biomass and recruitment estimates\nTemporal Resolution: Annual\nSpatial Scope: Five major British Columbia stock-assessment regions\nDuration: Biomass 1951–2023; recruitment 1953–2023\nSource: DFO 2024 Pacific Herring stock-status update\nVignettes: Population estimates\nPacific Herring (Clupea pallasii) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) (Fisheries and Oceans Canada 2024).\nThe assessment results are generated with a Bayesian statistical catch-age model. pacea stores spawning-biomass estimates and age-2 recruitment estimates from the latest assessment, together with fixed assessment-year versions for reproducible analyses.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#introduction",
     "href": "chapters/ecological-indicators/pacific-herring.html#introduction",
-    "title": "\n15  Pacific Herring\n",
+    "title": "\n16  Pacific Herring\n",
     "section": "",
-    "text": "15.1.1 Data objects\n\n\nherring_spawning_biomass contains male and female spawning biomass in thousands of tonnes.\n\nherring_recruitment contains age-2 recruitment estimates in billions of fish.\n\nThe latest assessment projection for 2024 assumes zero catch and is not included in pacea. The values retained here cover the latest status estimates through 2023.\n\n15.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nAbbreviation\nGeneral area\n\n\n\nHaida Gwaii\nHG\nNorth-coast and Haida Gwaii waters\n\n\nPrince Rupert District\nPRD\nPrince Rupert and surrounding northern coast\n\n\nCentral Coast\nCC\nCentral British Columbia coast\n\n\nStrait of Georgia\nSOG\nStrait of Georgia assessment area\n\n\nWest Coast of Vancouver Island\nWCVI\nWest coast of Vancouver Island\n\n\n\nEach region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.\nFor more details see pacea help files in R:\n\n?herring_spawning_biomass\n?herring_recruitment",
+    "text": "16.1.1 Data objects\n\n\nherring_spawning_biomass contains male and female spawning biomass in thousands of tonnes.\n\nherring_recruitment contains age-2 recruitment estimates in billions of fish.\n\nThe latest assessment projection for 2024 assumes zero catch and is not included in pacea. The values retained here cover the latest status estimates through 2023.\n\n16.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nAbbreviation\nGeneral area\n\n\n\nHaida Gwaii\nHG\nNorth-coast and Haida Gwaii waters\n\n\nPrince Rupert District\nPRD\nPrince Rupert and surrounding northern coast\n\n\nCentral Coast\nCC\nCentral British Columbia coast\n\n\nStrait of Georgia\nSOG\nStrait of Georgia assessment area\n\n\nWest Coast of Vancouver Island\nWCVI\nWest coast of Vancouver Island\n\n\n\nEach region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.\nFor more details see pacea help files in R:\n\n?herring_spawning_biomass\n?herring_recruitment",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#view-data",
     "href": "chapters/ecological-indicators/pacific-herring.html#view-data",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.2 View Data",
-    "text": "15.2 View Data\n\n15.2.1 Spawning biomass by region\n\nShow codeplot(herring_spawning_biomass)\n\n\n\n\n\n\nFigure 15.1: Pacific Herring spawning biomass for five major British Columbia stock-assessment regions.\n\n\n\n\nThe default plot shows all five regions, with posterior medians and 90% credible intervals. One region can be selected directly:\n\nShow codeplot(herring_spawning_biomass, region = \"HG\")\n\n\n\n\n\n\nFigure 15.2: Pacific Herring spawning biomass in Haida Gwaii.\n\n\n\n\nThe short region acronym or the full region name can be selected through the plotting arguments. The regional series share a herring assessment framework but should not be combined as independent observations of a coastwide population.\n\n15.2.2 Recruitment\nHerring recruitment is estimated for age-2 fish and is measured in billions of fish:\n\nShow codeplot(herring_recruitment)\n\n\n\n\n\n\nFigure 15.3: Pacific Herring age-2 recruitment for five major British Columbia stock-assessment regions.\n\n\n\n\nRecruitment for one region can be displayed separately:\n\nShow codeplot(herring_recruitment, region = \"SOG\")\n\n\n\n\n\n\nFigure 15.4: Pacific Herring age-2 recruitment in the Strait of Georgia.",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.2 View Data",
+    "text": "16.2 View Data\n\n16.2.1 Spawning biomass by region\n\nShow codeplot(herring_spawning_biomass)\n\n\n\n\n\n\nFigure 16.1: Pacific Herring spawning biomass for five major British Columbia stock-assessment regions.\n\n\n\n\nThe default plot shows all five regions, with posterior medians and 90% credible intervals. One region can be selected directly:\n\nShow codeplot(herring_spawning_biomass, region = \"HG\")\n\n\n\n\n\n\nFigure 16.2: Pacific Herring spawning biomass in Haida Gwaii.\n\n\n\n\nThe short region acronym or the full region name can be selected through the plotting arguments. The regional series share a herring assessment framework but should not be combined as independent observations of a coastwide population.\n\n16.2.2 Recruitment\nHerring recruitment is estimated for age-2 fish and is measured in billions of fish:\n\nShow codeplot(herring_recruitment)\n\n\n\n\n\n\nFigure 16.3: Pacific Herring age-2 recruitment for five major British Columbia stock-assessment regions.\n\n\n\n\nRecruitment for one region can be displayed separately:\n\nShow codeplot(herring_recruitment, region = \"SOG\")\n\n\n\n\n\n\nFigure 16.4: Pacific Herring age-2 recruitment in the Strait of Georgia.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
     "href": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.3 Summary and Trends",
-    "text": "15.3 Summary and Trends\nThe latest status estimates for 2023 illustrate substantial differences among regions:\n\n\n\n\n\n\n\n\n\nRegion\n2023 spawning biomass, thousands of tonnes\n2023 age-2 recruitment, billions of fish\n\n\n\nHG\n3.2 (1.4–7)\n0.046 (0.025–0.087)\n\n\nPRD\n44.7 (26–72.9)\n0.264 (0.07–1.053)\n\n\nCC\n19 (10.8–32.7)\n0.278 (0.166–0.446)\n\n\nSOG\n72.8 (44.4–118.2)\n1.86 (1.258–2.807)\n\n\nWCVI\n41.2 (24.4–67.5)\n0.815 (0.487–1.356)\n\n\n\n\n\nThe table gives posterior median estimates with 90% credible intervals.",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.3 Summary and Trends",
+    "text": "16.3 Summary and Trends\nThe latest status estimates for 2023 illustrate substantial differences among regions:\n\n\n\n\n\n\n\n\n\nRegion\n2023 spawning biomass, thousands of tonnes\n2023 age-2 recruitment, billions of fish\n\n\n\nHG\n3.2 (1.4–7)\n0.046 (0.025–0.087)\n\n\nPRD\n44.7 (26–72.9)\n0.264 (0.07–1.053)\n\n\nCC\n19 (10.8–32.7)\n0.278 (0.166–0.446)\n\n\nSOG\n72.8 (44.4–118.2)\n1.86 (1.258–2.807)\n\n\nWCVI\n41.2 (24.4–67.5)\n0.815 (0.487–1.356)\n\n\n\n\n\nThe table gives posterior median estimates with 90% credible intervals.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
     "href": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.4 Relevance to Research and Stock Assessments",
-    "text": "15.4 Relevance to Research and Stock Assessments\nPacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses. Additionally, herring spawning biomass and recruitment can also be used as correlates for other species, stock assessments, and ecosystem models.\nHerring recruitment can be used to compare cohort production with climate, prey, or predator conditions. Spawning biomass can indicate persistent changes in regional spawning stock, while year-specific biomass does not distinguish fishing effects from natural mortality or movement.",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.4 Relevance to Research and Stock Assessments",
+    "text": "16.4 Relevance to Research and Stock Assessments\nPacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses. Additionally, herring spawning biomass and recruitment can also be used as correlates for other species, stock assessments, and ecosystem models.\nHerring recruitment can be used to compare cohort production with climate, prey, or predator conditions. Spawning biomass can indicate persistent changes in regional spawning stock, while year-specific biomass does not distinguish fishing effects from natural mortality or movement.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
     "href": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.5 Data Interpretation and Caveats",
-    "text": "15.5 Data Interpretation and Caveats\n\nHerring assessment results can change as model configurations and data are updated.\nEstimates for recent years may be revised as new data become available.\nVery recent estimates may be particularly uncertain due to limited data informing the latest cohorts.\nSpawning biomass and recruitment estimates are from Bayesian model posterior medians with 90% credible intervals.\nPosterior medians and credible intervals reflect uncertainty in the model and data, and should be interpreted with caution, especially for recent years.\nMinor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report (Fisheries and Oceans Canada 2024).",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.5 Data Interpretation and Caveats",
+    "text": "16.5 Data Interpretation and Caveats\n\nHerring assessment results can change as model configurations and data are updated.\nEstimates for recent years may be revised as new data become available.\nVery recent estimates may be particularly uncertain due to limited data informing the latest cohorts.\nSpawning biomass and recruitment estimates are from Bayesian model posterior medians with 90% credible intervals.\nPosterior medians and credible intervals reflect uncertainty in the model and data, and should be interpreted with caution, especially for recent years.\nMinor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report (Fisheries and Oceans Canada 2024).",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
     "href": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.6 Variable Definitions",
-    "text": "15.6 Variable Definitions\nherring_spawning_biomass and herring_recruitment are measured as thousands of tonnes and billions of fish, respectively.\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the estimate\nYear\n\n\nregion\nOne of five major stock-assessment regions\nRegion code\n\n\nlow\n5th percentile of the posterior\nThousands of tonnes or billions of fish\n\n\nmedian\nPosterior median estimate\nThousands of tonnes or billions of fish\n\n\nhigh\n95th percentile of the posterior\nThousands of tonnes or billions of fish",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.6 Variable Definitions",
+    "text": "16.6 Variable Definitions\nherring_spawning_biomass and herring_recruitment are measured as thousands of tonnes and billions of fish, respectively.\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the estimate\nYear\n\n\nregion\nOne of five major stock-assessment regions\nRegion code\n\n\nlow\n5th percentile of the posterior\nThousands of tonnes or billions of fish\n\n\nmedian\nPosterior median estimate\nThousands of tonnes or billions of fish\n\n\nhigh\n95th percentile of the posterior\nThousands of tonnes or billions of fish",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#additional-data",
     "href": "chapters/ecological-indicators/pacific-herring.html#additional-data",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.7 Additional Data",
-    "text": "15.7 Additional Data\nAs herring assessments are updated over time, spawning biomass and recruitment estimates can change. Therefore, pacea preserves the 2023 assessment separately:\n\n\nherring_spawning_biomass_2023 and herring_recruitment_2023 contain the 2023 assessment results.",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.7 Additional Data",
+    "text": "16.7 Additional Data\nAs herring assessments are updated over time, spawning biomass and recruitment estimates can change. Therefore, pacea preserves the 2023 assessment separately:\n\n\nherring_spawning_biomass_2023 and herring_recruitment_2023 contain the 2023 assessment results.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
     "href": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
-    "title": "\n15  Pacific Herring\n",
-    "section": "\n15.8 Get the Data",
-    "text": "15.8 Get the Data\n\nShow codelibrary(pacea)\n\nherring_spawning_biomass\nherring_recruitment",
+    "title": "\n16  Pacific Herring\n",
+    "section": "\n16.8 Get the Data",
+    "text": "16.8 Get the Data\n\nShow codelibrary(pacea)\n\nherring_spawning_biomass\nherring_recruitment",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/pacific-herring.html#references",
     "href": "chapters/ecological-indicators/pacific-herring.html#references",
-    "title": "\n15  Pacific Herring\n",
+    "title": "\n16  Pacific Herring\n",
     "section": "References",
     "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Herring</span>"
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
     ]
   },
   {
@@ -1569,111 +1789,111 @@
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html",
     "href": "chapters/ecological-indicators/zooplankton-sog.html",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
     "section": "",
-    "text": "17.1 Introduction\nData Type: Tabular biomass anomalies for zooplankton taxa\nTemporal Resolution: Annual\nSpatial Scope: Central and northern deep waters of the Strait of Georgia\nDuration: 1996–2025\nSource: DFO State of the Pacific Ocean reports\nVignettes: Zooplankton anomalies in SOG\nZooplankton biomass anomalies describe changes in lower-trophic-level community conditions in the central and northern Strait of Georgia. These data help link regional oceanography and productivity to fish recruitment and ecosystem dynamics (Perry et al. 2021; Young et al. 2023).\nThe zooplankton_sog object in the pacea package extends estimates first calculated by Perry and collaborators through 2018. Kelly Young has subsequently updated the calculations through State of the Pacific Ocean reporting. The current object includes annual anomalies from 1996 through 2025.",
+    "text": "18.1 Introduction\nData Type: Tabular biomass anomalies for zooplankton taxa\nTemporal Resolution: Annual\nSpatial Scope: Central and northern deep waters of the Strait of Georgia\nDuration: 1996–2025\nSource: DFO State of the Pacific Ocean reports\nVignettes: Zooplankton anomalies in SOG\nZooplankton biomass anomalies describe changes in lower-trophic-level community conditions in the central and northern Strait of Georgia. These data help link regional oceanography and productivity to fish recruitment and ecosystem dynamics (Perry et al. 2021; Young et al. 2023).\nThe zooplankton_sog object in the pacea package extends estimates first calculated by Perry and collaborators through 2018. Kelly Young has subsequently updated the calculations through State of the Pacific Ocean reporting. The current object includes annual anomalies from 1996 through 2025.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
     "section": "",
-    "text": "17.1.1 Spatial and sampling context\nZooplankton are sampled at approximately 20 standardized stations on monthly surveys, mainly from February through October. Historical sampling is sporadic before 2015, while more recent sampling has greater spatial and temporal coverage.\nThis dataset uses deep trawls from stations where bottom depth exceeds 50 m and vertical net hauls cover at least 70 m. Central and northern Strait of Georgia stations are averaged because they provide the most complete time series (Perry et al. 2021).\nThe dataset represents a regional Strait of Georgia anomaly index, not a province-wide zooplankton estimate and not a species-by-species census.\n\n17.1.2 Calculation of Zooplankton Biomass Anomalies\nFor each species group, seasonal variability is removed by calculating a regional, log-scale biomass anomaly. A multi-year seasonal cycle is calculated as the climatological baseline and monthly conditions are compared against that baseline. Annual anomalies are then averaged within each year (Perry et al. 2021).\nPerry et al. (2021) used 1996–2010 for the historical climatology. The current pacea data use a multi-year climatology extending to the most recent year and include additional processed historical samples. Therefore, numerical values may differ from older publications.\n\n17.1.3 Zooplankton Taxonomic Groups\nThe zooplankton_sog object contains multiple taxonomic groups, each representing a different component of the zooplankton community:\n\nShow codenames(zooplankton_sog %&gt;% select(-year, -number_samples, -volume_filtered))\n\n [1] \"total_biomass\"            \"amphipods_gammarid\"      \n [3] \"amphipods_hyperiid\"       \"benthic_larvae\"          \n [5] \"calanoid_copepods_large\"  \"calanoid_copepods_medium\"\n [7] \"calanoid_copepods_small\"  \"cephalopoda\"             \n [9] \"chaetognatha\"             \"cladocera\"               \n[11] \"ctenophora\"               \"euphausiids\"             \n[13] \"fish\"                     \"larvacea\"                \n[15] \"medusae\"                  \"mysids\"                  \n[17] \"natantia\"                 \"non_calanoid_copeopods\"  \n[19] \"ostracoda\"                \"other\"                   \n[21] \"pelagic_polychaeta\"       \"pteropods\"               \n[23] \"repantia\"                 \"scyphozoa\"               \n[25] \"siphonophorae\"           \n\n\nFor more details see pacea help file in R:\n\n?zooplankton_sog",
+    "text": "18.1.1 Spatial and sampling context\nZooplankton are sampled at approximately 20 standardized stations on monthly surveys, mainly from February through October. Historical sampling is sporadic before 2015, while more recent sampling has greater spatial and temporal coverage.\nThis dataset uses deep trawls from stations where bottom depth exceeds 50 m and vertical net hauls cover at least 70 m. Central and northern Strait of Georgia stations are averaged because they provide the most complete time series (Perry et al. 2021).\nThe dataset represents a regional Strait of Georgia anomaly index, not a province-wide zooplankton estimate and not a species-by-species census.\n\n18.1.2 Calculation of Zooplankton Biomass Anomalies\nFor each species group, seasonal variability is removed by calculating a regional, log-scale biomass anomaly. A multi-year seasonal cycle is calculated as the climatological baseline and monthly conditions are compared against that baseline. Annual anomalies are then averaged within each year (Perry et al. 2021).\nPerry et al. (2021) used 1996–2010 for the historical climatology. The current pacea data use a multi-year climatology extending to the most recent year and include additional processed historical samples. Therefore, numerical values may differ from older publications.\n\n18.1.3 Zooplankton Taxonomic Groups\nThe zooplankton_sog object contains multiple taxonomic groups, each representing a different component of the zooplankton community:\n\nShow codenames(zooplankton_sog %&gt;% select(-year, -number_samples, -volume_filtered))\n\n [1] \"total_biomass\"            \"amphipods_gammarid\"      \n [3] \"amphipods_hyperiid\"       \"benthic_larvae\"          \n [5] \"calanoid_copepods_large\"  \"calanoid_copepods_medium\"\n [7] \"calanoid_copepods_small\"  \"cephalopoda\"             \n [9] \"chaetognatha\"             \"cladocera\"               \n[11] \"ctenophora\"               \"euphausiids\"             \n[13] \"fish\"                     \"larvacea\"                \n[15] \"medusae\"                  \"mysids\"                  \n[17] \"natantia\"                 \"non_calanoid_copeopods\"  \n[19] \"ostracoda\"                \"other\"                   \n[21] \"pelagic_polychaeta\"       \"pteropods\"               \n[23] \"repantia\"                 \"scyphozoa\"               \n[25] \"siphonophorae\"           \n\n\nFor more details see pacea help file in R:\n\n?zooplankton_sog",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.2 View Data",
-    "text": "17.2 View Data\n\n17.2.1 Total biomass\nThe default plot shows total zooplankton biomass anomalies:\n\nShow codeplot(zooplankton_sog)\n\n\n\n\n\n\nFigure 17.1: Annual total zooplankton biomass anomaly in the central and northern Strait of Georgia.\n\n\n\n\n\n17.2.2 Individual species groups\nAnother taxonomic group can be selected with species_group:\n\nShow codeplot(zooplankton_sog, species_group = \"cladocera\")\n\n\n\n\n\n\nFigure 17.2: Annual cladoceran zooplankton biomass anomaly.\n\n\n\n\nThe axis label is selected automatically from zooplankton_sog_axis_names. A custom label can be supplied with the usual plotting ylab argument if needed.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.2 View Data",
+    "text": "18.2 View Data\n\n18.2.1 Total biomass\nThe default plot shows total zooplankton biomass anomalies:\n\nShow codeplot(zooplankton_sog)\n\n\n\n\n\n\nFigure 18.1: Annual total zooplankton biomass anomaly in the central and northern Strait of Georgia.\n\n\n\n\n\n18.2.2 Individual species groups\nAnother taxonomic group can be selected with species_group:\n\nShow codeplot(zooplankton_sog, species_group = \"cladocera\")\n\n\n\n\n\n\nFigure 18.2: Annual cladoceran zooplankton biomass anomaly.\n\n\n\n\nThe axis label is selected automatically from zooplankton_sog_axis_names. A custom label can be supplied with the usual plotting ylab argument if needed.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.3 Summary and Trends",
-    "text": "17.3 Summary and Trends\nThe latest annual total-biomass anomaly is 0.169 \\(\\log_{10}(g\\ m^{-2})\\) in 2025, calculated from 54 samples and 4,916 m³ of filtered water.\nThe latest 10-year trend of total zooplankton anomalies is has increased at a rate of 0.013 \\(\\log_{10}(g\\ m^{-2})\\) per year.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.3 Summary and Trends",
+    "text": "18.3 Summary and Trends\nThe latest annual total-biomass anomaly is 0.169 \\(\\log_{10}(g\\ m^{-2})\\) in 2025, calculated from 54 samples and 4,916 m³ of filtered water.\nThe latest 10-year trend of total zooplankton anomalies is has increased at a rate of 0.013 \\(\\log_{10}(g\\ m^{-2})\\) per year.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.4 Relevance to Research and Stock Assessments",
-    "text": "17.4 Relevance to Research and Stock Assessments\nZooplankton biomass anomalies can indicate ecosystem-state changes that affect fish survival, growth, feeding conditions, and population dynamics. Perry et al. (2021) documented relationships between zooplankton variability and marine survival of Chinook and Coho salmon (Perry et al. 2021).\nPotential applications include:\n\nsalmon survival and recruitment models;\necosystem and trophic comparisons;\nmarine heatwave and ocean-climate response analyses;\nseasonal or annual State of the Pacific Ocean reporting; and\ncomparison of prey-community composition with predator or fisheries time series.\n\nAn annual total-biomass anomaly may hide shifts in composition. Group-level analyses are useful because euphausiids, copepods, larvaceans, jellyfish, and other taxa vary in their phenology and have different ecological roles and relationships to fish.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.4 Relevance to Research and Stock Assessments",
+    "text": "18.4 Relevance to Research and Stock Assessments\nZooplankton biomass anomalies can indicate ecosystem-state changes that affect fish survival, growth, feeding conditions, and population dynamics. Perry et al. (2021) documented relationships between zooplankton variability and marine survival of Chinook and Coho salmon (Perry et al. 2021).\nPotential applications include:\n\nsalmon survival and recruitment models;\necosystem and trophic comparisons;\nmarine heatwave and ocean-climate response analyses;\nseasonal or annual State of the Pacific Ocean reporting; and\ncomparison of prey-community composition with predator or fisheries time series.\n\nAn annual total-biomass anomaly may hide shifts in composition. Group-level analyses are useful because euphausiids, copepods, larvaceans, jellyfish, and other taxa vary in their phenology and have different ecological roles and relationships to fish.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.5 Data Interpretation and Caveats",
-    "text": "17.5 Data Interpretation and Caveats\n\nAnomalies describe departures from a seasonal climatology, not absolute biomass concentrations.\nHistorical sample coverage is less complete than recent surveys.\nData from 2019 onward were not included in the original Perry et al. (2021) study.\nThe current climatology used to calculate anomalies includes the entire span of years available in the dataset and differs from the 1996–2010 historical baseline used in older figures.\nThe central and northern Strait of Georgia are averaged, with emphasis on deep stations below 50 m.\nAnnual values can be affected by sampling frequency, net efficiency, processing, taxonomic revision, and geographic coverage.\nThe number_samples and volume_filtered values provide coverage context but do not eliminate sampling uncertainty.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.5 Data Interpretation and Caveats",
+    "text": "18.5 Data Interpretation and Caveats\n\nAnomalies describe departures from a seasonal climatology, not absolute biomass concentrations.\nHistorical sample coverage is less complete than recent surveys.\nData from 2019 onward were not included in the original Perry et al. (2021) study.\nThe current climatology used to calculate anomalies includes the entire span of years available in the dataset and differs from the 1996–2010 historical baseline used in older figures.\nThe central and northern Strait of Georgia are averaged, with emphasis on deep stations below 50 m.\nAnnual values can be affected by sampling frequency, net efficiency, processing, taxonomic revision, and geographic coverage.\nThe number_samples and volume_filtered values provide coverage context but do not eliminate sampling uncertainty.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.6 Variable Definitions",
-    "text": "17.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the calculated annual anomaly\nYear\n\n\nnumber_samples\nNumber of samples used in annual calculations\nCount\n\n\nvolume_filtered\nTotal volume filtered across tows\nm³\n\n\ntotal_biomass\nTotal zooplankton biomass anomaly\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\nSpecies-group columns*\nAnnual anomaly for a taxonomic or functional group\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\n\n*the full list of the different taxonomic groups is listed above.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.6 Variable Definitions",
+    "text": "18.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the calculated annual anomaly\nYear\n\n\nnumber_samples\nNumber of samples used in annual calculations\nCount\n\n\nvolume_filtered\nTotal volume filtered across tows\nm³\n\n\ntotal_biomass\nTotal zooplankton biomass anomaly\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\nSpecies-group columns*\nAnnual anomaly for a taxonomic or functional group\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\n\n*the full list of the different taxonomic groups is listed above.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.7 Additional Data",
-    "text": "17.7 Additional Data\n\n\nzooplankton_sog_axis_names provides standard axis labels and identifies taxa included in the Perry et al. Supplementary Figure S1.\nAnnual snapshots such as zooplankton_sog_2024 and zooplankton_sog_2026 preserve the fixed version used in each State of the Pacific Ocean report.",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.7 Additional Data",
+    "text": "18.7 Additional Data\n\n\nzooplankton_sog_axis_names provides standard axis labels and identifies taxa included in the Perry et al. Supplementary Figure S1.\nAnnual snapshots such as zooplankton_sog_2024 and zooplankton_sog_2026 preserve the fixed version used in each State of the Pacific Ocean report.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
-    "section": "\n17.8 Get the Data",
-    "text": "17.8 Get the Data\n\nShow codelibrary(pacea)\n\nzooplankton_sog\nzooplankton_sog_axis_names",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
+    "section": "\n18.8 Get the Data",
+    "text": "18.8 Get the Data\n\nShow codelibrary(pacea)\n\nzooplankton_sog\nzooplankton_sog_axis_names",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
     "objectID": "chapters/ecological-indicators/zooplankton-sog.html#references",
     "href": "chapters/ecological-indicators/zooplankton-sog.html#references",
-    "title": "\n17  Zooplankton in the Strait of Georgia\n",
+    "title": "\n18  Zooplankton in the Strait of Georgia\n",
     "section": "References",
     "text": "References\n\n\n\n\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.",
     "crumbs": [
       "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
     ]
   },
   {
@@ -1694,314 +1914,6 @@
     "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nFisheries and Oceans Canada. 2022. Stock Assessment of Pacific Harbour Seals (Phoca vitulina richardsi) in Canada in 2019. 2022/034. Canadian Science Advisory Secretariat. https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html.\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHobday, Alistair J., Lisa V. Alexander, Sarah E. Perkins, et al. 2016. “A Hierarchical Approach to Defining Marine Heatwaves.” Progress in Oceanography 141: 227–38. https://doi.org/10.1016/j.pocean.2015.12.014.\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nNational Oceanic and Atmospheric Administration. 2026. Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. https://www.ncei.noaa.gov/products/optimum-interpolation-sst.\n\n\nOldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025. “HOTSSea v1: A NEMO-Based Physical Hindcast of the Salish Sea (1980–2018) Supporting Ecosystem Model Development.” Geoscientific Model Development 18: 211–37. https://doi.org/10.5194/gmd-18-211-2025.\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
     "crumbs": [
       "References"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html",
-    "href": "chapters/physical-drivers/bccm.html",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "",
-    "text": "14.1 Introduction\nData Type: Spatially gridded modelled hindcast\nTemporal Resolution: Monthly\nSpatial Scope: Canadian Exclusive Economic Zone (restricted product) or northeast Pacific full model domain extending into US waters (_full product)\nDuration: 1993–2025\nSource: ROMS BCCM documentation; adapted from the work of Angelica Peña and Institute of Ocean Sciences collaborators\nVignettes: BCCM Results; BCCM Results Over Full Domain\nThe British Columbia Continental Margin model (BCCM) is a physical and biogeochemical hindcast of the northeast Pacific Ocean implemented with the Regional Ocean Modeling System (ROMS) (Peña et al. 2019). BCCM represents ocean circulation and environmental conditions along the British Columbia continental margin, including temperature, salinity, dissolved oxygen, pH, currents, phytoplankton biomass, and primary production.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#introduction",
-    "href": "chapters/physical-drivers/bccm.html#introduction",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "",
-    "text": "14.1.1 Model Structure and Data in pacea\n\nBCCM is a three-dimensional ROMS implementation with 42 vertical levels. Resolution increases near the surface, following bathymetry and allowing the model to represent shallow shelf and deeper offshore layers.\nBCCM outputs are on a native 3 km × 3 km curvilinear grid and are summarized into monthly means. In pacea, the BCCM outputs are interpolated to a regular grid for ease of further processing, analysis, and visualization for users.\nBCCM output is available in two forms:\n\n\nRestricted-domain outputs use a variable name without _full (e.g. bccm_surface_temperature). They cover Canada’s Exclusive Economic Zone (EEZ) and use an inshore 2 km × 2 km grid from coastal areas to a line approximately following the 200 m isobath (i.e. continental shelf), along with a coarser offshore 6 km × 6 km grid extending to the EEZ boundary.\n\nFull-domain outputs use a variable name ending in _full (e.g. bccm_surface_temperature_full). They extend north and south into US waters and are mapped to a uniform 2 km × 2 km grid.\n\nBoth products have the same general structure and use the same pacea plotting and anomaly functions. The _full objects are much larger because they cover a broader domain on the uniform grid, making them particularly suitable for cross-border, spatiotemporal, or grid-aligned analyses. Each BCCM object is a simple-features (sf) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.\nThe package provides spatial reference objects including bc_coast, bc_eez, bccm_eez_poly, inshore_poly, offshore_poly, grid26, and isobath_200m. These objects can be used to identify the model domain, distinguish inshore from offshore shelves, and display coastline or EEZ boundaries.\n\n14.1.1.1 Vertical categories\nThe pacea data are organized into depth or depth-integrated categories:\n\n\n\n\n\n\nDepth label\nInterpretation\n\n\n\nsurface\nCentre of the top BCCM grid cell; top-cell thickness varies approximately from 0.2 to 1.6 m\n\n\navg0to40m\nAverage from 0 to 40 m\n\n\navg40to100m\nAverage from 40 to 100 m\n\n\navg100mtoBot\nAverage from 100 m to the sea bottom\n\n\nbottom\nSea-bottom model value\n\n\n\nSurface and bottom categories are available for ocean currents. Depth-average variables are available for temperature, salinity, dissolved oxygen, and pH.\n\n14.1.1.2 Available variables\nThe restricted object inventory contains 22 unique variable and depth combinations. The full-domain inventory contains 22 variables. Variables can be accessed by combining the depth and variable suffixes, preceded by bccm_ (e.g. bccm_avg0to40m_salinity_full). The available variables are:\n\n\n\n\n\n\n\n\nVariable\nRestricted suffix\nFull-domain suffix\nUnits\n\n\n\nDissolved oxygen\noxygen\noxygen_full\nmmol oxygen m⁻³\n\n\npH\nph\nph_full\npH\n\n\nSalinity\nsalinity\nsalinity_full\nppt\n\n\nTemperature\ntemperature\ntemperature_full\n°C\n\n\nPhytoplankton biomass\nphytoplankton\nphytoplankton_full\nmmol nitrogen m⁻²\n\n\nPrimary production\nprimaryproduction\nprimaryproduction_full\ngC m⁻² d⁻¹\n\n\nEastward current\nnot included in the restricted inventory shown above\n\nsurface_u_currentvelocity_full, bottom_u_currentvelocity_full\n\nm s⁻¹\n\n\nNorthward current\nnot included in the restricted inventory shown above\n\nsurface_v_currentvelocity_full, bottom_v_currentvelocity_full\n\nm s⁻¹\n\n\n\nThe full domain inventory includes only surface and bottom eastward and northward velocities, while all depth categories (listed above) are available for the remaining variables.\nThe full list of available variables and depth categories are stored in bccm_data and bccm_data_full.\nFor more details see pacea help files in R (examples below):\n\n?pacea::bccm_surface_temperature\n?pacea::bccm_bottom_oxygen_full\n?pacea::bccm_primaryproduction_full\n?pacea::bccm_all_variables\n?pacea::bccm_all_variables_full",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#model-structure",
-    "href": "chapters/physical-drivers/bccm.html#model-structure",
-    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n13.2 Model Structure",
-    "text": "13.2 Model Structure\nBCCM is a three-dimensional ROMS implementation with 42 vertical levels. Resolution increases near the surface, following bathymetry and allowing the model to represent shallow shelf and deeper offshore layers. The original model output is available in a monthly, spatially gridded format.\n\n13.2.1 Vertical categories\nThe pacea data are organized into depth or depth-integrated categories:\n\n\n\n\n\n\nDepth label\nInterpretation\n\n\n\nsurface\nCentre of the top BCCM grid cell; top-cell thickness varies approximately from 0.2 to 1.6 m\n\n\navg0to40m\nAverage from 0 to 40 m\n\n\navg40to100m\nAverage from 40 to 100 m\n\n\navg100mtoBot\nAverage from 100 m to the sea bottom\n\n\nbottom\nSea-bottom model value\n\n\n\nSurface and bottom categories are available for ocean currents. Depth-average variables are available for temperature, salinity, dissolved oxygen, and pH.\n\n13.2.2 Variables\nThe restricted object inventory contains 22 variables. The full-domain inventory contains 22 variables, including 26 full-domain fields in the installed package help. The available categories are:\n\n\n\n\n\n\n\n\nVariable\nRestricted suffix\nFull-domain suffix\nUnit\n\n\n\nDissolved oxygen\noxygen\noxygen_full\nmmol oxygen m⁻³\n\n\npH\nph\nph_full\npH\n\n\nSalinity\nsalinity\nsalinity_full\nppt\n\n\nTemperature\ntemperature\ntemperature_full\n°C\n\n\nPhytoplankton biomass\nphytoplankton\nphytoplankton_full\nmmol nitrogen m⁻²\n\n\nPrimary production\nprimaryproduction\nprimaryproduction_full\ngC m⁻² d⁻¹\n\n\nEastward current\nnot included in the restricted inventory shown above\n\nsurface_u_currentvelocity_full, bottom_u_currentvelocity_full\n\nm s⁻¹\n\n\nNorthward current\nnot included in the restricted inventory shown above\n\nsurface_v_currentvelocity_full, bottom_v_currentvelocity_full\n\nm s⁻¹\n\n\n\nThe full-domain package inventory includes surface and bottom eastward and northward velocities. The restricted and full products use consistent variable naming and can be accessed through the corresponding placeholder functions.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#spatial-resolution-and-reference-layers",
-    "href": "chapters/physical-drivers/bccm.html#spatial-resolution-and-reference-layers",
-    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n13.11 Spatial Resolution and Reference Layers",
-    "text": "13.11 Spatial Resolution and Reference Layers\nThe restricted-domain data use an inshore 2 km × 2 km grid and an offshore 6 km × 6 km grid within the Canadian EEZ. The combined model area is larger than the EEZ because it includes a 10 km buffer and does not include a portion of the northwest domain that is outside the model.\n\nggplot2::ggplot() +\n  ggplot2::geom_sf(\n    data = bccm_eez_poly,\n    fill = NA, colour = \"black\", linewidth = 1\n  ) +\n  ggplot2::geom_sf(\n    data = inshore_poly,\n    fill = \"green\", colour = NA\n  ) +\n  ggplot2::geom_sf(\n    data = offshore_poly,\n    fill = \"blue\", colour = NA\n  ) +\n  ggplot2::geom_sf(\n    data = bc_eez,\n    fill = NA, linetype = 2\n  ) +\n  ggplot2::geom_sf(data = bc_coast)\n\nThe coastline and EEZ use WGS 84 coordinates, while the BCCM grid uses NAD83 / BC Albers. ggplot2::ggplot() reprojects spatial layers to a common display projection, while older or custom indexing workflows should explicitly confirm coordinate reference systems.\nThe 2 km full-domain grid is simpler to align with HOTSSea and makes cross-model comparisons more consistent. It is not the same as a direct observational grid, and neighbouring cells should not be interpreted as independent samples in statistical models.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#downloading-and-loading-bccm-data",
-    "href": "chapters/physical-drivers/bccm.html#downloading-and-loading-bccm-data",
-    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n13.12 Downloading and Loading BCCM Data",
-    "text": "13.12 Downloading and Loading BCCM Data\nBCCM variables are stored outside the main package to keep pacea reasonably small. Each variable is downloaded once and then loaded from a local cache.\n\n13.12.1 Restricted-domain variables\nThe restricted domain uses the bccm cache folder and functions without _full:\n\npacea_cache()\n\nsurface_temperature &lt;- bccm_surface_temperature(force = TRUE)\nbottom_oxygen &lt;- bccm_bottom_oxygen(force = TRUE)\n\n# Download the full restricted-domain collection\nbccm_all_variables()\n\nThe cache is generally located below pacea_cache() in the bccm subfolder. If force = FALSE, an interactive download prompt is shown; force = TRUE skips it.\n\n13.12.2 Full-domain variables\nThe full-domain variables use the _full suffix and the bccm_full cache subfolder:\n\nprimary_production &lt;- bccm_primaryproduction_full()\nbottom_oxygen &lt;- bccm_bottom_oxygen_full()\nsurface_temperature &lt;- bccm_surface_temperature_full()\n\n# Download the full collection once\nbccm_all_variables_full()\n\nIndividual full-domain files are approximately 150 MB and may take several minutes to download. The complete collection may take much longer over a slow or protected network. The model data remain in the local cache until updated or removed.\nThe download functions support:\n\n\nupdate = TRUE to check for a newer version;\n\nask = FALSE to suppress prompts;\n\nforce = TRUE to force a download; and\n\nversion = \"03\" for the currently available full-domain archive.\n\nUpdating a layer can replace an older cached file. If an update is declined, the cached version is normally loaded for the current session.\n\n13.12.3 Object structure\nBCCM objects are wide-format sf data frames, with one column for every available year-month combination and a final geometry column:\n\npdata &lt;- bccm_surface_temperature_full()\n\ndim(pdata)\nhead(pdata[, 1:5])\nnames(attributes(pdata))\nattributes(pdata)$units\nattributes(pdata)$depth\nclass(pdata)\n\nBCCM objects are pacea_st objects in addition to sf, tibble, and data-frame classes. Their attributes describe units, depth, and plotting behaviour. Column names use the format year_month, for example 2018_04 for April 2018.\n\n13.12.4 Restricted and full domains\n\n\n\n\n\n\n\n\n\n\n\nProduct\nName_suffix\nSpatial_domain\nGrid\nVariables\n\n\n\nBCCM restricted to Canada\nNone\nCanadian Pacific EEZ and surrounding model buffer\n2 km inshore; 6 km offshore\n22\n\n\nBCCM full domain\n_full\nFull northeast Pacific BCCM domain, including US waters\n2 km × 2 km throughout\n22\n\n\n\n\n\nThe restricted product is intended for Canadian stock assessments and regional analyses within the EEZ. The full product is designed for larger-domain studies, comparison with OISST or HOTSSea on the same grid, and analyses that need model coverage on both sides of the international boundary.\nThe choice of product should reflect the scientific question:\n\nuse restricted outputs for work concentrated within Canada’s EEZ and when a coarser offshore grid is adequate;\nuse _full outputs for cross-border areas, consistent 2 km grid coverage, or modelling that combines BCCM with other spatial datasets; and\navoid substituting a full-domain result for the restricted-domain result when the restricted grid was explicitly selected for a Canadian fisheries analysis.\n\n\n\n\n\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#view-data",
-    "href": "chapters/physical-drivers/bccm.html#view-data",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.2 View Data",
-    "text": "14.2 View Data\nThe generic plot method provides a fast look at selected monthly fields:\n\nShow codepdata &lt;- bccm_surface_temperature_full()\nplot(pdata)\n\n\n\n\n\n\nDefault plot of surface temperature from the BCCM full-domain dataset.\n\n\n\nMultiple months and years can be included:\n\nShow codeplot(pdata,\n  months = c(\"June\", \"September\"),\n  years = c(1995, 2010, 2019)\n)\n\n\n\n\n\n\nComparison of surface temperature from the BCCM full-domain dataset for selected months and years.\n\n\n\nThe plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are bc=TRUE and eez=TRUE).",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#summary-and-trends",
-    "href": "chapters/physical-drivers/bccm.html#summary-and-trends",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.3 Summary and Trends",
-    "text": "14.3 Summary and Trends\nBCCM supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a coastal or shelf subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data\nBelow is an example of the calculation and plotting of climatologies and anomalies for surface temperature.\n\n14.3.1 Climatologies and Anomalies\nAnomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. calc_clim() calculates a monthly climatology at each grid cell, and calc_anom() calculates departures from that baseline:\n\nShow codepdata &lt;- bccm_surface_temperature_full()\n\nclim_sst &lt;- calc_clim(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\")\n)\n\nanom_sst &lt;- calc_anom(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2019)\n)\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim.dat = clim_sst\n)\n\n\n\n\n\n\nAnomalies of surface temperature for selected months and years with contour lines at 90 and 99th percentiles relative to the 1993:2019 climatology\n\n\n\nThe default climatology period is 1991–2020, but BCCM only spans 1993–2019. The climatology period should therefore be noted, and specified explicitly where appropriate. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.\nAnomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for oxygen indicate higher than baseline oxygen concentrations and negative anomalies indicate less oxygen.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#climatologies-and-anomalies",
-    "href": "chapters/physical-drivers/bccm.html#climatologies-and-anomalies",
-    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n13.4 Climatologies and Anomalies",
-    "text": "13.4 Climatologies and Anomalies\ncalc_clim() calculates a monthly climatology at each grid cell, and calc_anom() calculates departures from that baseline:\n\npdata &lt;- bccm_surface_temperature_full()\n\nclim_sst &lt;- calc_clim(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\")\n)\n\nanom_sst &lt;- calc_anom(\n  pdata,\n  clim_years = 1993:2019,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2019)\n)\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim.dat = clim_sst\n)\n\n\n\n\n\n\n\nThe default climatology period is 1991–2020, but BCCM only spans 1993–2019. The shorter or complete model period should therefore be specified explicitly where appropriate. An anomaly is month- and cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.\nClimatological contours can be added to a subsetted anomaly plot:\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim_dat = clim_sst\n)\n\nFor bottom oxygen, positive anomalies indicate more oxygen than the model climatology, while negative anomalies indicate less oxygen. For temperature, positive anomalies indicate warmer-than-baseline conditions. These anomaly maps should be interpreted with the underlying variable units and baseline period.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#masking-and-regional-selection",
-    "href": "chapters/physical-drivers/bccm.html#masking-and-regional-selection",
-    "title": "\n13  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n13.5 Masking and Regional Selection",
-    "text": "13.5 Masking and Regional Selection\nThe full-domain or restricted BCCM fields can be masked or indexed with a polygon simple-features object. This is useful for fishing areas, survey strata, and ecosystem regions.\n\n# Example polygon for DFO Fishery Area 126\narea_coordinates &lt;- matrix(\n  c(\n    -127.1506, 49.85766,\n    -128.2331, 49.00000,\n    -129.3492, 48.99991,\n    -127.9167, 50.11915,\n    -127.1847, 50.40183,\n    -126.8200, 50.24466,\n    -127.1506, 49.85766\n  ),\n  ncol = 2,\n  byrow = TRUE\n)\n\narea126 &lt;- sf::st_as_sf(\n  sf::st_sfc(sf::st_polygon(list(area_coordinates)), crs = 4326)\n) %&gt;%\n  sf::st_transform(3005)\n\npdata &lt;- bccm_surface_temperature_full()\nselected_month &lt;- pdata %&gt;%\n  dplyr::select(dplyr::matches(\"^2019_08$\"))\n\nregional_data &lt;- selected_month[area126, ]\nregional_data\n\nMasking reduces data volume and allows area summaries. The polygon should use the same or a compatible coordinate reference system, and the masking operation should be checked for edge cells whose centroids fall outside or inside the selected boundary.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/physical-drivers/bccm.html#relevance-to-research-and-stock-assessments",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.4 Relevance to Research and Stock Assessments",
-    "text": "14.4 Relevance to Research and Stock Assessments\nBCCM gridded outputs can support:\n\nhabitat analysis for species associated with various environmental variables including temperature, salinity, oxygen, pH, or primary production;\nenvironmental covariates in recruitment, growth, survival, and distribution models;\nreconstruction of physical conditions across years or locations with sparse observations;\nidentification of marine heatwaves, hypoxia, or productivity anomalies;\nexploration of spatial and temporal patterns in environmental variables;\nmanagement and conservation planning that requires spatially explicit environmental information;\npolicy and decision-making that relies on spatially and temporally resolved environmental data;\nsupport for integrated assessments that combine physical, chemical, and biological data;",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#variable-definitions",
-    "href": "chapters/physical-drivers/bccm.html#variable-definitions",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.6 Variable Definitions",
-    "text": "14.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nbccm_*depth*_*variable*_*full*\nBCCM variable at specified depth and domain\nVariable specific (see above)\n\n\n\nyear_month columns\nMonthly model field\nModel output\n\n\ngeometry\nPolygon of grid-cell location\nSimple-features geometry",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#data-interpretation-and-caveats",
-    "href": "chapters/physical-drivers/bccm.html#data-interpretation-and-caveats",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.5 Data Interpretation and Caveats",
-    "text": "14.5 Data Interpretation and Caveats\n\nBCCM is a model hindcast, not a set of direct observations at every grid cell.\nBCCM fields reflect the skill and biases of the ROMS implementation, forcing data, bathymetry, and boundary conditions.\nThe restricted product uses a 2 km inshore grid and 6 km offshore grid; the full-domain product uses 2 km throughout.\nRestricted and full-domain fields may not be numerically identical in every overlap location because of processing and gridding choices.\nAdjacent grid cells are spatially correlated and should not be treated as independent samples.\nMonthly fields represent monthly means and do not represent all hourly or daily variability.\nFull-domain files are large; cache storage and network bandwidth should be considered before downloading the entire collection.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#additional-data",
-    "href": "chapters/physical-drivers/bccm.html#additional-data",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.7 Additional Data",
-    "text": "14.7 Additional Data\n\n\nbc_coast is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.\n\nbccm_eez_poly is the polygon used in the BCCM restricted-domain grid, and includes the Canadian EEZ and a 10 km buffer around it.\n\ninshore_poly is the polygon of the inshore 2 km × 2 km grid.\n\noffshore_poly is the polygon of the offshore 6 km × 6 km grid.\n\nisobath_200m is the 200 m isobath line that roughly follows the 200 m depth contour.\n\nbc_eez is the polygon of the British Columbia EEZ.\n\ngrid26 is the polygon of the 2 km × 2 km grid used in the full-domain product.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#get-the-data",
-    "href": "chapters/physical-drivers/bccm.html#get-the-data",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "\n14.8 Get the Data",
-    "text": "14.8 Get the Data\nUse variable names without _full for the Canadian EEZ product and names ending in _full for the complete model domain.\n\nShow codelibrary(pacea)\n\n# list of available variables\nbccm_data\nbccm_data_full\n\n# download individual variables\nbccm_surface_temperature()\nbccm_surface_temperature_full()\nbccm_primaryproduction_full()\nbccm_bottom_oxygen_full()\n\n# download all variables\nbccm_all_variables()\nbccm_all_variables_full()",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/bccm.html#references",
-    "href": "chapters/physical-drivers/bccm.html#references",
-    "title": "\n14  British Columbia Continental Margin Model (BCCM)\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>British Columbia Continental Margin Model (BCCM)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html",
-    "href": "chapters/physical-drivers/hotssea.html",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "",
-    "text": "13.1 Introduction\nData Type: Spatially gridded physical ocean-model hindcast\nTemporal Resolution: Monthly\nSpatial Scope: Salish Sea, including Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound\nDuration: January 1980–December 2018\nSource: HOTSSea v1 model description\nVignettes: HOTSSea results; BCCM\nThe Hindcast of the Salish Sea (HOTSSea) is a physical ocean model reconstruction of conditions in the Salish Sea between 1980 and 2018 (Oldford et al. 2025). Based on the Nucleus for European Modelling of the Ocean (NEMO) framework, it combines atmospheric forcing and ocean-model dynamics to create spatially complete estimates of temperature and salinity where observations are sparse or patchy.\nHOTSSea was developed to support ecosystem-model development and to improve understanding of changes in physical conditions across a region with complex bathymetry, tides, estuarine circulation, and freshwater influence (Oldford et al. 2025). Its hindcast provides a continuous 39-year reconstruction that can describe seasonal patterns, spatial differences, interannual variability, and longer-term trends in waters that are difficult to observe uniformly.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#introduction",
-    "href": "chapters/physical-drivers/hotssea.html#introduction",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "",
-    "text": "13.1.1 Model Structure and Data in pacea\n\nThe model includes 40 monthly temperature and salinity variables distributed through pacea. Five depth categories and four summary statistics are combined for each of two variables:\n\n\ndepth: surface, 0–30 m, 30–150 m, 150 m to bottom, or bottom;\n\nstatistics: minimum, mean, maximum, or standard deviation of monthly means; and\n\nvariables: temperature or salinity.\n\nThe resulting 40 combinations of variables are listed in R as hotssea_data.\nEach HOTSSea object is a simple-features (sf) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.\n\n13.1.2 Model domain and grid\nHOTSSea covers the Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound. The original model grid is approximately 1.5 km in horizontal resolution and was rotated 29° counterclockwise to align with the axis of the Strait of Georgia.\nFor pacea, the model outputs were translated to a north-south-aligned grid with approximately 2 km resolution. The results contain 6,165 spatial cells in a horizontal grid and preserve the regular data structure used for other pacea physical spatial products (e.g. bccm).\nThe vertical grid is divided into 40 vertical levels, with fine resolution near the surface and coarser resolution at depth. The upper 10 m is resolved at approximately 1 m, while layer widths increase toward the deepest model levels near 420 m.\n\n13.1.3 Processing and summary statistics\nThe model advances with a two-minute timestep and saves hourly means of the two-minute values. Daily means are calculated from those hourly means. Then for each month, four statistics of the daily means are calculated:\n\n\n_min: minimum daily mean of a given month;\n\n_mean: mean of the daily means of a given month;\n\n_max: maximum daily mean of a given month; and\n\n_std: standard deviation of daily means of a given month.\n\nFor depth-averaged variables, the statistic is first calculated at the native model depth cells, and then the values in the requested depth range are averaged for each horizontal grid location. For example, hotssea_avg0to30m_temperature_min is the spatial average over 0–30 m of the minimum monthly daily mean temperature at each model depth cell. surface represents a 0–4 m depth range in the monthly output rather than a 1 m surface value. This range was selected to reduce the influence of shallow model bias and is consistent across similar monthly conditions. bottom represents the bottom model cell at each horizontal location. The 30–150 m and 150 m-to-bottom categories are depth-integrated averages, with the actual range bounded by local bathymetry.\nFor more details see pacea help files in R (examples below):\n\n?pacea::hotssea_surface_temperature_mean\n?pacea::hotssea_bottom_salinity_min\n?pacea::hotssea_all_variables",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#available-variables",
-    "href": "chapters/physical-drivers/hotssea.html#available-variables",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.2 Available Variables",
-    "text": "13.2 Available Variables\nThe complete hotssea_data inventory contains 40 model variables:\n\n\n\n\ndata_name\n\n\n\nhotssea_surface_salinity_min\n\n\nhotssea_surface_salinity_mean\n\n\nhotssea_surface_salinity_max\n\n\nhotssea_surface_salinity_std\n\n\nhotssea_surface_temperature_min\n\n\nhotssea_surface_temperature_mean\n\n\nhotssea_surface_temperature_max\n\n\nhotssea_surface_temperature_std\n\n\nhotssea_avg0to30m_salinity_min\n\n\nhotssea_avg0to30m_salinity_mean\n\n\nhotssea_avg0to30m_salinity_max\n\n\nhotssea_avg0to30m_salinity_std\n\n\nhotssea_avg0to30m_temperature_min\n\n\nhotssea_avg0to30m_temperature_mean\n\n\nhotssea_avg0to30m_temperature_max\n\n\nhotssea_avg0to30m_temperature_std\n\n\nhotssea_avg30to150m_salinity_min\n\n\nhotssea_avg30to150m_salinity_mean\n\n\nhotssea_avg30to150m_salinity_max\n\n\nhotssea_avg30to150m_salinity_std\n\n\nhotssea_avg30to150m_temperature_min\n\n\nhotssea_avg30to150m_temperature_mean\n\n\nhotssea_avg30to150m_temperature_max\n\n\nhotssea_avg30to150m_temperature_std\n\n\nhotssea_avg150toBot_salinity_min\n\n\nhotssea_avg150toBot_salinity_mean\n\n\nhotssea_avg150toBot_salinity_max\n\n\nhotssea_avg150toBot_salinity_std\n\n\nhotssea_avg150toBot_temperature_min\n\n\nhotssea_avg150toBot_temperature_mean\n\n\nhotssea_avg150toBot_temperature_max\n\n\nhotssea_avg150toBot_temperature_std\n\n\nhotssea_bottom_salinity_min\n\n\nhotssea_bottom_salinity_mean\n\n\nhotssea_bottom_salinity_max\n\n\nhotssea_bottom_salinity_std\n\n\nhotssea_bottom_temperature_min\n\n\nhotssea_bottom_temperature_mean\n\n\nhotssea_bottom_temperature_max\n\n\nhotssea_bottom_temperature_std\n\n\n\n\n\nThe prefix indicates depth, while the suffix indicates variable and summary statistic:\n\n\n\n\n\n\n\nComponent\nOptions\nMeaning\n\n\n\nDepth prefix\n\nsurface, avg0to30m, avg30to150m, avg150toBot, bottom\n\nSurface or depth-integrated model layer\n\n\nVariable\n\ntemperature, salinity\n\nPhysical model output\n\n\nStatistic\n\nmin, mean, max, std\n\nMonthly statistic calculated from daily means\n\n\n\n\n13.2.1 Examples of variable interpretation\n\n\nhotssea_surface_temperature_mean: mean over the 0–4 m surface layer of the monthly mean daily temperature.\n\nhotssea_avg30to150m_temperature_max: mean over 30–150 m of the maximum daily mean temperature during the month.\n\nhotssea_bottom_salinity_min: minimum monthly daily mean salinity in the bottom model cell.\n\nhotssea_avg150toBot_salinity_std: depth-integrated standard deviation of daily mean salinity from 150 m to the bottom.\n\nTemperature is reported in degrees Celsius. Salinity is reported in practical salinity units (PSU), although the exact unit attribute for a loaded object should be checked because the plotting and data interfaces retain variable-specific metadata.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#downloading-and-loading-the-data",
-    "href": "chapters/physical-drivers/hotssea.html#downloading-and-loading-the-data",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.2 Downloading and Loading the Data",
-    "text": "13.2 Downloading and Loading the Data\nHOTSSea files are stored on Zenodo rather than being included directly in the downloadable pacea package. This keeps the package size reasonable while allowing individual variables or the complete collection to be cached locally.\n\n13.2.1 One-time download of all variables\nThe simplest approach is to download all 40 variables once:\n\nhotssea_all_variables()\n\nThe function uses parallel processing when available and places the downloaded files in the hotssea subfolder of the local pacea cache:\n\npacea_cache()\n# Windows example:\n# C:/Users/&lt;username&gt;/AppData/Local/pacea/Cache\n\nSubsequent calls load data from the cache. Individual files are generally around 3–9 MB, although total download time depends on internet speed and the number of variables.\n\n13.2.2 Loading one variable\nEach download function loads a specific simple-features data frame into R:\n\nsurface_temperature &lt;- hotssea_surface_temperature_mean()\n\nbottom_salinity &lt;- hotssea_bottom_salinity_min(\n  update = FALSE,\n  ask = FALSE,\n  force = FALSE,\n  version = \"01\",\n  cache_subfolder = \"hotssea\"\n)\n\nSet update = TRUE to check for a newer Zenodo version. force = TRUE overrides the interactive download prompt, while ask = FALSE suppresses it. The currently available data version is \"01\".\nIf a function has already been downloaded, it loads the cached copy rather than contacting Zenodo. For analyses that use many variables, downloading the complete collection in advance avoids repeated download checks.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#view-data",
-    "href": "chapters/physical-drivers/hotssea.html#view-data",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.2 View Data",
-    "text": "13.2 View Data\n\nShow codehot &lt;- hotssea_avg0to30m_temperature_max()\nplot(hot)\n\n\n\n\n\n\nDefault plot of surface temperature from the HOTSSea dataset.\n\n\n\nMonths and years can be selected independently. Multiple combinations create a row-by-column panel:\n\nShow codeplot(hot,\n  months = c(\"June\", \"September\"),\n  years = c(1995, 2010, 2018)\n)\n\n\n\n\n\n\nComparison of surface temperature from the HOTSSea dataset for selected months and years.\n\n\n\nThe plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are bc=TRUE and eez=TRUE).",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#summary-and-trends",
-    "href": "chapters/physical-drivers/hotssea.html#summary-and-trends",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.3 Summary and Trends",
-    "text": "13.3 Summary and Trends\nHOTSSea supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a spatial subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data\nBelow is an example of the calculation and plotting of climatologies and anomalies for maximum monthly surface temperature.\n\n13.3.1 Climatologies and Anomalies\nAnomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. calc_clim() calculates a monthly climatology at each grid cell, and calc_anom() calculates departures from that baseline:\n\nShow codehot &lt;- hotssea_surface_temperature_max()\n\nclim_sst &lt;- calc_clim(\n  hot,\n  clim_years = 1980:2018,\n  time_period_return = c(\"Apr\", \"Sep\")\n)\n\nanom_sst &lt;- calc_anom(\n  hot,\n  clim_years = 1980:2018,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2018)\n)\n\nplot(anom_sst,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2019),\n  clim.dat = clim_sst\n)\n\n\n\n\n\n\nAnomalies of maximum surface temperature for selected months and years with contour lines at 90 and 99th percentiles relative to the 1980-2018 climatology\n\n\n\nThe default climatology period spans the entire HOTSSea time series. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.\nAnomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for salinity indicate higher-than-baseline salinity and negative anomalies indicate lower salinity conditions (i.e. more freshwater runoff and input into the system).",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#climatologies-and-anomalies",
-    "href": "chapters/physical-drivers/hotssea.html#climatologies-and-anomalies",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.4 Climatologies and Anomalies",
-    "text": "13.4 Climatologies and Anomalies\nThe same climatology and anomaly framework used for BCCM and OISST can be applied to HOTSSea. calc_clim() produces a long-format climatology, and calc_anom() produces spatial anomalies relative to a selected baseline period.\nFor example, minimum bottom temperature can be compared between April and September in 2010 and 2018 relative to an 1980–2000 climatology:\n\nbottom_temperature_min &lt;- hotssea_bottom_temperature_min()\n\nclimatology &lt;- calc_clim(\n  bottom_temperature_min,\n  clim_years = 1980:2000\n)\n\nanomalies &lt;- calc_anom(\n  bottom_temperature_min,\n  clim_years = 1980:2000,\n  time_period_return = c(\"Apr\", \"Sep\"),\n  years_return = c(2010, 2018)\n)\n\nplot(anomalies,\n  months.plot = c(\"Apr\", \"Sep\"),\n  years.plot = c(2010, 2018),\n  bc = FALSE,\n  eez = FALSE\n)\n\nAn anomaly is calculated separately for each grid cell and month. It represents a departure from the 1980–2000 monthly climatology for that model location. Positive temperature anomalies indicate warmer-than-baseline conditions, while negative salinity anomalies indicate fresher-than-baseline conditions.\nThe baseline period should be stated clearly. Comparing fields produced with different climatology years or depth categories can produce misleading differences, and model climatologies should be distinguished from observational climatologies.\n\n13.4.1 Spatial summaries of model values\nThe wide-format HOTSSea and BCCM products can be converted to long format and summarized within a region, survey stratum, or ecological boundary:\n\nbottom_temperature_min &lt;- hotssea_bottom_temperature_min()\n\nbottom_temperature_long &lt;- tidyr::pivot_longer(\n  bottom_temperature_min,\n  cols = -geometry,\n  names_to = \"year_month\",\n  values_to = \"temperature\"\n)\n\nRegional boundaries from pacea or another spatial dataset can be used to mask or intersect the model grid. The grid cells have unequal apparent areas in some projections, so area-weighted summaries may be needed if cells are not represented on an equal-area grid.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/physical-drivers/hotssea.html#relevance-to-research-and-stock-assessments",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.4 Relevance to Research and Stock Assessments",
-    "text": "13.4 Relevance to Research and Stock Assessments\nHOTSSea can support marine ecosystem research and stock assessment by supplying temporally continuous, spatially resolved environmental conditions within the Salish Sea:\n\nhabitat analyses for species associated with bottom or depth-integrated temperature and salinity;\nenvironmental covariates in recruitment, survival, growth, or distribution models;\nreconstruction of conditions in years or locations with limited monitoring;\nidentification of warm or fresh anomalies that may affect physiological stress, oxygen conditions, or primary production;\nuse as forcing or baseline information for ecosystem and food-web models;\n\nThe model is especially useful for representing broad physical patterns and testing hypotheses across the entire Salish Sea.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#variable-definitions",
-    "href": "chapters/physical-drivers/hotssea.html#variable-definitions",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.6 Variable Definitions",
-    "text": "13.6 Variable Definitions\nTemperature values are reported in degrees Celsius (°C), while salinity values are reported in practical salinity units (PSU).\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nhotssea_*depth*_*variable*_*statistic*\nHOTSSea variable at specified depth and statistic\n°C or PSU\n\n\n\nyear_month columns\nMonthly model field\nModel output\n\n\ngeometry\nPolygon of grid-cell location\nSimple-features geometry",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#data-interpretation-and-caveats",
-    "href": "chapters/physical-drivers/hotssea.html#data-interpretation-and-caveats",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.5 Data Interpretation and Caveats",
-    "text": "13.5 Data Interpretation and Caveats\n\nHOTSSea is a model reconstruction, not a continuous observational record.\nMonthly statistics are based on daily means and do not retain within-day variability.\nDepth averaging suppresses fine vertical gradients and should be interpreted at the scale of the selected layer.\nVariable volume and sea-surface height changes mean that nominal depth ranges vary slightly in the original model grid.\nThe surface category represents approximately 0–4 m; it is not an exact 1 m surface observation.\nA 2 km pacea grid is still much coarser than some narrow fjords, nearshore channels, or complex coastal habitats. Therefore, fine-scale coastal features may not be accurately represented.\nAnalyses should avoid transferring model precision to ecological processes that operate at finer scales than the 2 km gridded output.\nSalinity and temperature anomalies represent modeled departures from the model climatology and not necessarily direct departures from observed conditions.\nModel bias, resolution, forcing uncertainty, bathymetry, and ocean boundaries can affect agreement with measurements at a specific location or time.\nDownloaded files must be cached locally; an internet connection is required for the initial download or update.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#additional-data",
-    "href": "chapters/physical-drivers/hotssea.html#additional-data",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.7 Additional Data",
-    "text": "13.7 Additional Data\n\n\nbc_coast is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#get-the-data",
-    "href": "chapters/physical-drivers/hotssea.html#get-the-data",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "\n13.8 Get the Data",
-    "text": "13.8 Get the Data\nIndividual model variables are downloaded and cached by the corresponding function. Use hotssea_all_variables() when many variables are needed for a workflow.\n\nShow codelibrary(pacea)\n\n# list of available variables\nhotssea_data\n\n# download individual variables\nhotssea_surface_temperature_mean()\nhotssea_bottom_temperature_min()\nhotssea_avg0to30m_salinity_mean()\n\n# download all variables\nhotssea_all_variables()",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/physical-drivers/hotssea.html#references",
-    "href": "chapters/physical-drivers/hotssea.html#references",
-    "title": "\n13  Hindcast of the Salish Sea model (HOTSSea)\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nOldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025. “HOTSSea v1: A NEMO-Based Physical Hindcast of the Salish Sea (1980–2018) Supporting Ecosystem Model Development.” Geoscientific Model Development 18: 211–37. https://doi.org/10.5194/gmd-18-211-2025.",
-    "crumbs": [
-      "Physical Drivers",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Hindcast of the Salish Sea model (HOTSSea)</span>"
     ]
   }
 ]

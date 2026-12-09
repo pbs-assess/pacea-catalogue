@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>13&nbsp; Hindcast of the Salish Sea model (HOTSSea) – Pacific Ecosystem Indicators Catalogue</title>
+<title>12&nbsp; Hindcast of the Salish Sea model (HOTSSea) – Pacific Ecosystem Indicators Catalogue</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../chapters/physical-drivers/bccm.html" rel="next">
-<link href="../../chapters/physical-drivers/buoy-data.html" rel="prev">
+<link href="../../chapters/physical-drivers/oisst.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -133,7 +133,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/hotssea.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/hotssea.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -251,20 +251,20 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/physical-drivers/buoy-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../chapters/physical-drivers/hotssea.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/buoy-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
       </ul>
@@ -325,32 +325,32 @@ div.csl-indent {
    
   <ul>
 <li>
-<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">13.1</span> Introduction</a>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">12.1</span> Introduction</a>
   <ul class="collapse">
-<li><a href="#model-structure-and-data-in-pacea" id="toc-model-structure-and-data-in-pacea" class="nav-link" data-scroll-target="#model-structure-and-data-in-pacea"><span class="header-section-number">13.1.1</span> Model Structure and Data in <code>pacea</code></a></li>
-  <li><a href="#model-domain-and-grid" id="toc-model-domain-and-grid" class="nav-link" data-scroll-target="#model-domain-and-grid"><span class="header-section-number">13.1.2</span> Model domain and grid</a></li>
-  <li><a href="#processing-and-summary-statistics" id="toc-processing-and-summary-statistics" class="nav-link" data-scroll-target="#processing-and-summary-statistics"><span class="header-section-number">13.1.3</span> Processing and summary statistics</a></li>
+<li><a href="#model-structure-and-data-in-pacea" id="toc-model-structure-and-data-in-pacea" class="nav-link" data-scroll-target="#model-structure-and-data-in-pacea"><span class="header-section-number">12.1.1</span> Model Structure and Data in <code>pacea</code></a></li>
+  <li><a href="#model-domain-and-grid" id="toc-model-domain-and-grid" class="nav-link" data-scroll-target="#model-domain-and-grid"><span class="header-section-number">12.1.2</span> Model domain and grid</a></li>
+  <li><a href="#processing-and-summary-statistics" id="toc-processing-and-summary-statistics" class="nav-link" data-scroll-target="#processing-and-summary-statistics"><span class="header-section-number">12.1.3</span> Processing and summary statistics</a></li>
   </ul>
 </li>
-  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">13.2</span> View Data</a></li>
+  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">12.2</span> View Data</a></li>
   <li>
-<a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">13.3</span> Summary and Trends</a>
+<a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">12.3</span> Summary and Trends</a>
   <ul class="collapse">
-<li><a href="#climatologies-and-anomalies" id="toc-climatologies-and-anomalies" class="nav-link" data-scroll-target="#climatologies-and-anomalies"><span class="header-section-number">13.3.1</span> Climatologies and Anomalies</a></li>
+<li><a href="#climatologies-and-anomalies" id="toc-climatologies-and-anomalies" class="nav-link" data-scroll-target="#climatologies-and-anomalies"><span class="header-section-number">12.3.1</span> Climatologies and Anomalies</a></li>
   </ul>
 </li>
-  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">13.4</span> Relevance to Research and Stock Assessments</a></li>
-  <li><a href="#data-interpretation-and-caveats" id="toc-data-interpretation-and-caveats" class="nav-link" data-scroll-target="#data-interpretation-and-caveats"><span class="header-section-number">13.5</span> Data Interpretation and Caveats</a></li>
-  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">13.6</span> Variable Definitions</a></li>
-  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">13.7</span> Additional Data</a></li>
-  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">13.8</span> Get the Data</a></li>
+  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">12.4</span> Relevance to Research and Stock Assessments</a></li>
+  <li><a href="#data-interpretation-and-caveats" id="toc-data-interpretation-and-caveats" class="nav-link" data-scroll-target="#data-interpretation-and-caveats"><span class="header-section-number">12.5</span> Data Interpretation and Caveats</a></li>
+  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">12.6</span> Variable Definitions</a></li>
+  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">12.7</span> Additional Data</a></li>
+  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">12.8</span> Get the Data</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/hotssea.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/hotssea.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">
-<span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span>
+<span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span>
 </h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
@@ -371,12 +371,12 @@ div.csl-indent {
 <p><strong>Duration:</strong> January 1980–December 2018</p>
 <p><strong>Source:</strong> <a href="https://doi.org/10.5194/gmd-18-211-2025">HOTSSea v1 model description</a></p>
 <p><strong>Vignettes:</strong> <a href="https://pbs-assess.github.io/pacea/vignettes/hotssea.html">HOTSSea results</a>; <a href="https://pbs-assess.github.io/pacea/vignettes/bccm.html">BCCM</a></p>
-<section id="introduction" class="level2" data-number="13.1"><h2 data-number="13.1" class="anchored" data-anchor-id="introduction">
-<span class="header-section-number">13.1</span> Introduction</h2>
+<section id="introduction" class="level2" data-number="12.1"><h2 data-number="12.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">12.1</span> Introduction</h2>
 <p>The Hindcast of the Salish Sea (<code>HOTSSea</code>) is a physical ocean model reconstruction of conditions in the Salish Sea between 1980 and 2018 <span class="citation" data-cites="oldford2025">(<a href="#ref-oldford2025" role="doc-biblioref">Oldford et al. 2025</a>)</span>. Based on the Nucleus for European Modelling of the Ocean (NEMO) framework, it combines atmospheric forcing and ocean-model dynamics to create spatially complete estimates of temperature and salinity where observations are sparse or patchy.</p>
 <p>HOTSSea was developed to support ecosystem-model development and to improve understanding of changes in physical conditions across a region with complex bathymetry, tides, estuarine circulation, and freshwater influence <span class="citation" data-cites="oldford2025">(<a href="#ref-oldford2025" role="doc-biblioref">Oldford et al. 2025</a>)</span>. Its hindcast provides a continuous 39-year reconstruction that can describe seasonal patterns, spatial differences, interannual variability, and longer-term trends in waters that are difficult to observe uniformly.</p>
-<section id="model-structure-and-data-in-pacea" class="level3" data-number="13.1.1"><h3 data-number="13.1.1" class="anchored" data-anchor-id="model-structure-and-data-in-pacea">
-<span class="header-section-number">13.1.1</span> Model Structure and Data in <code>pacea</code>
+<section id="model-structure-and-data-in-pacea" class="level3" data-number="12.1.1"><h3 data-number="12.1.1" class="anchored" data-anchor-id="model-structure-and-data-in-pacea">
+<span class="header-section-number">12.1.1</span> Model Structure and Data in <code>pacea</code>
 </h3>
 <p>The model includes 40 monthly temperature and salinity variables distributed through <code>pacea</code>. Five depth categories and four summary statistics are combined for each of two variables:</p>
 <ul>
@@ -389,13 +389,13 @@ div.csl-indent {
 </ul>
 <p>The resulting 40 combinations of variables are listed in R as <code>hotssea_data</code>.</p>
 <p>Each HOTSSea object is a simple-features (<code>sf</code>) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.</p>
-</section><section id="model-domain-and-grid" class="level3" data-number="13.1.2"><h3 data-number="13.1.2" class="anchored" data-anchor-id="model-domain-and-grid">
-<span class="header-section-number">13.1.2</span> Model domain and grid</h3>
+</section><section id="model-domain-and-grid" class="level3" data-number="12.1.2"><h3 data-number="12.1.2" class="anchored" data-anchor-id="model-domain-and-grid">
+<span class="header-section-number">12.1.2</span> Model domain and grid</h3>
 <p>HOTSSea covers the Juan de Fuca Strait, Strait of Georgia, Gulf Islands, and Puget Sound. The original model grid is approximately 1.5 km in horizontal resolution and was rotated 29° counterclockwise to align with the axis of the Strait of Georgia.</p>
 <p>For <code>pacea</code>, the model outputs were translated to a north-south-aligned grid with approximately 2 km resolution. The results contain 6,165 spatial cells in a horizontal grid and preserve the regular data structure used for other <code>pacea</code> physical spatial products (e.g.&nbsp;<code>bccm</code>).</p>
 <p>The vertical grid is divided into 40 vertical levels, with fine resolution near the surface and coarser resolution at depth. The upper 10 m is resolved at approximately 1 m, while layer widths increase toward the deepest model levels near 420 m.</p>
-</section><section id="processing-and-summary-statistics" class="level3" data-number="13.1.3"><h3 data-number="13.1.3" class="anchored" data-anchor-id="processing-and-summary-statistics">
-<span class="header-section-number">13.1.3</span> Processing and summary statistics</h3>
+</section><section id="processing-and-summary-statistics" class="level3" data-number="12.1.3"><h3 data-number="12.1.3" class="anchored" data-anchor-id="processing-and-summary-statistics">
+<span class="header-section-number">12.1.3</span> Processing and summary statistics</h3>
 <p>The model advances with a two-minute timestep and saves hourly means of the two-minute values. Daily means are calculated from those hourly means. Then for each month, four statistics of the daily means are calculated:</p>
 <ul>
 <li>
@@ -414,8 +414,8 @@ div.csl-indent {
 <span><span class="op">?</span><span class="fu">pacea</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/pacea/man/hotssea_surface_salinity_min.html">hotssea_bottom_salinity_min</a></span></span>
 <span><span class="op">?</span><span class="fu">pacea</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/pacea/man/hotssea_all_variables.html">hotssea_all_variables</a></span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="view-data" class="level2" data-number="13.2"><h2 data-number="13.2" class="anchored" data-anchor-id="view-data">
-<span class="header-section-number">13.2</span> View Data</h2>
+</section></section><section id="view-data" class="level2" data-number="12.2"><h2 data-number="12.2" class="anchored" data-anchor-id="view-data">
+<span class="header-section-number">12.2</span> View Data</h2>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hot</span> <span class="op">&lt;-</span> <span class="fu">hotssea_avg0to30m_temperature_max</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">hot</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -446,12 +446,12 @@ div.csl-indent {
 </div>
 </div>
 <p>The plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are <code>bc=TRUE</code> and <code>eez=TRUE</code>).</p>
-</section><section id="summary-and-trends" class="level2" data-number="13.3"><h2 data-number="13.3" class="anchored" data-anchor-id="summary-and-trends">
-<span class="header-section-number">13.3</span> Summary and Trends</h2>
+</section><section id="summary-and-trends" class="level2" data-number="12.3"><h2 data-number="12.3" class="anchored" data-anchor-id="summary-and-trends">
+<span class="header-section-number">12.3</span> Summary and Trends</h2>
 <p>HOTSSea supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a spatial subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data</p>
 <p>Below is an example of the calculation and plotting of climatologies and anomalies for maximum monthly surface temperature.</p>
-<section id="climatologies-and-anomalies" class="level3" data-number="13.3.1"><h3 data-number="13.3.1" class="anchored" data-anchor-id="climatologies-and-anomalies">
-<span class="header-section-number">13.3.1</span> Climatologies and Anomalies</h3>
+<section id="climatologies-and-anomalies" class="level3" data-number="12.3.1"><h3 data-number="12.3.1" class="anchored" data-anchor-id="climatologies-and-anomalies">
+<span class="header-section-number">12.3.1</span> Climatologies and Anomalies</h3>
 <p>Anomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. <code><a href="https://rdrr.io/pkg/pacea/man/calc_clim.html">calc_clim()</a></code> calculates a monthly climatology at each grid cell, and <code><a href="https://rdrr.io/pkg/pacea/man/calc_anom.html">calc_anom()</a></code> calculates departures from that baseline:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">hot</span> <span class="op">&lt;-</span> <span class="fu">hotssea_surface_temperature_max</span><span class="op">(</span><span class="op">)</span></span>
@@ -486,8 +486,8 @@ div.csl-indent {
 </div>
 <p>The default climatology period spans the entire HOTSSea time series. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.</p>
 <p>Anomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for salinity indicate higher-than-baseline salinity and negative anomalies indicate lower salinity conditions (i.e.&nbsp;more freshwater runoff and input into the system).</p>
-</section></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="13.4"><h2 data-number="13.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
-<span class="header-section-number">13.4</span> Relevance to Research and Stock Assessments</h2>
+</section></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="12.4"><h2 data-number="12.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
+<span class="header-section-number">12.4</span> Relevance to Research and Stock Assessments</h2>
 <p>HOTSSea can support marine ecosystem research and stock assessment by supplying temporally continuous, spatially resolved environmental conditions within the Salish Sea:</p>
 <ul>
 <li>habitat analyses for species associated with bottom or depth-integrated temperature and salinity;</li>
@@ -497,8 +497,8 @@ div.csl-indent {
 <li>use as forcing or baseline information for ecosystem and food-web models;</li>
 </ul>
 <p>The model is especially useful for representing broad physical patterns and testing hypotheses across the entire Salish Sea.</p>
-</section><section id="data-interpretation-and-caveats" class="level2" data-number="13.5"><h2 data-number="13.5" class="anchored" data-anchor-id="data-interpretation-and-caveats">
-<span class="header-section-number">13.5</span> Data Interpretation and Caveats</h2>
+</section><section id="data-interpretation-and-caveats" class="level2" data-number="12.5"><h2 data-number="12.5" class="anchored" data-anchor-id="data-interpretation-and-caveats">
+<span class="header-section-number">12.5</span> Data Interpretation and Caveats</h2>
 <ul>
 <li>HOTSSea is a model reconstruction, not a continuous observational record.</li>
 <li>Monthly statistics are based on daily means and do not retain within-day variability.</li>
@@ -510,8 +510,8 @@ div.csl-indent {
 <li>Salinity and temperature anomalies represent modeled departures from the model climatology and not necessarily direct departures from observed conditions.</li>
 <li>Model bias, resolution, forcing uncertainty, bathymetry, and ocean boundaries can affect agreement with measurements at a specific location or time.</li>
 <li>Downloaded files must be cached locally; an internet connection is required for the initial download or update.</li>
-</ul></section><section id="variable-definitions" class="level2" data-number="13.6"><h2 data-number="13.6" class="anchored" data-anchor-id="variable-definitions">
-<span class="header-section-number">13.6</span> Variable Definitions</h2>
+</ul></section><section id="variable-definitions" class="level2" data-number="12.6"><h2 data-number="12.6" class="anchored" data-anchor-id="variable-definitions">
+<span class="header-section-number">12.6</span> Variable Definitions</h2>
 <p>Temperature values are reported in degrees Celsius (°C), while salinity values are reported in practical salinity units (PSU).</p>
 <table class="caption-top table">
 <colgroup>
@@ -542,13 +542,13 @@ div.csl-indent {
 <td style="text-align: left;">Simple-features geometry</td>
 </tr>
 </tbody>
-</table></section><section id="additional-data" class="level2" data-number="13.7"><h2 data-number="13.7" class="anchored" data-anchor-id="additional-data">
-<span class="header-section-number">13.7</span> Additional Data</h2>
+</table></section><section id="additional-data" class="level2" data-number="12.7"><h2 data-number="12.7" class="anchored" data-anchor-id="additional-data">
+<span class="header-section-number">12.7</span> Additional Data</h2>
 <ul>
 <li>
 <code>bc_coast</code> is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.</li>
-</ul></section><section id="get-the-data" class="level2" data-number="13.8"><h2 data-number="13.8" class="anchored" data-anchor-id="get-the-data">
-<span class="header-section-number">13.8</span> Get the Data</h2>
+</ul></section><section id="get-the-data" class="level2" data-number="12.8"><h2 data-number="12.8" class="anchored" data-anchor-id="get-the-data">
+<span class="header-section-number">12.8</span> Get the Data</h2>
 <p>Individual model variables are downloaded and cached by the corresponding function. Use <code><a href="https://rdrr.io/pkg/pacea/man/hotssea_all_variables.html">hotssea_all_variables()</a></code> when many variables are needed for a workflow.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
@@ -1125,13 +1125,13 @@ Oldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025.
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
-      <a href="../../chapters/physical-drivers/buoy-data.html" class="pagination-link" aria-label="Ocean Buoy Sea-Surface Temperatures">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span>
+      <a href="../../chapters/physical-drivers/oisst.html" class="pagination-link" aria-label="Optimal Interpolation Sea Surface Temperature (OISST)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Optimal Interpolation Sea Surface Temperature (OISST)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../chapters/physical-drivers/bccm.html" class="pagination-link" aria-label="British Columbia Continental Margin Model (BCCM)">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">

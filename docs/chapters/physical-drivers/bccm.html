@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>14&nbsp; British Columbia Continental Margin Model (BCCM) – Pacific Ecosystem Indicators Catalogue</title>
+<title>13&nbsp; British Columbia Continental Margin Model (BCCM) – Pacific Ecosystem Indicators Catalogue</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../chapters/ecological-indicators/0ecological-indicators.html" rel="next">
+<link href="../../chapters/physical-drivers/buoy-data.html" rel="next">
 <link href="../../chapters/physical-drivers/hotssea.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -133,7 +133,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/bccm.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/bccm.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -251,20 +251,20 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/physical-drivers/buoy-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../chapters/physical-drivers/hotssea.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/physical-drivers/bccm.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/physical-drivers/buoy-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span></a>
   </div>
 </li>
       </ul>
@@ -325,30 +325,30 @@ div.csl-indent {
    
   <ul>
 <li>
-<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">14.1</span> Introduction</a>
+<a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">13.1</span> Introduction</a>
   <ul class="collapse">
-<li><a href="#model-structure-and-data-in-pacea" id="toc-model-structure-and-data-in-pacea" class="nav-link" data-scroll-target="#model-structure-and-data-in-pacea"><span class="header-section-number">14.1.1</span> Model Structure and Data in <code>pacea</code></a></li>
+<li><a href="#model-structure-and-data-in-pacea" id="toc-model-structure-and-data-in-pacea" class="nav-link" data-scroll-target="#model-structure-and-data-in-pacea"><span class="header-section-number">13.1.1</span> Model Structure and Data in <code>pacea</code></a></li>
   </ul>
 </li>
-  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">14.2</span> View Data</a></li>
+  <li><a href="#view-data" id="toc-view-data" class="nav-link" data-scroll-target="#view-data"><span class="header-section-number">13.2</span> View Data</a></li>
   <li>
-<a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">14.3</span> Summary and Trends</a>
+<a href="#summary-and-trends" id="toc-summary-and-trends" class="nav-link" data-scroll-target="#summary-and-trends"><span class="header-section-number">13.3</span> Summary and Trends</a>
   <ul class="collapse">
-<li><a href="#climatologies-and-anomalies" id="toc-climatologies-and-anomalies" class="nav-link" data-scroll-target="#climatologies-and-anomalies"><span class="header-section-number">14.3.1</span> Climatologies and Anomalies</a></li>
+<li><a href="#climatologies-and-anomalies" id="toc-climatologies-and-anomalies" class="nav-link" data-scroll-target="#climatologies-and-anomalies"><span class="header-section-number">13.3.1</span> Climatologies and Anomalies</a></li>
   </ul>
 </li>
-  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">14.4</span> Relevance to Research and Stock Assessments</a></li>
-  <li><a href="#data-interpretation-and-caveats" id="toc-data-interpretation-and-caveats" class="nav-link" data-scroll-target="#data-interpretation-and-caveats"><span class="header-section-number">14.5</span> Data Interpretation and Caveats</a></li>
-  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">14.6</span> Variable Definitions</a></li>
-  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">14.7</span> Additional Data</a></li>
-  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">14.8</span> Get the Data</a></li>
+  <li><a href="#relevance-to-research-and-stock-assessments" id="toc-relevance-to-research-and-stock-assessments" class="nav-link" data-scroll-target="#relevance-to-research-and-stock-assessments"><span class="header-section-number">13.4</span> Relevance to Research and Stock Assessments</a></li>
+  <li><a href="#data-interpretation-and-caveats" id="toc-data-interpretation-and-caveats" class="nav-link" data-scroll-target="#data-interpretation-and-caveats"><span class="header-section-number">13.5</span> Data Interpretation and Caveats</a></li>
+  <li><a href="#variable-definitions" id="toc-variable-definitions" class="nav-link" data-scroll-target="#variable-definitions"><span class="header-section-number">13.6</span> Variable Definitions</a></li>
+  <li><a href="#additional-data" id="toc-additional-data" class="nav-link" data-scroll-target="#additional-data"><span class="header-section-number">13.7</span> Additional Data</a></li>
+  <li><a href="#get-the-data" id="toc-get-the-data" class="nav-link" data-scroll-target="#get-the-data"><span class="header-section-number">13.8</span> Get the Data</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/bccm.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></a></li></ol></nav><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/0physical-drivers.html">Physical Drivers</a></li><li class="breadcrumb-item"><a href="../../chapters/physical-drivers/bccm.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span></a></li></ol></nav><div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">
-<span class="chapter-number">14</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span>
+<span class="chapter-number">13</span>&nbsp; <span class="chapter-title">British Columbia Continental Margin Model (BCCM)</span>
 </h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
@@ -369,11 +369,11 @@ div.csl-indent {
 <p><strong>Duration:</strong> 1993–2025</p>
 <p><strong>Source:</strong> <a href="https://github.com/pbs-assess/pacea">ROMS BCCM documentation</a>; adapted from the work of Angelica Peña and Institute of Ocean Sciences collaborators</p>
 <p><strong>Vignettes:</strong> <a href="https://pbs-assess.github.io/pacea/vignettes/bccm.html">BCCM Results</a>; <a href="https://pbs-assess.github.io/pacea/vignettes/bccm_full.html">BCCM Results Over Full Domain</a></p>
-<section id="introduction" class="level2" data-number="14.1"><h2 data-number="14.1" class="anchored" data-anchor-id="introduction">
-<span class="header-section-number">14.1</span> Introduction</h2>
+<section id="introduction" class="level2" data-number="13.1"><h2 data-number="13.1" class="anchored" data-anchor-id="introduction">
+<span class="header-section-number">13.1</span> Introduction</h2>
 <p>The British Columbia Continental Margin model (<code>BCCM</code>) is a physical and biogeochemical hindcast of the northeast Pacific Ocean implemented with the Regional Ocean Modeling System (ROMS) <span class="citation" data-cites="pena2019">(<a href="#ref-pena2019" role="doc-biblioref">Peña et al. 2019</a>)</span>. BCCM represents ocean circulation and environmental conditions along the British Columbia continental margin, including temperature, salinity, dissolved oxygen, pH, currents, phytoplankton biomass, and primary production.</p>
-<section id="model-structure-and-data-in-pacea" class="level3" data-number="14.1.1"><h3 data-number="14.1.1" class="anchored" data-anchor-id="model-structure-and-data-in-pacea">
-<span class="header-section-number">14.1.1</span> Model Structure and Data in <code>pacea</code>
+<section id="model-structure-and-data-in-pacea" class="level3" data-number="13.1.1"><h3 data-number="13.1.1" class="anchored" data-anchor-id="model-structure-and-data-in-pacea">
+<span class="header-section-number">13.1.1</span> Model Structure and Data in <code>pacea</code>
 </h3>
 <p>BCCM is a three-dimensional ROMS implementation with 42 vertical levels. Resolution increases near the surface, following bathymetry and allowing the model to represent shallow shelf and deeper offshore layers.</p>
 <p>BCCM outputs are on a native 3 km × 3 km curvilinear grid and are summarized into monthly means. In <code>pacea</code>, the BCCM outputs are interpolated to a regular grid for ease of further processing, analysis, and visualization for users.</p>
@@ -386,8 +386,8 @@ div.csl-indent {
 </ul>
 <p>Both products have the same general structure and use the same pacea plotting and anomaly functions. The <code>_full</code> objects are much larger because they cover a broader domain on the uniform grid, making them particularly suitable for cross-border, spatiotemporal, or grid-aligned analyses. Each BCCM object is a simple-features (<code>sf</code>) object, with the last geometry column representing the spatial location (polygon coordinates) of each grid cell.</p>
 <p>The package provides spatial reference objects including <code>bc_coast</code>, <code>bc_eez</code>, <code>bccm_eez_poly</code>, <code>inshore_poly</code>, <code>offshore_poly</code>, <code>grid26</code>, and <code>isobath_200m</code>. These objects can be used to identify the model domain, distinguish inshore from offshore shelves, and display coastline or EEZ boundaries.</p>
-<section id="vertical-categories" class="level4" data-number="14.1.1.1"><h4 data-number="14.1.1.1" class="anchored" data-anchor-id="vertical-categories">
-<span class="header-section-number">14.1.1.1</span> Vertical categories</h4>
+<section id="vertical-categories" class="level4" data-number="13.1.1.1"><h4 data-number="13.1.1.1" class="anchored" data-anchor-id="vertical-categories">
+<span class="header-section-number">13.1.1.1</span> Vertical categories</h4>
 <p>The pacea data are organized into depth or depth-integrated categories:</p>
 <table class="caption-top table">
 <colgroup>
@@ -422,8 +422,8 @@ div.csl-indent {
 </tbody>
 </table>
 <p>Surface and bottom categories are available for ocean currents. Depth-average variables are available for temperature, salinity, dissolved oxygen, and pH.</p>
-</section><section id="available-variables" class="level4" data-number="14.1.1.2"><h4 data-number="14.1.1.2" class="anchored" data-anchor-id="available-variables">
-<span class="header-section-number">14.1.1.2</span> Available variables</h4>
+</section><section id="available-variables" class="level4" data-number="13.1.1.2"><h4 data-number="13.1.1.2" class="anchored" data-anchor-id="available-variables">
+<span class="header-section-number">13.1.1.2</span> Available variables</h4>
 <p>The restricted object inventory contains 22 unique variable and depth combinations. The full-domain inventory contains 22 variables. Variables can be accessed by combining the depth and variable suffixes, preceded by <code>bccm_</code> (e.g.&nbsp;<code>bccm_avg0to40m_salinity_full</code>). The available variables are:</p>
 <table class="caption-top table">
 <colgroup>
@@ -503,8 +503,8 @@ div.csl-indent {
 <span><span class="op">?</span><span class="fu">pacea</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/pacea/man/bccm_all_variables.html">bccm_all_variables</a></span></span>
 <span><span class="op">?</span><span class="fu">pacea</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/pacea/man/bccm_all_variables_full.html">bccm_all_variables_full</a></span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section></section><section id="view-data" class="level2" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="view-data">
-<span class="header-section-number">14.2</span> View Data</h2>
+</section></section></section><section id="view-data" class="level2" data-number="13.2"><h2 data-number="13.2" class="anchored" data-anchor-id="view-data">
+<span class="header-section-number">13.2</span> View Data</h2>
 <p>The generic plot method provides a fast look at selected monthly fields:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pdata</span> <span class="op">&lt;-</span> <span class="fu">bccm_surface_temperature_full</span><span class="op">(</span><span class="op">)</span></span>
@@ -536,12 +536,12 @@ div.csl-indent {
 </div>
 </div>
 <p>The plot method accepts month names, abbreviations, or month numbers. Coastline and EEZ overlays can be included or removed (defaults are <code>bc=TRUE</code> and <code>eez=TRUE</code>).</p>
-</section><section id="summary-and-trends" class="level2" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="summary-and-trends">
-<span class="header-section-number">14.3</span> Summary and Trends</h2>
+</section><section id="summary-and-trends" class="level2" data-number="13.3"><h2 data-number="13.3" class="anchored" data-anchor-id="summary-and-trends">
+<span class="header-section-number">13.3</span> Summary and Trends</h2>
 <p>BCCM supports regional summaries, climatologies, anomalies, and time-series extraction. Because the fields are gridded, a summary may describe all model cells, a coastal or shelf subset, or a specific survey or management region. See (BCCM vignette)[https://pbs-assess.github.io/pacea/vignettes/bccm.html] for the details of various functions to process and visualize the data</p>
 <p>Below is an example of the calculation and plotting of climatologies and anomalies for surface temperature.</p>
-<section id="climatologies-and-anomalies" class="level3" data-number="14.3.1"><h3 data-number="14.3.1" class="anchored" data-anchor-id="climatologies-and-anomalies">
-<span class="header-section-number">14.3.1</span> Climatologies and Anomalies</h3>
+<section id="climatologies-and-anomalies" class="level3" data-number="13.3.1"><h3 data-number="13.3.1" class="anchored" data-anchor-id="climatologies-and-anomalies">
+<span class="header-section-number">13.3.1</span> Climatologies and Anomalies</h3>
 <p>Anomalies relative to a (user-definable) baseline climatology indicate deviations from typical conditions for a given month and location. <code><a href="https://rdrr.io/pkg/pacea/man/calc_clim.html">calc_clim()</a></code> calculates a monthly climatology at each grid cell, and <code><a href="https://rdrr.io/pkg/pacea/man/calc_anom.html">calc_anom()</a></code> calculates departures from that baseline:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pdata</span> <span class="op">&lt;-</span> <span class="fu">bccm_surface_temperature_full</span><span class="op">(</span><span class="op">)</span></span>
@@ -576,8 +576,8 @@ div.csl-indent {
 </div>
 <p>The default climatology period is 1991–2020, but BCCM only spans 1993–2019. The climatology period should therefore be noted, and specified explicitly where appropriate. The anomaly is month- and grid cell-specific: the chosen year-month field is compared with the same month at the same grid location over the climatology period.</p>
 <p>Anomaly maps should be interpreted with consideration of the underlying variable units and baseline period. For example, positive anomalies in temperature indicate warmer-than-baseline conditions, whereas positive anomalies for oxygen indicate higher than baseline oxygen concentrations and negative anomalies indicate less oxygen.</p>
-</section></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="14.4"><h2 data-number="14.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
-<span class="header-section-number">14.4</span> Relevance to Research and Stock Assessments</h2>
+</section></section><section id="relevance-to-research-and-stock-assessments" class="level2" data-number="13.4"><h2 data-number="13.4" class="anchored" data-anchor-id="relevance-to-research-and-stock-assessments">
+<span class="header-section-number">13.4</span> Relevance to Research and Stock Assessments</h2>
 <p>BCCM gridded outputs can support:</p>
 <ul>
 <li>habitat analysis for species associated with various environmental variables including temperature, salinity, oxygen, pH, or primary production;</li>
@@ -588,8 +588,8 @@ div.csl-indent {
 <li>management and conservation planning that requires spatially explicit environmental information;</li>
 <li>policy and decision-making that relies on spatially and temporally resolved environmental data;</li>
 <li>support for integrated assessments that combine physical, chemical, and biological data;</li>
-</ul></section><section id="data-interpretation-and-caveats" class="level2" data-number="14.5"><h2 data-number="14.5" class="anchored" data-anchor-id="data-interpretation-and-caveats">
-<span class="header-section-number">14.5</span> Data Interpretation and Caveats</h2>
+</ul></section><section id="data-interpretation-and-caveats" class="level2" data-number="13.5"><h2 data-number="13.5" class="anchored" data-anchor-id="data-interpretation-and-caveats">
+<span class="header-section-number">13.5</span> Data Interpretation and Caveats</h2>
 <ul>
 <li>BCCM is a model hindcast, not a set of direct observations at every grid cell.</li>
 <li>BCCM fields reflect the skill and biases of the ROMS implementation, forcing data, bathymetry, and boundary conditions.</li>
@@ -598,8 +598,8 @@ div.csl-indent {
 <li>Adjacent grid cells are spatially correlated and should not be treated as independent samples.</li>
 <li>Monthly fields represent monthly means and do not represent all hourly or daily variability.</li>
 <li>Full-domain files are large; cache storage and network bandwidth should be considered before downloading the entire collection.</li>
-</ul></section><section id="variable-definitions" class="level2" data-number="14.6"><h2 data-number="14.6" class="anchored" data-anchor-id="variable-definitions">
-<span class="header-section-number">14.6</span> Variable Definitions</h2>
+</ul></section><section id="variable-definitions" class="level2" data-number="13.6"><h2 data-number="13.6" class="anchored" data-anchor-id="variable-definitions">
+<span class="header-section-number">13.6</span> Variable Definitions</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -629,8 +629,8 @@ div.csl-indent {
 <td style="text-align: left;">Simple-features geometry</td>
 </tr>
 </tbody>
-</table></section><section id="additional-data" class="level2" data-number="14.7"><h2 data-number="14.7" class="anchored" data-anchor-id="additional-data">
-<span class="header-section-number">14.7</span> Additional Data</h2>
+</table></section><section id="additional-data" class="level2" data-number="13.7"><h2 data-number="13.7" class="anchored" data-anchor-id="additional-data">
+<span class="header-section-number">13.7</span> Additional Data</h2>
 <ul>
 <li>
 <code>bc_coast</code> is the shapefile of the British Columbia coastline and includes parts of southern Alaska, Washington and northern Oregon State.</li>
@@ -646,8 +646,8 @@ div.csl-indent {
 <code>bc_eez</code> is the polygon of the British Columbia EEZ.</li>
 <li>
 <code>grid26</code> is the polygon of the 2 km × 2 km grid used in the full-domain product.</li>
-</ul></section><section id="get-the-data" class="level2" data-number="14.8"><h2 data-number="14.8" class="anchored" data-anchor-id="get-the-data">
-<span class="header-section-number">14.8</span> Get the Data</h2>
+</ul></section><section id="get-the-data" class="level2" data-number="13.8"><h2 data-number="13.8" class="anchored" data-anchor-id="get-the-data">
+<span class="header-section-number">13.8</span> Get the Data</h2>
 <p>Use variable names without <code>_full</code> for the Canadian EEZ product and names ending in <code>_full</code> for the complete model domain.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pbs-assess/pacea">pacea</a></span><span class="op">)</span></span>
@@ -1228,12 +1228,12 @@ Peña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. <span>“Interannual 
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
       <a href="../../chapters/physical-drivers/hotssea.html" class="pagination-link" aria-label="Hindcast of the Salish Sea model (HOTSSea)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Hindcast of the Salish Sea model (HOTSSea)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapters/ecological-indicators/0ecological-indicators.html" class="pagination-link" aria-label="Ecological Indicators">
-        <span class="nav-page-text">Ecological Indicators</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/physical-drivers/buoy-data.html" class="pagination-link" aria-label="Ocean Buoy Sea-Surface Temperatures">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Ocean Buoy Sea-Surface Temperatures</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
