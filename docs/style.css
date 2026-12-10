@@ -35,14 +35,16 @@ header#title-block-header {
 #quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item > .sidebar-item-container .sidebar-item-text {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #81878b;
+  color: #6f7478;
 }
 
 /* 2. Nested sub-chapters ONLY (PDO, NPI, ALPI, etc. inside Climate Indices) */
 #quarto-sidebar .sidebar-section .sidebar-item-text {
-  font-size: 0.95rem;
+  font-size: 1.0rem;
   font-weight: 400;
   color: #008080; 
+  margin-top: 3px;
+  margin-bottom: 1px;
 }
 
 /* Colour when hovering over a subsection link */
@@ -54,12 +56,12 @@ header#title-block-header {
 
 /* Table of Contents heading in the sidebar */
 .sidebar-menu-container::before {
-  content: "Table of Contents";
+  content: "Sections";
   display: block;
-  font-weight: bold;
+  font-weight: 550;
   font-size: 1.0rem;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #ddd;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #E8B49A;
 }
 
 /* Add spacing between major parts in sidebar */

@@ -46,10 +46,10 @@ book:
         - chapters/ecological-indicators/zooplankton-sog.Rmd    
     
     # Data synthesis, tools and summaries section =========================
-    # - part: chapters/synthesis-tools-summaries/0synthesis-tools-summaries.Rmd
-      # chapters:
-        # - chapters/synthesis-tools-summaries/heatmaps.Rmd
-        # - chapters/synthesis-tools-summaries/spatial-areas.Rmd
+    - part: chapters/synthesis-tools-summaries/0synthesis-tools-summaries.Rmd
+      chapters:
+        - chapters/synthesis-tools-summaries/spatial-areas.Rmd
+        - chapters/synthesis-tools-summaries/heatmaps.Rmd
 
     # Vignettes section =========================
     - chapters/vignettes-list.Rmd
@@ -68,6 +68,7 @@ format:
     toc: true
     toc-depth: 3
     toc-location: right
+    toc-title: "Page contents"
     link-external-newwindow: true
     code-link: true
     code-fold: true

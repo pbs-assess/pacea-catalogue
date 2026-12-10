@@ -1,0 +1,15 @@
+{
+  "hash": "67c1ca5d84934ed39458d38e7b4bc82a",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Data Synthesis, Tools and Summaries {.unnumbered}\n\nThis section contains various tools and summaries for synthesizing and visualizing data in `pacea`.\n\n| Tools | Description |\n|:--|:--|\n| [`Spatial areas`](spatial-areas.Rmd) | Defines the spatial areas used for data synthesis and visualization in `pacea` |\n| [`Heatmaps`](heatmaps.Rmd) | Provides tools for creating heatmaps to visualize data in `pacea` |\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

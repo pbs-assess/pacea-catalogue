@@ -1,8 +1,0 @@
-# Data Synthesis, Tools and Summaries {.unnumbered}
-
-This section contains various tools and summaries for synthesizing and visualizing data in `pacea`.
-
-| Tools | Description |
-|:--|:--|
-| [`spatial areas`](spatial-areas.Rmd) | Defines the spatial areas used for data synthesis and visualization in `pacea` |
-| [`heatmaps`](heatmaps.Rmd) | Provides tools for creating heatmaps to visualize data in `pacea` |

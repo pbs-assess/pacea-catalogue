@@ -1915,5 +1915,378 @@
     "crumbs": [
       "References"
     ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "",
+    "text": "20.1 Introduction\nData Type: Customisable ecosystem-synthesis tools\nTemporal Resolution: User defined\nSpatial Scope: User defined\nDuration: User defined\nSource: pacea ecosystem-summary heatmap functions and vignette\nVignettes: Ecosystem summary heatmaps\nThe ecosystem summary heatmap tool in pacea combines various types of ecosystem information into a common annual, dimensionless format. They are intended for exploratory synthesis and for communicating relationships between climate, oceanographic, lower-trophic, fish, and mammal indicators.\nThe workflow has two stages:\nStandardising each series before plotting allows users to inspect relative patterns across multiple indicators that may differ in scale by orders of magnitude. The tools are exploratory and do not replace a statistical ecosystem model or causal analysis. Expert knowledge should determine whether an indicator is relevant to a stock or species of interest, whether an influence is expected in the same year or the following year (i.e. lag effect, or ‘pre-conditioning’), and whether a lower or higher value should be considered favourable. While\nFor function details, see pacea help files in R:\n?create_index\n?plot_indices",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "",
+    "text": "create_index() converts a supported pacea object into one annual standardised value for each year for the time series.\n\nplot_indices() combines several of those standardised indices into a single heatmap-style figure.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.2 Creating Annual Indices",
+    "text": "19.2 Creating Annual Indices\ncreate_index() is a generic function. It dispatches to a method based on the class of the supplied pacea object. The returned object is a tibble of class pacea_standardised_index with:\n\n\nindex: the internal index name;\n\nyear: the year represented by the index;\n\nvalue: the standardised annual value; and\n\nindex_label: a label used in plots.\n\nBy default, the annual values are standardised by subtracting the mean and dividing by the standard deviation across the selected time series. The result is a dimensionless index with a mean of zero and a standard deviation of one (i.e. z-scores). Negative values are below the mean and positive values are above the mean.\nThe function currently supports object classes from pacea for population, recruitment, buoy, zooplankton, and climate or oceanographic objects, including OISST anomalies. Available calculations depend on the object class. For a particular input, check the corresponding method with class(object) and ?create_index.&lt;class&gt;.\n\n19.2.1 Population and zooplankton examples\nA few examples show how the same workflow applies to different ecological data in pacea:\n\nhake_recruitment_index &lt;- create_index(\n  hake_recruitment,\n  index_name = \"hake_recruitment\", # default\n  index_label = \"Pacific Hake age-0 recruitment\"\n)\n\nherring_recruitment_sog_index &lt;- create_index(\n  herring_recruitment,\n  herring_region = \"SOG\", # default\n  index_name = \"herring_recruitment_sog\",\n  index_label = \"Pacific Herring age-2 recruitment in SOG\"\n)\n\nzooplankton_sog_index &lt;- create_index(\n  zooplankton_sog,\n  zooplankton_species_group = \"total_biomass\", # default\n  index_name = \"zooplankton_total_biomass\",\n  index_label = \"Total zooplankton biomass in SOG\"\n)\n\n\n19.2.2 Buoy sea-surface temperature\nFor buoy_sst, create_index() filters one station, calculates monthly anomalies with respect to a climatology, averages the requested months, and standardises the resulting annual series:\n\nhalibut_april_index &lt;- create_index(\n  buoy_sst,\n  months = 4,\n  stn_id = \"Halibut Bank\",\n  index_name = \"halibut_april_sst\",\n  index_label = \"Halibut Bank SST in April\"\n)\n\ncreate_index(\n  buoy_sst,\n  months = 5:6,\n  stn_id = \"C46205\",\n  index_name = \"west_dixon_may_june_sst\"\n)\n\nThe default climatology uses a minimum of 15 daily SST values per month and rejects months with a long run of missing observations. These options can be relaxed or tightened, but the default data-quality criteria are generally recommended:\n\ncreate_index(\n  buoy_sst,\n  months = 5:6,\n  stn_id = \"C46205\",\n  min_days_per_month = 6,\n  max_consecutive_missing_days = 24\n)\n\nThe stn_id argument accepts either a station identifier such as C46146 or a common name such as Halibut Bank. Winter averages can wrap through January:\n\ncreate_index(\n  buoy_sst,\n  months = c(11, 12, 1, 2, 3),\n  stn_id = \"Halibut Bank\",\n  index_label = \"Halibut Bank SST, Nov-Mar\"\n)\n\nFor consecutive months, the result is assigned to the year containing those months. For December-to-March averages, the year is assigned to the year of January.\n\n19.2.3 Climate and oceanographic indices\nAll tabular indices with class pacea_index can be passed to create_index(). For example, a three-month ONI index can be made from November through January:\n\noni_nov_jan_index &lt;- create_index(\n  oni,\n  months = c(11, 12, 1),\n  index_name = \"oni_nov_jan\",\n  index_label = \"ONI, November-January\"\n)\n\npdo_april_september_index &lt;- create_index(\n  pdo,\n  months = 4:9,\n  index_name = \"pdo_apr_sep\",\n  index_label = \"PDO, April-September\"\n)\n\nThe resulting ONI values are standardised like the rest of the heatmap index, so they should not be mistaken for the standard operational ONI anomaly definition.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#oisst-spatial-indices",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#oisst-spatial-indices",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.3 OISST Spatial Indices",
+    "text": "19.3 OISST Spatial Indices\nOISST indices represent the mean anomaly over a selected set of months and, when requested, a specific polygon or spatial area. It is useful to inspect the spatial anomaly maps before creating an index.\nCalculate the monthly anomalies and plot them first:\n\noisst_anomalies &lt;- calculate_anomalies(oisst_month)\n\nplot(oisst_anomalies,\n  months = 1:12,\n  years = 2014:2016\n)\n\nCreate a mean OISST anomaly for April through June across the full available EEZ domain:\n\noisst_eez_apr_jun_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4:6,\n  index_name = \"oisst_apr_to_jun_over_eez\",\n  index_label = \"OISST, April-June over EEZ\"\n)\n\noisst_eez_apr_jun_index\n\nTo create an area-specific index, calculate anomalies with the area, or pass the area directly into create_index():\n\noisst_area_126_apr_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n# Direct approach using oisst_month\n\noisst_area_126_direct_index &lt;- create_index(\n  oisst_month,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\nThe direct approach calculates the required anomalies internally. The two-stage approach is often preferable for a spatial analysis because the anomaly maps can be checked before aggregation.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-with-plot_indices",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-with-plot_indices",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.4 Combining Indices with plot_indices()\n",
+    "text": "19.4 Combining Indices with plot_indices()\n\nplot_indices() combines any number of objects created by create_index() into a rectangular heatmap. Arguments accept names corresponding to the supplied objects, not the raw data objects.\n\nplot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  herring_recruitment_sog_index,\n  hake_recruitment_index,\n  years = 1996:2026,\n  gap_after = c(\n    \"halibut_april_index\",\n    \"zooplankton_sog_index\"\n  )\n)\n\n\n\n\n\n\n\nThe first argument becomes the top row and each subsequent argument is placed underneath in the order supplied.\nEach tile shows the standardised anomaly numerically and uses a diverging colour scale. Red indicates above-average conditions and blue indicates below-average conditions unless flip is used.\nKey arguments include for the plot_indices function:\n\n\nyears: restrict the year columns shown;\n\ngap_after: add a small space after selected rows to separate indicator groupings;\n\ngap_size: control the size of those gaps;\n\nheatmap_colours: change the colour palette;\n\nscale_limits: set fixed upper and lower colour limits;\n\nangle_year_labels: rotate crowded year labels;\n\nflip: reverse the colour interpretation for an index;\n\nshift: align an index with a later or earlier response year;\n\nshift_years: choose the number of years to shift; and\n\nreturn_results: return the plotting data alongside the ggplot object.\n\n\n19.4.1 Restricting and standardising years\nplot_indices() may be restricted to a shared study period:\n\nplot_indices(\n  oisst_area_126_apr_index,\n  halibut_april_index,\n  years = 1995:2026\n)\n\nYear restriction affects the values shown in the figure. If the index was not recalculated over the restricted period, it remains standardised over its original full time series. Restricting the plotted years may therefore change the visual mean of each row.\nFor consistent standardisation, an index can be recalculated with years = 1995:2026:\n\noisst_area_126_index_1995 &lt;- create_index(\n  oisst_anomalies,\n  years = 1995:2026,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126_1995\",\n  index_label = \"OISST in April over Area 126\"\n)\n\nThe choice between restricting the plot and recalculating the index depends on whether the standardisation should include values outside the shared study period.\n\n19.4.2 Flipping colours\nflip reverses the colour scale for an indicator while retaining the original numeric standardised value. It is useful when a negative value is considered favourable for a stock or process. An asterisk is added to the row label:\n\nplot_indices(\n  hake_recruitment_index,\n  pdo_index,\n  npgo_index,\n  herring_recruitment_sog_index,\n  flip = c(\"pdo_index\", \"herring_recruitment_sog_index\")\n)\n\nThe reversed row is visually coloured as favourable or unfavourable according to the selected ecological hypothesis, not because the raw data changed. The positive or negative printed value remains the original standardised anomaly.\n\n19.4.3 Shifting indices across years\nshift moves an index along the year axis. Positive shift values align an indicator with a later response year. It is useful when April–September ocean conditions in 2024 are expected to influence recruitment in 2025.\nFor example:\n\nplot_indices(\n  hake_recruitment_index,\n  pdo_april_september_index,\n  npgo_index,\n  years = 1995:2026,\n  shift = c(\"pdo_april_september_index\", \"npgo_index\"),\n  shift_years = c(1, 1)\n)\n\nThe shifted PDO or NPGO value moves from 2024 into the 2025 column. Plus signs in the row label indicate the number of years shifted, and the x-axis becomes the year of the first, stock-response index.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#difference-between-the-plotting-functions",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#difference-between-the-plotting-functions",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.6 Difference Between the Plotting Functions",
+    "text": "19.6 Difference Between the Plotting Functions\nThe two main plotting interfaces serve different purposes:\n\n\n\n\n\n\n\n\nFunction\nInput\nOutput\nTypical use\n\n\n\nplot_indices()\nSeveral pacea_standardised_index objects\nOne ggplot ecosystem heatmap with rows for indices\nCompare disparate annual ecosystem indicators in one figure\n\n\n\nplot(pacea_index) / plot.pacea_index()\n\nA single climate or oceanographic pacea_index object\nA time-series, event-overlay, or monthly heatmap plot\nExamine one PDO, ONI, NPI, NPGO, MEI, or related series in detail\n\n\n\nplot_indices() standardises every row and combines multiple variables. plot.pacea_index() is the temporal plotting method for one climate or oceanographic index and preserves the original anomaly or value scale unless the heatmap_style option is selected.\nFor a monthly climate index, plot.pacea_index(..., heatmap_style = TRUE) produces a month-by-year heatmap:\n\nplot(oni,\n  heatmap_style = TRUE,\n  years = 1980:2026,\n  neutral_oni_one_colour = TRUE\n)\n\nThe same climate object can then be transformed to an annual ecosystem index:\n\noni_nov_jan_index &lt;- create_index(\n  oni,\n  months = c(11, 12, 1),\n  index_name = \"oni_nov_jan\",\n  index_label = \"ONI, November-January\"\n)\n\nplot_indices(\n  oni_nov_jan_index,\n  oisst_area_126_apr_index,\n  halibut_april_index,\n  years = 1982:2026\n)\n\nThis conversion is the key difference: plot.pacea_index() explains one original time series, while create_index() plus plot_indices() compares that series with other ecosystem variables.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.5 Working with Plot Results",
+    "text": "20.5 Working with Plot Results\nWhen the argument return_results = TRUE is supplied to plot_indices(), it returns both the ggplot object and the table used to create it. This is useful for inspecting colours, shifts, flips, and missing values:\n\nShow codesummary_result &lt;- plot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  years = 1996:2026,\n  return_results = TRUE\n)\n\nsummary_result$plot\nsummary_result$results",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.6 Relevance to Research and Stock Assessments",
+    "text": "20.6 Relevance to Research and Stock Assessments\nEcosystem summary heatmaps can:\n\nidentify patterns shared by recruitment and environmental indicators;\ncompare conditions among stock-specific spatial areas;\nshow whether a response follows a one-year or shorter lag;\ncommunicate several indicators in one stock-assessment figure;\nsupport exploratory hypothesis formation; and\ndocument which indicators were considered before formal statistical modelling.\n\n\n20.6.1 Limitations and Caveats\nHeatmap correlations should not be interpreted as causal relationships. Missing years, standardisation windows, spatial masks, lag hypotheses, and sign orientations can all change the displayed pattern.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#variable-definitions",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#variable-definitions",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.7 Variable Definitions",
+    "text": "19.7 Variable Definitions\n\n\n\n\n\n\nArgument or object\nDescription\n\n\n\ncreate_index()\nCreates one annual standardised index from a pacea data object\n\n\nplot_indices()\nCombines multiple standardised indices into a heatmap\n\n\nplot.pacea_index()\nPlots one original pacea climate or oceanographic index\n\n\nindex_name\nInternal name used by plot_indices() and option arguments\n\n\nindex_label\nRow label displayed in a heatmap\n\n\nvalue\nStandardised or original plotted value, depending on function\n\n\nyears\nYear range shown or used to calculate an index\n\n\nmonths\nMonths averaged to create a buoy, climate, or OISST annual index\n\n\narea\nSpatial polygon or named region used to aggregate OISST\n\n\nflip\nReverses heatmap colours for selected ecological hypotheses\n\n\nshift\nMoves selected rows forward or backward along the year axis\n\n\nstandardise_index\nIf FALSE, avoids standardising the final annual index; use cautiously",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.7 Additional Data",
+    "text": "20.7 Additional Data\nThe functions can combine data across the population, climate, oceanographic, buoy, zooplankton, and OISST objects distributed by pacea. BCCM and HOTSSea products are not yet fully integrated into the ecosystem-summary index workflow.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#get-the-tools",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#get-the-tools",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.8 Get the Tools",
+    "text": "20.8 Get the Tools\nThe heatmap workflow is a standardisation and plotting toolkit rather than a single fixed dataset. Its output depends on the selected pacea objects, spatial areas, months, standardisation years, and biological hypotheses.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#references",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#references",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "References",
+    "text": "References",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html",
+    "title": "\n19  Spatial Areas\n",
+    "section": "",
+    "text": "19.1 Introduction\nData Type: Spatial objects: polygon, multipolygon, and spatial-grid helper objects\nTemporal Resolution: NA\nSpatial Scope: British Columbia, Pacific Marine Fisheries Commission management areas, BCCM/HOTSSea grids, and user-defined regions\nDuration: NA\nSource: pacea spatial-area objects and simple-features resources\nVignettes: Spatial areas; OISST; BCCM\nThe pacea package includes spatial-area objects for fisheries management, model domains, continental-shelf zones, and plotting context. These objects are sf polygon or multipolygon data frames and have the additional class pacea_area, which enables a customised plot.pacea_area() plotting method.\nSpatial areas are useful for:\nMost objects can be used directly with sf functions because they remain standard simple-features objects. Their pacea_area class adds naming and plotting behaviour but does not prevent ordinary spatial operations.\nFor object and function details, see pacea help files in R:\n?pmfc_major\n?pmfc_minor\n?bc_eez\n?bccm_eez_poly\n?create_pacea_area\n?restrict_to_area",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
+    "title": "\n19  Spatial Areas\n",
+    "section": "",
+    "text": "restricting gridded model or satellite data to a biologically relevant or management region;\ncalculating area-level summaries and ecosystem indices;\nmasking survey, OISST, BCCM, or HOTSSea fields;\ndefining repeatable boundaries for stock assessments; and\ncreating a custom study area for an analysis or map.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.2 Pacific Marine Fisheries Commission Areas",
+    "text": "19.2 Pacific Marine Fisheries Commission Areas\n\n19.2.1 Major areas\nPacific Marine Fisheries Commission (PMFC) major areas in British Columbia waters are available as a combined pmfc_major object and as individual objects. Each area has a stock-assessment label and an alternate numbered name (Fisheries and Oceans Canada 2011).\n\n\n\n\n\n\n\n\n\nPID\nLabel\nName\nPMFC management area name\nAlternate pacea ID name\n\n\n\n1\n4B\nStrait of Georgia\npmfc_major_4b\npmfc_major_1\n\n\n3\n3C\nSW Vancouver Island\npmfc_major_3c\npmfc_major_3\n\n\n4\n3D\nNW Vancouver Island\npmfc_major_3d\npmfc_major_4\n\n\n5\n5A\nS Queen Charlotte Sound\npmfc_major_5a\npmfc_major_5\n\n\n6\n5B\nN Queen Charlotte Sound\npmfc_major_5b\npmfc_major_6\n\n\n7\n5C\nS Hecate Strait\npmfc_major_5c\npmfc_major_7\n\n\n8\n5D\nN Hecate Strait\npmfc_major_5d\npmfc_major_8\n\n\n9\n5E\nW Queen Charlotte Islands\npmfc_major_5e\npmfc_major_9\n\n\n\n\nShow codeplot(pmfc_major,\n     main = \"PMFC major areas\"\n)\n\n\n\nPMFC major areas\n\n\n\nIndividual areas can also be plotted directly using their respective pacea ID names. For example, pmfc_major_4b can be plotted to show the Strait of Georgia area.\n\nShow codeplot(pmfc_major_4b)\n\n\n\n19.2.2 Minor areas\nThirty PMFC minor areas are provided and can be viewed as pmfc_minor, plus individual objects named pmfc_minor_1, pmfc_minor_2, and similarly through the available area numbers. The combined object contains the label used by plots and descriptive area names.\n\nShow codeplot(pmfc_minor,\n     main = \"PMFC minor areas\"\n)\n\n\n\nPMFC minor areas\n\n\n\nMinor areas are useful for fisheries analyses that require more detailed management boundaries than the major areas. However, some minor areas cover smaller coastal areas where data resolution may be coarse - analysts should consider the spatial scale of available data when using these boundaries.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.3 Model-Domain and Geographic Areas",
+    "text": "19.3 Model-Domain and Geographic Areas\nSeveral spatial objects within pacea provide reference or model-domain boundaries:\n\n\n\n\n\n\nObject\nDetails\n\n\n\nbc_eez\nBritish Columbia Exclusive Economic Zone\n\n\nbc_coast\nBritish Columbia coastline\n\n\nbccm_eez_poly\nPolygon coverage for BCCM of the Canadian EEZ with a 10km buffer\n\n\nbccm_hotssea_poly\nCombined full BCCM and HOTSSea model domains\n\n\nhotssea_poly\nHOTSSea model domain\n\n\ninshore_poly\nInshore or continental-shelf portion of bccm_eez_poly following the isobath_200m line\n\n\noffshore_poly\nOffshore or deep-seafloor portion of bccm_eez_poly following the isobath_200m line\n\n\nisobath_200m\nApproximate 200 m isobath used for inshore/offshore summaries\n\n\ngrid26\nBCCM hybrid 2 km inshore and 6 km offshore spatial grid\n\n\ngrid26_depth\nBCCM grid with depth information\n\n\n\npfma_area_126_temp*\nTemporary PFMA Area 126 object for testing\n\n\n\nsasquatch*\nDeliberate test polygon used in spatial examples\n\n\n\nThe temporary pfma_area_126_temp and sasquatch areas are not fisheries-management boundaries for operational reporting. They are useful for testing spatial masking and for examples that demonstrate point-versus-polygon grid behaviour.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#plotting-spatial-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#plotting-spatial-areas",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.4 Plotting Spatial Areas",
+    "text": "19.4 Plotting Spatial Areas\nAll objects with class pacea_area can be plotted with plot():\n\nplot(bc_eez,\n     main = \"British Columbia Exclusive Economic Zone\"\n)\n\nplot(inshore_poly,\n     main = \"Inshore BCCM region\"\n)\n\nplot(offshore_poly,\n     main = \"Offshore BCCM region\"\n)\n\nThe custom plotting method by default returns a simple area map. Because the data remain sf objects, detailed maps can be constructed with ggplot2 or can be combined with coastlines, EEZ boundaries, model fields, and contour products.\n\nggplot2::ggplot() +\n     ggplot2::geom_sf(\n          data = bc_eez,\n          fill = \"lightblue\", alpha = 0.3\n     ) +\n     ggplot2::geom_sf(data = bc_coast) +\n     ggplot2::geom_sf(\n          data = pmfc_major,\n          fill = NA, colour = \"black\"\n     )",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.4 Restricting Spatial Data",
+    "text": "19.4 Restricting Spatial Data\nThere are two main approaches to using an area:\n\npass area directly to a plotting or analysis function and restrict the result temporarily; or\nuse restrict_to_area() to create a new sf object containing the restricted data.\n\n\n19.4.1 Restricting a plot\nSpatial pacea data (i.e. OISST, BCCM, HOTSSea) can be restricted to a specific area by passing the area argument to the plotting function. The area_outline argument is used to control whether the outline of the restricted area is shown, while the restrict_plot argument controls whether the plot extent is limited to the bounds of the restricted area.\n\nShow codeplot(oisst_month,\n     months = 4:6,\n     years = 2015,\n     area = sasquatch,\n     area_outline = sasquatch,\n     restrict_plot = TRUE,\n)\n\n\n\nOISST plot restricted to the sasquatch area\n\n\n\n\n19.4.2 Creating a restricted object\nrestrict_to_area() applies the same spatial selection outside the plotting method. The restricted object retains the original sf class and time columns. It can then be passed to normal plotting, anomaly calculation, or annual-index functions in pacea.\n\nShow codeoisst_sasquatch &lt;- restrict_to_area(\n     data = oisst_month,\n     area = sasquatch\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.5 Area Statistics and Regional Summaries",
+    "text": "19.5 Area Statistics and Regional Summaries\nSpatial areas can be combined with summary functions such as area_mean(). For BCCM data, area_mean() accepts a single spatial layer and can report the mean, median, standard deviation, and sample size across all cells and by inshore/offshore designation. This function is a precursor to the calculate_anomalies() and create_index() workflow for spatially aggregated indices.\n\nShow codepdata &lt;- bccm_surface_temperature_full()\nsingle_month &lt;- pdata[, 1]\n\narea_mean(single_month)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.6 Creating a Custom Area",
+    "text": "19.6 Creating a Custom Area\ncreate_pacea_area() converts a matrix or a tibble of longitude and latitude coordinates into a WGS 84 sf polygon with the pacea_area class. If the first and last coordinates differ, create_pacea_area() closes the polygon by repeating the first coordinate.\n\nShow codemy_area_matrix &lt;- matrix(\n     c(\n          -130, -132, -130, -128,\n          48, 50, 52, 50\n     ),\n     ncol = 2\n)\n\nmy_area_1 &lt;- create_pacea_area(my_area_matrix)\nplot(my_area_1,\n     main = \"My custom area\"\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#coordinate-reference-systems",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#coordinate-reference-systems",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.7 Coordinate Reference Systems",
+    "text": "19.7 Coordinate Reference Systems\nSpatial areas should be inspected and transformed before using them with gridded data:\n\nShow codesf::st_crs(bc_eez)\nsf::st_crs(bccm_eez_poly)\nsf::st_crs(oisst_month)\n\n# Transform the custom area with a WGS 84 CRS (EPSG:4326) to match the projected NAD83 / BC AlbersCRS (EPSG:3005) of other spatial layers\nmy_area &lt;- sf::st_transform(my_area_1, 3005)\n\n\nbc_eez, OISST, and custom areas are geographically referenced in WGS 84, while BCCM and the inshore/offshore polygons use projected coordinate systems such as NAD83 / BC Albers. sf::st_intersects() and plotting functions may transform or compare layers internally, but a clearly specified CRS is essential for custom summaries and exports.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.7 Relevance to Research and Stock Assessments",
+    "text": "19.7 Relevance to Research and Stock Assessments\nSpatial areas and functionality presented here allow environmental and ecological data to be aligned with specific management or ecological regions. Summarising spatially gridded data can facilitate comparisons, aggregation, and interpretation within these defined areas. Furthermore, it enables the integration of multiple data sources and the derivation of indices that can be incorporated into stock assessments.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#variable-definitions",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#variable-definitions",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.9 Variable Definitions",
+    "text": "19.9 Variable Definitions\n\n\n\n\n\n\nObject or argument\nDescription\n\n\n\npmfc_major\nCombined PMFC major fisheries-management areas\n\n\npmfc_major_*\nIndividual major PMFC area object\n\n\npmfc_minor\nCombined PMFC minor fisheries-management areas\n\n\npmfc_minor_*\nIndividual minor PMFC area object\n\n\nbc_eez\nBritish Columbia Exclusive Economic Zone\n\n\nbccm_eez_poly\nBCCM area within and surrounding Canada’s EEZ\n\n\nbccm_hotssea_poly\nCombined BCCM and HOTSSea model domain\n\n\nhotssea_poly\nHOTSSea model boundary\n\n\ninshore_poly\nInshore BCCM shelf region\n\n\noffshore_poly\nOffshore BCCM deep-sea region\n\n\nisobath_200m\n200 m isobath line\n\n\narea\nPolygon passed to a plot or spatial-index function\n\n\nrestrict_plot\nLogical option to zoom or subset the plot to an area\n\n\narea_outline\nPolygon drawn on top of a restricted plot",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.8 Data Interpretation and Caveats",
+    "text": "19.8 Data Interpretation and Caveats\n\nPoint-based and polygon-based spatial data use different inclusion rules when retricting to an area.\nCoastal and boundary-adjacent grid cells may appear differently in plots and summaries.\nDifferent spatial products use different resolutions and projections.\nSpatial summaries are not area-weighted unless the workflow explicitly accounts for cell (or ocean surface) area.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-spatial-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-spatial-areas",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.11 Get the Spatial Areas",
+    "text": "19.11 Get the Spatial Areas\n\nShow codelibrary(pacea)\nlibrary(sf)\n\npmfc_major\npmfc_minor\nbc_eez\nbccm_eez_poly\nhotssea_poly\n\nrestrict_to_area(oisst_month, sasquatch)\ncreate_pacea_area(my_area_tibble)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
+    "title": "\n19  Spatial Areas\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2011. Pacific Marine Fisheries Commission Major Area Definitions and Groundfish Stock Assessment Context. Fisheries; Oceans Canada. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344239.pdf.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
+    "href": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
+    "title": "Data Synthesis, Tools and Summaries",
+    "section": "",
+    "text": "This section contains various tools and summaries for synthesizing and visualizing data in pacea.\n\n\nTools\nDescription\n\n\n\nSpatial areas\nDefines the spatial areas used for data synthesis and visualization in pacea\n\n\n\nHeatmaps\nProvides tools for creating heatmaps to visualize data in pacea",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.2 Creating Annual Indices with Tabular Data",
+    "text": "20.2 Creating Annual Indices with Tabular Data\ncreate_index() is a generic function. It dispatches to a method based on the class of the supplied pacea object. The returned object is a tibble of class pacea_standardised_index with:\n\n\nindex: the internal index name;\n\nyear: the year represented by the index;\n\nvalue: the standardised annual value; and\n\nindex_label: a label used in plots.\n\nBy default, the annual values are standardised by subtracting the mean and dividing by the standard deviation across the selected time series. The result is a dimensionless index with a mean of zero and a standard deviation of one (i.e. z-scores). Negative values are below the mean and positive values are above the mean.\nThe function currently supports object classes from pacea for population, recruitment, buoy, zooplankton, and climate or oceanographic objects, including OISST anomalies. Available calculations depend on the object class. For a particular input, check the corresponding method with class(object) and ?create_index.&lt;class&gt;.\n\n20.2.1 Population and zooplankton examples\nA few examples show how the same workflow applies to different ecological population data in pacea:\n\nShow codehake_recruitment_index &lt;- create_index(\n  hake_recruitment,\n  index_name = \"hake_recruitment\",\n  index_label = \"Pacific Hake age-0 recruitment\"\n)\n\nherring_recruitment_sog_index &lt;- create_index(\n  herring_recruitment,\n  herring_region = \"SOG\",\n  index_name = \"herring_recruitment_sog\",\n  index_label = \"Pacific Herring age-2 recruitment in SOG\"\n)\n\nzooplankton_sog_index &lt;- create_index(\n  zooplankton_sog,\n  zooplankton_species_group = \"total_biomass\",\n  index_name = \"zooplankton_total_biomass\",\n  index_label = \"Total zooplankton biomass in SOG\"\n)\n\n\n\n20.2.2 Buoy sea-surface temperature\nFor buoy_sst, create_index() filters one station, calculates monthly anomalies with respect to a climatology, averages the requested months, and standardises the resulting annual series:\n\nShow codehalibut_april_index &lt;- create_index(\n  buoy_sst,\n  months = 4,\n  stn_id = \"Halibut Bank\",\n  index_name = \"halibut_april_sst\",\n  index_label = \"Halibut Bank SST in April\"\n)\n\n\nThe default climatology uses a minimum of 15 daily SST values per month and rejects months with a long run of missing observations. These options can be relaxed or tightened, but the default data-quality criteria are generally recommended:\n\nShow codecreate_index(\n  buoy_sst,\n  months = 5:6,\n  stn_id = \"C46205\",\n  min_days_per_month = 6,\n  max_consecutive_missing_days = 24\n)\n\n\nThe stn_id argument accepts either a station identifier such as C46146 or a common name such as Halibut Bank. Winter averages can wrap through January:\n\nShow codecreate_index(\n  buoy_sst,\n  months = c(11, 12, 1, 2, 3),\n  stn_id = \"Halibut Bank\",\n  index_label = \"Halibut Bank SST, Nov-Mar\"\n)\n\n\nFor consecutive months, the result is assigned to the year containing those months. For December-to-March averages, the year is assigned to the year of January.\n\n20.2.3 Climate and oceanographic indices\nAll tabular indices with class pacea_index can be passed to create_index(). For example, a three-month ONI index can be made from November through January:\n\nShow codeoni_nov_jan_index &lt;- create_index(\n  oni,\n  months = c(11, 12, 1),\n  index_name = \"oni_nov_jan\",\n  index_label = \"ONI, November-January\"\n)\n\npdo_april_september_index &lt;- create_index(\n  pdo,\n  months = 4:9,\n  index_name = \"pdo_apr_sep\",\n  index_label = \"PDO, April-September\"\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.3 Creating Annual Indices with Spatial Data",
+    "text": "20.3 Creating Annual Indices with Spatial Data\n\n20.3.1 OISST\nOISST indices represent the mean anomaly over a selected set of months and, when requested, a specific polygon or spatial area. It is useful to inspect the spatial anomaly maps before creating an index.\nIn the following example, calculate the monthly anomalies for OISST across the entire spatial domain, keeping the spatial structure intact. Then create an index across the three months:\n\nShow codeoisst_anomalies &lt;- calculate_anomalies(oisst_month)\n\noisst_eez_apr_jun_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4:6,\n  index_name = \"oisst_apr_to_jun_over_eez\",\n  index_label = \"OISST, April-June over EEZ\"\n)\n\n\nTo create an area-specific index, pass the pre-calculated anomalies into create_index() along with the defined area. Or pass the original data (oisst_month) and area directly into create_index():\n\nShow codeoisst_area_126_apr_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n# Direct approach using oisst_month\noisst_area_126_direct_index &lt;- create_index(\n  oisst_month,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n\nThe direct approach calculates the required anomalies internally. The two-stage approach is often preferable for a spatial analysis because the anomaly maps can be checked before aggregation.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.4 Combining Indices and Plotting",
+    "text": "20.4 Combining Indices and Plotting\nplot_indices() combines any number of objects created by create_index() into a rectangular heatmap. Arguments accept names corresponding to the supplied objects, not the raw data objects.\n\nShow codeplot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  herring_recruitment_sog_index,\n  hake_recruitment_index,\n  years = 1996:2026,\n  gap_after = c(\n    \"halibut_april_index\",\n    \"zooplankton_sog_index\"\n  )\n)\n\n\n\n\n\n\n\nThe first argument becomes the top row and each subsequent argument is placed underneath in the order supplied.\nEach tile shows the standardised anomaly numerically and uses a diverging colour scale. Red indicates above-average conditions and blue indicates below-average conditions unless flip is used.\nKey arguments include for the plot_indices() function:\n\n\nvalue: the plotted value for each tile, either standardised or original depending on the function\n\nyears: restrict the year columns shown;\n\ngap_after: add a small space after selected rows to separate indicator groupings;\n\ngap_size: control the size of those gaps;\n\nheatmap_colours: change the colour palette;\n\nscale_limits: set fixed upper and lower colour limits;\n\nangle_year_labels: rotate crowded year labels;\n\nflip: reverse the colour interpretation for an index;\n\nshift: align an index with a later or earlier response year;\n\nshift_years: choose the number of years to shift; and\n\nreturn_results: return the plotting data alongside the ggplot object.\n\nSee help file for full details on all available arguments.\n\n20.4.1 Plotting climate indices using pacea_index objects\nWhile the plot_indices() function standardises every row and combines multiple variables, there is also the plot.pacea_index() function for visualising a single climate or oceanographic index with a monthly temporal resolution. When the heatmap_style argument is set to TRUE, the function produces a month-by-year heatmap.\n\nShow codeplot(oni,\n  heatmap_style = TRUE,\n  years = 1980:2026,\n  neutral_oni_one_colour = TRUE\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#plotting-climate-indices",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#plotting-climate-indices",
+    "title": "\n19  Ecosystem Summary Heatmaps\n",
+    "section": "\n19.5 Plotting climate indices",
+    "text": "19.5 Plotting climate indices",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
+    "title": "\n20  Ecosystem Summary Heatmaps\n",
+    "section": "\n20.8 Use the Tools",
+    "text": "20.8 Use the Tools\n\nShow codelibrary(pacea)\n\n# create a standardised index\ncreate_index()\n\n# plot the selected indices as a heatmap\nplot_indices()\n\n# calculate anomalies for the selected index\ncalculate_anomalies()\n\n# plot a monthly climate or oceanographic index as a heatmap\nplot.pacea_index(..., heatmap_style = TRUE)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#use-the-tools",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#use-the-tools",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.10 Use the Tools",
+    "text": "19.10 Use the Tools\n\nShow codelibrary(pacea)\nlibrary(sf)\n\npmfc_major\npmfc_minor\nbc_eez\nbccm_eez_poly\nhotssea_poly\n\nrestrict_to_area(oisst_month, sasquatch)\ncreate_pacea_area(my_area_tibble)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
+    "title": "\n19  Spatial Areas\n",
+    "section": "\n19.9 Get the Data, Use the Tools",
+    "text": "19.9 Get the Data, Use the Tools\n\nShow codelibrary(pacea)\n\n# --- spatial area objects\npmfc_major\npmfc_minor\n\n# --- functions\n# mask gridded data to specific area\nrestrict_to_area()\n\n# create a custom spatial area as a pacea_area object\ncreate_pacea_area()\n\n# calculate area mean for a spatial layer\narea_mean()",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
   }
 ]
