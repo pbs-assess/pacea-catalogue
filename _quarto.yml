@@ -7,6 +7,7 @@ book:
   title: "Pacific Ecosystem Indicators Catalogue"
   author: "Travis Tai"
   repo-url: https://github.com/MarEcosystemApproaches/pacea-catalogue
+  favicon: images/pacea-logo.png
   sidebar:
       title: "Pacific Ecosystem Indicators Catalogue"
       collapse-level: 1
