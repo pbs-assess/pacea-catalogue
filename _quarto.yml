@@ -36,6 +36,7 @@ book:
         - chapters/physical-drivers/hotssea.Rmd
         - chapters/physical-drivers/bccm.Rmd
         - chapters/physical-drivers/buoy-data.Rmd
+        - chapters/physical-drivers/fraser-discharge.Rmd
 
     
     # Ecological indicators section =========================

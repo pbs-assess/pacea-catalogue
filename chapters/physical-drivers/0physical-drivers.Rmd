@@ -15,3 +15,4 @@ This section contains physical spatial and tabular data and provided by `pacea`.
 | Object | Data type | Description |
 |:--|:--|:--|
 | [`Buoy SST`](buoy-data.Rmd) | Tabular | Daily sea-surface-temperature observations from 19 buoys in Canadian Pacific waters |
+| [`Fraser discharge`](fraser-discharge.Rmd) | Tabular | Monthly mean and monthly peak Fraser River discharge at Hope, British Columbia |

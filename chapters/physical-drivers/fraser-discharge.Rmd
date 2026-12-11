@@ -1,0 +1,120 @@
+# Fraser River Discharge
+
+```{r setup-fraser-discharge, include=FALSE}
+library(pacea)
+library(dplyr)
+library(ggplot2)
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+fraser_start_year <- min(fraser_discharge_mean$year, na.rm = TRUE)
+fraser_end_year <- max(fraser_discharge_mean$year, na.rm = TRUE)
+```
+
+**Data Type:** Tabular time series
+
+**Temporal Resolution:** Monthly
+
+**Spatial Scope:** Fraser River at Hope hydrometric station (08MF005), British Columbia
+
+**Duration:** `r fraser_start_year`-`r fraser_end_year` (monthly values)
+
+**Source:** Environment and Climate Change Canada Water Survey of Canada hydrometric station data at Hope, BC ([08MF005](https://wateroffice.ec.gc.ca/map/index_e.html?type=historical&target_station=08MF005)) [@eccc_wsc_08mf005; @eccc_nhs_2026]
+
+**Vignettes:** [Fraser discharge](https://pbs-assess.github.io/pacea/vignettes/fraser_discharge.html)
+
+## Introduction
+
+The `pacea` package includes two Fraser River discharge data objects measured at Hope, British Columbia:
+
+* `fraser_discharge_mean`: monthly mean discharge;
+* `fraser_discharge_peak`: monthly peak discharge.
+
+Both objects are `pacea_index` time series with columns for `year`, `month`, and `value`. Values are discharge in m^3/s. The monthly mean is the mean of daily mean discharge values within each month. The monthly peak is the maximum daily mean discharge value within each month.
+
+For more details see pacea help files in R:
+
+```{r help-fraser-discharge, echo=TRUE, eval=FALSE}
+#| code-fold: false
+?pacea::fraser_discharge_mean
+?pacea::fraser_discharge_peak
+```
+
+## View Data
+
+```{r fig-fraser-discharge-mean, echo=TRUE, eval=TRUE}
+#| fig.cap: "Monthly mean Fraser River discharge at Hope, BC."
+plot(fraser_discharge_mean)
+```
+
+```{r fig-fraser-discharge-peak, echo=TRUE, eval=TRUE}
+#| fig.cap: "Monthly peak Fraser River discharge at Hope, BC."
+plot(fraser_discharge_peak)
+```
+
+## Summary and Trends
+
+The Fraser River at Hope shows a strong seasonal cycle, with low winter discharge and high spring-summer freshet discharge. Peak-flow months are typically during late spring and early summer, while low-flow months are generally in winter. Fraser River sockeye salmon typically migrate upstream past this Hope station during late summer months (late July to September) and depend on suitable river discharge conditions for successful migration [@beamish1997]. 
+
+Shown below are examples of discharge anomalies for April and August. There is an increasing trend over time in April discharge, suggesting earlier and more pronounced spring freshets driven by warmer temperatures and increased snow melt. August discharge shows a decrease in discharge over time, indicating lower late-summer flows.
+
+```{r fig-april-mean-anomalies, echo=TRUE, eval=TRUE}
+#| fig.cap: "April mean Fraser River Discharge Anomalies at Hope, BC."
+apr_mean_anomalies <- create_index(fraser_discharge_mean, month = 4)
+ggplot(apr_mean_anomalies, aes(x = year, y = value)) +
+  geom_line() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    x = "Year",
+    y = "Standardised monthly mean discharge anomaly"
+  )
+```
+
+```{r fig-august-mean-anomalies, echo=TRUE, eval=TRUE}
+#| fig.cap: "August Mean Fraser River Discharge Anomalies at Hope, BC."
+aug_mean_anomalies <- create_index(fraser_discharge_mean, month = 8)
+ggplot(aug_mean_anomalies, aes(x = year, y = value)) +
+  geom_line() +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    x = "Year",
+    y = "Standardised monthly mean discharge anomaly"
+  )
+```
+
+## Relevance to Research and Stock Assessments
+
+Fraser River discharge can be used as an environmental covariate in analyses, such as:
+
+* salmon freshwater-to-marine transition conditions [@beamish1997];
+* salmon migration timing and river-entry conditions [@beamish1997; @beamish1999];
+* interannual variability in freshwater forcing of coastal habitats [@beamish1997; @beamish1999].
+
+Because this is a single-station river-discharge record, it should be interpreted as a basin-integrated freshwater signal at Hope rather than a direct measure of all downstream estuarine or plume conditions [@eccc_wsc_08mf005; @eccc_nhs_2026].
+
+## Data Interpretation and Caveats
+
+* `fraser_discharge_mean` uses monthly averages of daily mean discharge values.
+* `fraser_discharge_peak` uses monthly maxima of daily mean discharge values (not instantaneous flood peaks).
+* Records are point measurements at Hope station and may not represent local conditions elsewhere in the watershed or estuary.
+* As with all hydrometric records, historical values may be revised by the data provider after quality assurance updates [@eccc_nhs_2026].
+
+## Variable Definitions
+
+| Variable | Description | Unit |
+|:--|:--|:--|
+| `year` | Calendar year | year |
+| `month` | Calendar month (1-12) | month |
+| `value` | Monthly mean or peak discharge (mean or maximum of daily means) | m^3/s |
+
+## Get the Data
+
+```{r get-data-fraser-discharge, echo=TRUE, eval=FALSE}
+library(pacea)
+
+fraser_discharge_mean
+fraser_discharge_peak
+```
+
+## References {.unnumbered}
