@@ -1447,717 +1447,6 @@
     ]
   },
   {
-    "objectID": "chapters/ecological-indicators/0ecological-indicators.html",
-    "href": "chapters/ecological-indicators/0ecological-indicators.html",
-    "title": "Ecological Indicators",
-    "section": "",
-    "text": "This section contains biological and population time series data.\n\n\nObject\nData type\nDescription\n\n\n\nPacific hake\nTabular\nPacific hake population\n\n\nPacific herring\nTabular\nPacific herring population\n\n\nHarbour seals\nTabular\nHarbour seals population\n\n\nZooplankton SOG\nTabular\nZooplankton population in the Strait of Georgia",
-    "crumbs": [
-      "Ecological Indicators"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html",
-    "href": "chapters/ecological-indicators/pacific-hake.html",
-    "title": "\n15  Pacific Hake\n",
-    "section": "",
-    "text": "15.1 Introduction\nData Type: Tabular coastwide stock assessment estimates\nTemporal Resolution: Annual\nSpatial Scope: Northeast Pacific, California to British Columbia; coastwide migratory stock\nDuration: 1966–2025\nSource: 2025 Pacific Hake assessment\nVignettes: Population estimates\nPacific Hake (Merluccius productus) are a large, highly migratory groundfish distributed along the west coast of North America. It is managed through the Joint U.S.-Canada Pacific Hake/Whiting Agreement, and assessed as a single coastwide population extending from California to British Columbia (Johnson et al. 2025).\nPacific Hake are important in Northeast Pacific ecosystem dynamics because of their abundance and their role as both predator and prey. Seasonal migration and variable recruitment can produce large interannual changes in biomass and in the proportion of the stock occurring in Canadian waters.\nIn pacea, annual estimates are derived from a Bayesian statistical catch-at-age model fit to commercial catch-at-age data, acoustic survey biomass, an age-1 survey index, and survey and fishery age composition. The stock estimates represent uncertainty in the assessment model and are reported as posterior medians with 95% credible intervals.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#introduction",
-    "href": "chapters/ecological-indicators/pacific-hake.html#introduction",
-    "title": "\n15  Pacific Hake\n",
-    "section": "",
-    "text": "15.1.1 Data objects\n\n\nhake_biomass describes female spawning biomass at the start of each year.\n\nhake_total_biomass_age_1 describes age-1 total biomass for each year.\n\nhake_total_biomass_at_age describes total biomass at each age for each year.\n\nhake_recruitment describes age-0 recruitment for each year.\n\nhake_recruitment_deviations describes deviations from the expected age-0 recruitment for each year.\n\nhake_recruitment_over_2010 describes recruitment relative to the 2010 recruitment for each year.\n\nhake_recruitment_over_R0 describes recruitment relative to the unfished equilibrium recruitment for each year.\n\nFor more details see pacea help files in R:\n\n?hake_biomass\n?hake_total_biomass_age_1\n?hake_recruitment\n?hake_recruitment_deviations\n?hake_recruitment_over_2010\n?hake_recruitment_over_R0",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#view-data",
-    "href": "chapters/ecological-indicators/pacific-hake.html#view-data",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.2 View Data",
-    "text": "15.2 View Data\n\n15.2.1 Spawning biomass\n\nShow codeplot(hake_biomass)\n\n\n\n\n\n\nFigure 15.1: Pacific Hake coastwide female spawning biomass from the most recent stock assessment.\n\n\n\n\nThe dots are annual posterior medians and the shaded region shows 95% credible intervals. The assessment estimates biomass at the start of the year.\n\n15.2.2 Age-1 total biomass\n\nShow codeplot(hake_total_biomass_age_1)\n\n\n\n\n\n\nFigure 15.2: Pacific Hake total age-1 biomass.\n\n\n\n\nhake_total_biomass_age_1 includes both age-1 female and male biomass. Age-1 biomass has been shown to influence recruitment dynamics through cannibalism (Johnson et al. 2025).\n\n15.2.3 Recruitment\n\nShow codeplot(hake_recruitment)\n\n\n\n\n\n\nFigure 15.3: Pacific Hake coastwide age-0 recruitment from the most recent stock assessment.\n\n\n\n\n\nShow codeplot(hake_recruitment_deviations)\n\n\n\n\n\n\nFigure 15.4: Pacific Hake coastwide age-0 recruitment deviations from the most recent stock assessment.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
-    "href": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.3 Summary and Trends",
-    "text": "15.3 Summary and Trends\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\n2022 biomass\n0.918 million tonnes\nFemale spawning biomass\n\n\nRecent (2013-2022) biomass trend\ndecreasing\nLatest 10-year linear trend in female spawning biomass posterior medians\n\n\n2022 recruitment\n0.131 billion fish\nAge-0 recruitment\n\n\nRecent (2013-2022) recruitment trend\ndecreasing\nLatest 10-year linear trend in hake recruitment posterior medians\n\n\n\nThese trends describe posterior medians and do not account for uncertainty in every year. A flat or declining fitted trend should not be interpreted as a certainty of change.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.4 Relevance to Research and Stock Assessments",
-    "text": "15.4 Relevance to Research and Stock Assessments\nPacific Hake biomass and recruitment can inform coastwide management, stock status, annual harvest advice, predator-prey relationships, and ecosystem models. Hake recruitment is used to investigate ocean conditions and the drivers of strong and weak year classes (Vestfals et al. 2023), but could also be used as correlates with other species recruitment and abundance patterns, and potentially even ecosystem models.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
-    "href": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.5 Data Interpretation and Caveats",
-    "text": "15.5 Data Interpretation and Caveats\n\nHake biomass and recruitment estimates represent the full migratory stock from the U.S. and Canadian waters.\nBiomass and recruitment values are posterior median estimates with 95% credible intervals.\nRecruitment deviations are used to assess the relative strength of individual year classes and should be interpreted in the context of the full stock assessment model.\nRecruitment estimates are influenced by both the stock assessment model and the available data, and should be interpreted with caution, especially for recent years.\nHake survey data have very few observations of age 0 and age 1 fish, making recent recruitment estimates highly uncertain.\nThus, recruitment estimates for the most recent years (~3 years) are highly uncertain because few or no observations inform these cohorts.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
-    "href": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.6 Variable Definitions",
-    "text": "15.6 Variable Definitions\n*hake_total_biomass_at_age and hake_total_biomass_age_1 have no credible interval values included\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nStart year or assessment year\nYear\n\n\nlow\n2.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\nmedian\nPosterior median estimate\nMillions or thousands of tonnes of fish\n\n\nhigh\n97.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\n\n\n15.6.1 Units\n\n\n\n\n\n\nObject\nUnits\n\n\n\nhake_biomass\nMillions of tonnes of fish\n\n\nhake_total_biomass_age_1\nThousands of tonnes of fish\n\n\nhake_total_biomass_at_age\nThousands of tonnes of fish\n\n\nhake_recruitment\nBillions of fish\n\n\nhake_recruitment_deviations\nLog-scale recruitment deviation (unitless)\n\n\nhake_recruitment_over_2010\nRecruitment relative to the 2010 recruitment (unitless)\n\n\nhake_recruitment_over_R0\nRecruitment relative to the unfished equilibrium recruitment (unitless)",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#additional-data",
-    "href": "chapters/ecological-indicators/pacific-hake.html#additional-data",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.7 Additional Data",
-    "text": "15.7 Additional Data\nEstimates from the hake stock assessment model change from year to year as new data are incorporated and the model is updated. Estimates from the most recent assesment are included without a year appended to the object name (e.g. hake_recruitment, hake_biomass), whereas estimates from a specific stock assessment can be identified by appending the assessment year to the object name (e.g. hake_recruitment_2023, hake_biomass_2023). Below is a list of available estimates from recent stock assessments.\n\n\nhake_biomass_2023, hake_biomass_2024, hake_biomass_2025\n\n\nhake_total_biomass_age_1_2023, hake_total_biomass_age_1_2024, hake_total_biomass_age_1_2025\n\nhake_total_biomass_at_age_2025\n\nhake_recruitment_2023, hake_recruitment_2024, hake_recruitment_2025\n\n\nhake_recruitment_deviations_2024, hake_recruitment_deviations_2025\n\n\nhake_recruitment_over_2010_2023, hake_recruitment_over_2010_2024, hake_recruitment_over_2010_2025\n\n\nhake_recruitment_over_R0_2023, hake_recruitment_over_R0_2024, hake_recruitment_over_R0_2025\n\n\nFor more information on using estimates from specific stock assessment years, refer to the hake_recruitment help file.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
-    "href": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
-    "title": "\n15  Pacific Hake\n",
-    "section": "\n15.8 Get the Data",
-    "text": "15.8 Get the Data\n\nShow codelibrary(pacea)\n\nhake_biomass\nhake_recruitment\nhake_recruitment_deviations\nhake_total_biomass_age_1",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-hake.html#references",
-    "href": "chapters/ecological-indicators/pacific-hake.html#references",
-    "title": "\n15  Pacific Hake\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pacific Hake</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html",
-    "href": "chapters/ecological-indicators/pacific-herring.html",
-    "title": "\n16  Pacific Herring\n",
-    "section": "",
-    "text": "16.1 Introduction\nData Type: Tabular regional spawning-biomass and recruitment estimates\nTemporal Resolution: Annual\nSpatial Scope: Five major British Columbia stock-assessment regions\nDuration: Biomass 1951–2023; recruitment 1953–2023\nSource: DFO 2024 Pacific Herring stock-status update\nVignettes: Population estimates\nPacific Herring (Clupea pallasii) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) (Fisheries and Oceans Canada 2024).\nThe assessment results are generated with a Bayesian statistical catch-age model. pacea stores spawning-biomass estimates and age-2 recruitment estimates from the latest assessment, together with fixed assessment-year versions for reproducible analyses.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#introduction",
-    "href": "chapters/ecological-indicators/pacific-herring.html#introduction",
-    "title": "\n16  Pacific Herring\n",
-    "section": "",
-    "text": "16.1.1 Data objects\n\n\nherring_spawning_biomass contains male and female spawning biomass in thousands of tonnes.\n\nherring_recruitment contains age-2 recruitment estimates in billions of fish.\n\nThe latest assessment projection for 2024 assumes zero catch and is not included in pacea. The values retained here cover the latest status estimates through 2023.\n\n16.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nAbbreviation\nGeneral area\n\n\n\nHaida Gwaii\nHG\nNorth-coast and Haida Gwaii waters\n\n\nPrince Rupert District\nPRD\nPrince Rupert and surrounding northern coast\n\n\nCentral Coast\nCC\nCentral British Columbia coast\n\n\nStrait of Georgia\nSOG\nStrait of Georgia assessment area\n\n\nWest Coast of Vancouver Island\nWCVI\nWest coast of Vancouver Island\n\n\n\nEach region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.\nFor more details see pacea help files in R:\n\n?herring_spawning_biomass\n?herring_recruitment",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#view-data",
-    "href": "chapters/ecological-indicators/pacific-herring.html#view-data",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.2 View Data",
-    "text": "16.2 View Data\n\n16.2.1 Spawning biomass by region\n\nShow codeplot(herring_spawning_biomass)\n\n\n\n\n\n\nFigure 16.1: Pacific Herring spawning biomass for five major British Columbia stock-assessment regions.\n\n\n\n\nThe default plot shows all five regions, with posterior medians and 90% credible intervals. One region can be selected directly:\n\nShow codeplot(herring_spawning_biomass, region = \"HG\")\n\n\n\n\n\n\nFigure 16.2: Pacific Herring spawning biomass in Haida Gwaii.\n\n\n\n\nThe short region acronym or the full region name can be selected through the plotting arguments. The regional series share a herring assessment framework but should not be combined as independent observations of a coastwide population.\n\n16.2.2 Recruitment\nHerring recruitment is estimated for age-2 fish and is measured in billions of fish:\n\nShow codeplot(herring_recruitment)\n\n\n\n\n\n\nFigure 16.3: Pacific Herring age-2 recruitment for five major British Columbia stock-assessment regions.\n\n\n\n\nRecruitment for one region can be displayed separately:\n\nShow codeplot(herring_recruitment, region = \"SOG\")\n\n\n\n\n\n\nFigure 16.4: Pacific Herring age-2 recruitment in the Strait of Georgia.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
-    "href": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.3 Summary and Trends",
-    "text": "16.3 Summary and Trends\nThe latest status estimates for 2023 illustrate substantial differences among regions:\n\n\n\n\n\n\n\n\n\nRegion\n2023 spawning biomass, thousands of tonnes\n2023 age-2 recruitment, billions of fish\n\n\n\nHG\n3.2 (1.4–7)\n0.046 (0.025–0.087)\n\n\nPRD\n44.7 (26–72.9)\n0.264 (0.07–1.053)\n\n\nCC\n19 (10.8–32.7)\n0.278 (0.166–0.446)\n\n\nSOG\n72.8 (44.4–118.2)\n1.86 (1.258–2.807)\n\n\nWCVI\n41.2 (24.4–67.5)\n0.815 (0.487–1.356)\n\n\n\n\n\nThe table gives posterior median estimates with 90% credible intervals.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.4 Relevance to Research and Stock Assessments",
-    "text": "16.4 Relevance to Research and Stock Assessments\nPacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses. Additionally, herring spawning biomass and recruitment can also be used as correlates for other species, stock assessments, and ecosystem models.\nHerring recruitment can be used to compare cohort production with climate, prey, or predator conditions. Spawning biomass can indicate persistent changes in regional spawning stock, while year-specific biomass does not distinguish fishing effects from natural mortality or movement.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
-    "href": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.5 Data Interpretation and Caveats",
-    "text": "16.5 Data Interpretation and Caveats\n\nHerring assessment results can change as model configurations and data are updated.\nEstimates for recent years may be revised as new data become available.\nVery recent estimates may be particularly uncertain due to limited data informing the latest cohorts.\nSpawning biomass and recruitment estimates are from Bayesian model posterior medians with 90% credible intervals.\nPosterior medians and credible intervals reflect uncertainty in the model and data, and should be interpreted with caution, especially for recent years.\nMinor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report (Fisheries and Oceans Canada 2024).",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
-    "href": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.6 Variable Definitions",
-    "text": "16.6 Variable Definitions\nherring_spawning_biomass and herring_recruitment are measured as thousands of tonnes and billions of fish, respectively.\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the estimate\nYear\n\n\nregion\nOne of five major stock-assessment regions\nRegion code\n\n\nlow\n5th percentile of the posterior\nThousands of tonnes or billions of fish\n\n\nmedian\nPosterior median estimate\nThousands of tonnes or billions of fish\n\n\nhigh\n95th percentile of the posterior\nThousands of tonnes or billions of fish",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#additional-data",
-    "href": "chapters/ecological-indicators/pacific-herring.html#additional-data",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.7 Additional Data",
-    "text": "16.7 Additional Data\nAs herring assessments are updated over time, spawning biomass and recruitment estimates can change. Therefore, pacea preserves the 2023 assessment separately:\n\n\nherring_spawning_biomass_2023 and herring_recruitment_2023 contain the 2023 assessment results.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
-    "href": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
-    "title": "\n16  Pacific Herring\n",
-    "section": "\n16.8 Get the Data",
-    "text": "16.8 Get the Data\n\nShow codelibrary(pacea)\n\nherring_spawning_biomass\nherring_recruitment",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/pacific-herring.html#references",
-    "href": "chapters/ecological-indicators/pacific-herring.html#references",
-    "title": "\n16  Pacific Herring\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Herring</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html",
-    "href": "chapters/ecological-indicators/harbour-seals.html",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "",
-    "text": "17.1 Introduction\nData Type: Tabular GAM abundance estimates\nTemporal Resolution: Annual-to-subannual\nSpatial Scope: Coastwide across British Columbia including seven harbour-seal regions\nDuration: 1965–2019\nSource: DFO Pacific Harbour Seal stock assessment, Science Advisory Report 2022/034\nVignettes: Population estimates\nPacific Harbour Seals (Phoca vitulina richardsi) are the most abundant pinniped species in the Northeast Pacific and occur in coastal and estuarine waters throughout British Columbia. Population trends are relevant to fish, shellfish, and ecosystem interactions. Abundance estimates are more difficult to derive than a fixed census because seals are counted while hauled out and adjust to environmental and survey conditions.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#introduction",
-    "href": "chapters/ecological-indicators/harbour-seals.html#introduction",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "",
-    "text": "17.1.1 Calculation and Interpretation\nPacific Harbour Seal abundance was estimated by using haul-out counts and aerial surveys in a Generalized Additive Models (GAMs) framework (Fisheries and Oceans Canada 2022). Estimates for regional abundance are corrected for survey coverage, survey timing relative to peak pupping, and the proportion of seals hauled out during surveys.\nThe GAM framework produces smooth trends and confidence intervals. Therefore a smooth estimate should not be interpreted as a direct annual count. In addition, recent regional estimates can become uncertain as data availability or survey coverage changes.\n\n17.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nCode\nApproximate location\n\n\n\nStrait of Georgia\nSOG\nMainland and Vancouver Island waters in the Strait of Georgia\n\n\nWest Coast of Vancouver Island\nWCVI\nPacific coast of Vancouver Island\n\n\nQueen Charlotte Strait\nQCS\nNorthern Vancouver Island and adjacent mainland\n\n\nDiscovery Passage\nDP\nDiscovery Passage and adjacent waters\n\n\nCentral Mainland Coast\nCMC\nCentral mainland coast\n\n\nNorthern Mainland Coast\nNMC\nNorthern mainland coast\n\n\nHaida Gwaii\nHG\nHaida Gwaii waters\n\n\nCoastwide\nCoastwide\nSum of region-based estimates\n\n\n\n\nFor more details see pacea help file in R:\n\n?harbour_seals",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#view-data",
-    "href": "chapters/ecological-indicators/harbour-seals.html#view-data",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.2 View Data",
-    "text": "17.2 View Data\n\nShow codeplot(harbour_seals)\n\n\n\n\n\n\nFigure 17.1: Estimated Pacific Harbour Seal abundance across British Columbia regions and coastwide.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#summary-and-trends",
-    "href": "chapters/ecological-indicators/harbour-seals.html#summary-and-trends",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.3 Summary and Trends",
-    "text": "17.3 Summary and Trends\nThe GAM estimates are recorded at a time step of approximately 250 days, rather than at an exact annual interval. The date field should therefore be used instead of converting the estimates to a strict yearly time series.\n\n\n\n\n\n\n\n\n\n\nRegion\nDate range\nEstimated 5-year mean abundance\n95% confidence interval\n\n\n\nSOG\n2014 - 2019\n38,852\n(33,895–44,552)\n\n\nWCVI\n2014 - 2019\n11,738\n(8,440–16,351)\n\n\nQCS\n2014 - 2019\n5,051\n(4,340–5,879)\n\n\nDP\n2014 - 2019\n3,864\n(1,363–10,952)\n\n\nCMC\n2014 - 2019\n4,688\n(3,188–6,908)\n\n\nNMC\n2014 - 2019\n11,286\n(8,054–15,831)\n\n\nHG\n2014 - 2019\n14,933\n(12,833–17,389)\n\n\nCoastwide\n2014 - 2019\n90,410\n(72,113–117,861)\n\n\n\n\n\nRegional estimates are not necessarily independent. Coastwide abundance is calculated from regional estimates, so adding the coastwide series to a regional dataset will duplicate the population estimate.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/ecological-indicators/harbour-seals.html#relevance-to-research-and-stock-assessments",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.4 Relevance to Research and Stock Assessments",
-    "text": "17.4 Relevance to Research and Stock Assessments\nHarbour Seal abundance is relevant to predator-prey dynamics, marine mammal management, and ecosystem models. Seal predation has the potential to influence juvenile fish, salmon, shellfish, and local fisheries, although diet composition and foraging distribution vary among regions and seasons (Fisheries and Oceans Canada 2022).\nThese estimates can support trend comparisons, stock-status summaries, or ecosystem indicators. They should not be treated as a census or as spatially precise abundance within each region. Regional boundaries and survey limitations remain important.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#data-interpretation-and-caveats",
-    "href": "chapters/ecological-indicators/harbour-seals.html#data-interpretation-and-caveats",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.5 Data Interpretation and Caveats",
-    "text": "17.5 Data Interpretation and Caveats\n\nThe GAM estimates are smoothed model outputs rather than direct annual population counts.\nThe time step is approximately 250 days, so the object is not a complete calendar-year series.\nRegional confidence intervals and survey coverage differ by area.\nCoastwide estimates are derived from regional estimates and should not be summed again.\nHaul-out proportions and survey timing affect the relationship between counted seals and total abundance.\nThe assessment is based on surveys from 2015–2019 and should be used within that data context.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#variable-definitions",
-    "href": "chapters/ecological-indicators/harbour-seals.html#variable-definitions",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.6 Variable Definitions",
-    "text": "17.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\ndate\nApproximate date of the GAM abundance estimate\nDate\n\n\nregion\nRegion or coastwide population\nRegion\n\n\nlow\nLower 95% confidence-limit estimate on the log scale after back-transform\nNumber of seals\n\n\nmean\nMean estimated abundance\nNumber of seals\n\n\nhigh\nUpper 95% confidence-limit estimate on the log scale after back-transform\nNumber of seals",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#additional-data",
-    "href": "chapters/ecological-indicators/harbour-seals.html#additional-data",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.7 Additional Data",
-    "text": "17.7 Additional Data\nThe pacea object harbour_seals_data_final_year identifies the final data year used to inform each region. It is useful for distinguishing the last GAM estimate date from the final source observation year.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#get-the-data",
-    "href": "chapters/ecological-indicators/harbour-seals.html#get-the-data",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "\n17.8 Get the Data",
-    "text": "17.8 Get the Data\n\nShow codelibrary(pacea)\n\nharbour_seals\nharbour_seals_data_final_year",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/harbour-seals.html#references",
-    "href": "chapters/ecological-indicators/harbour-seals.html#references",
-    "title": "\n17  Pacific Harbour Seals\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2022. Stock Assessment of Pacific Harbour Seals (Phoca vitulina richardsi) in Canada in 2019. 2022/034. Canadian Science Advisory Secretariat. https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "",
-    "text": "18.1 Introduction\nData Type: Tabular biomass anomalies for zooplankton taxa\nTemporal Resolution: Annual\nSpatial Scope: Central and northern deep waters of the Strait of Georgia\nDuration: 1996–2025\nSource: DFO State of the Pacific Ocean reports\nVignettes: Zooplankton anomalies in SOG\nZooplankton biomass anomalies describe changes in lower-trophic-level community conditions in the central and northern Strait of Georgia. These data help link regional oceanography and productivity to fish recruitment and ecosystem dynamics (Perry et al. 2021; Young et al. 2023).\nThe zooplankton_sog object in the pacea package extends estimates first calculated by Perry and collaborators through 2018. Kelly Young has subsequently updated the calculations through State of the Pacific Ocean reporting. The current object includes annual anomalies from 1996 through 2025.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "",
-    "text": "18.1.1 Spatial and sampling context\nZooplankton are sampled at approximately 20 standardized stations on monthly surveys, mainly from February through October. Historical sampling is sporadic before 2015, while more recent sampling has greater spatial and temporal coverage.\nThis dataset uses deep trawls from stations where bottom depth exceeds 50 m and vertical net hauls cover at least 70 m. Central and northern Strait of Georgia stations are averaged because they provide the most complete time series (Perry et al. 2021).\nThe dataset represents a regional Strait of Georgia anomaly index, not a province-wide zooplankton estimate and not a species-by-species census.\n\n18.1.2 Calculation of Zooplankton Biomass Anomalies\nFor each species group, seasonal variability is removed by calculating a regional, log-scale biomass anomaly. A multi-year seasonal cycle is calculated as the climatological baseline and monthly conditions are compared against that baseline. Annual anomalies are then averaged within each year (Perry et al. 2021).\nPerry et al. (2021) used 1996–2010 for the historical climatology. The current pacea data use a multi-year climatology extending to the most recent year and include additional processed historical samples. Therefore, numerical values may differ from older publications.\n\n18.1.3 Zooplankton Taxonomic Groups\nThe zooplankton_sog object contains multiple taxonomic groups, each representing a different component of the zooplankton community:\n\nShow codenames(zooplankton_sog %&gt;% select(-year, -number_samples, -volume_filtered))\n\n [1] \"total_biomass\"            \"amphipods_gammarid\"      \n [3] \"amphipods_hyperiid\"       \"benthic_larvae\"          \n [5] \"calanoid_copepods_large\"  \"calanoid_copepods_medium\"\n [7] \"calanoid_copepods_small\"  \"cephalopoda\"             \n [9] \"chaetognatha\"             \"cladocera\"               \n[11] \"ctenophora\"               \"euphausiids\"             \n[13] \"fish\"                     \"larvacea\"                \n[15] \"medusae\"                  \"mysids\"                  \n[17] \"natantia\"                 \"non_calanoid_copeopods\"  \n[19] \"ostracoda\"                \"other\"                   \n[21] \"pelagic_polychaeta\"       \"pteropods\"               \n[23] \"repantia\"                 \"scyphozoa\"               \n[25] \"siphonophorae\"           \n\n\nFor more details see pacea help file in R:\n\n?zooplankton_sog",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.2 View Data",
-    "text": "18.2 View Data\n\n18.2.1 Total biomass\nThe default plot shows total zooplankton biomass anomalies:\n\nShow codeplot(zooplankton_sog)\n\n\n\n\n\n\nFigure 18.1: Annual total zooplankton biomass anomaly in the central and northern Strait of Georgia.\n\n\n\n\n\n18.2.2 Individual species groups\nAnother taxonomic group can be selected with species_group:\n\nShow codeplot(zooplankton_sog, species_group = \"cladocera\")\n\n\n\n\n\n\nFigure 18.2: Annual cladoceran zooplankton biomass anomaly.\n\n\n\n\nThe axis label is selected automatically from zooplankton_sog_axis_names. A custom label can be supplied with the usual plotting ylab argument if needed.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.3 Summary and Trends",
-    "text": "18.3 Summary and Trends\nThe latest annual total-biomass anomaly is 0.169 \\(\\log_{10}(g\\ m^{-2})\\) in 2025, calculated from 54 samples and 4,916 m³ of filtered water.\nThe latest 10-year trend of total zooplankton anomalies is has increased at a rate of 0.013 \\(\\log_{10}(g\\ m^{-2})\\) per year.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.4 Relevance to Research and Stock Assessments",
-    "text": "18.4 Relevance to Research and Stock Assessments\nZooplankton biomass anomalies can indicate ecosystem-state changes that affect fish survival, growth, feeding conditions, and population dynamics. Perry et al. (2021) documented relationships between zooplankton variability and marine survival of Chinook and Coho salmon (Perry et al. 2021).\nPotential applications include:\n\nsalmon survival and recruitment models;\necosystem and trophic comparisons;\nmarine heatwave and ocean-climate response analyses;\nseasonal or annual State of the Pacific Ocean reporting; and\ncomparison of prey-community composition with predator or fisheries time series.\n\nAn annual total-biomass anomaly may hide shifts in composition. Group-level analyses are useful because euphausiids, copepods, larvaceans, jellyfish, and other taxa vary in their phenology and have different ecological roles and relationships to fish.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.5 Data Interpretation and Caveats",
-    "text": "18.5 Data Interpretation and Caveats\n\nAnomalies describe departures from a seasonal climatology, not absolute biomass concentrations.\nHistorical sample coverage is less complete than recent surveys.\nData from 2019 onward were not included in the original Perry et al. (2021) study.\nThe current climatology used to calculate anomalies includes the entire span of years available in the dataset and differs from the 1996–2010 historical baseline used in older figures.\nThe central and northern Strait of Georgia are averaged, with emphasis on deep stations below 50 m.\nAnnual values can be affected by sampling frequency, net efficiency, processing, taxonomic revision, and geographic coverage.\nThe number_samples and volume_filtered values provide coverage context but do not eliminate sampling uncertainty.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.6 Variable Definitions",
-    "text": "18.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the calculated annual anomaly\nYear\n\n\nnumber_samples\nNumber of samples used in annual calculations\nCount\n\n\nvolume_filtered\nTotal volume filtered across tows\nm³\n\n\ntotal_biomass\nTotal zooplankton biomass anomaly\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\nSpecies-group columns*\nAnnual anomaly for a taxonomic or functional group\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\n\n*the full list of the different taxonomic groups is listed above.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.7 Additional Data",
-    "text": "18.7 Additional Data\n\n\nzooplankton_sog_axis_names provides standard axis labels and identifies taxa included in the Perry et al. Supplementary Figure S1.\nAnnual snapshots such as zooplankton_sog_2024 and zooplankton_sog_2026 preserve the fixed version used in each State of the Pacific Ocean report.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "\n18.8 Get the Data",
-    "text": "18.8 Get the Data\n\nShow codelibrary(pacea)\n\nzooplankton_sog\nzooplankton_sog_axis_names",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#references",
-    "href": "chapters/ecological-indicators/zooplankton-sog.html#references",
-    "title": "\n18  Zooplankton in the Strait of Georgia\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.",
-    "crumbs": [
-      "Ecological Indicators",
-      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
-    "href": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
-    "title": "Data Synthesis, Tools and Summaries",
-    "section": "",
-    "text": "This section contains various tools and summaries for synthesizing and visualizing data in pacea.\n\n\nTools\nDescription\n\n\n\nSpatial areas\nDefines the spatial areas used for data synthesis and visualization in pacea\n\n\n\nHeatmaps\nProvides tools for creating heatmaps to visualize data in pacea",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html",
-    "title": "\n19  Spatial Areas\n",
-    "section": "",
-    "text": "19.1 Introduction\nData Type: Spatial objects: polygon, multipolygon, and spatial-grid helper objects\nTemporal Resolution: NA\nSpatial Scope: British Columbia, Pacific Marine Fisheries Commission management areas, BCCM/HOTSSea grids, and user-defined regions\nDuration: NA\nSource: pacea spatial-area objects and simple-features resources\nVignettes: Spatial areas; OISST; BCCM\nThe pacea package includes spatial-area objects for fisheries management, model domains, continental-shelf zones, and plotting context. These objects are sf polygon or multipolygon data frames and have the additional class pacea_area, which enables a customised plot.pacea_area() plotting method.\nSpatial areas are useful for:\nMost objects can be used directly with sf functions because they remain standard simple-features objects. Their pacea_area class adds naming and plotting behaviour but does not prevent ordinary spatial operations.\nFor object and function details, see pacea help files in R:\n?pmfc_major\n?pmfc_minor\n?bc_eez\n?bccm_eez_poly\n?create_pacea_area\n?restrict_to_area",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
-    "title": "\n19  Spatial Areas\n",
-    "section": "",
-    "text": "restricting gridded model or satellite data to a biologically relevant or management region;\ncalculating area-level summaries and ecosystem indices;\nmasking survey, OISST, BCCM, or HOTSSea fields;\ndefining repeatable boundaries for stock assessments; and\ncreating a custom study area for an analysis or map.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.2 Pacific Marine Fisheries Commission Areas",
-    "text": "19.2 Pacific Marine Fisheries Commission Areas\n\n19.2.1 Major areas\nPacific Marine Fisheries Commission (PMFC) major areas in British Columbia waters are available as a combined pmfc_major object and as individual objects. Each area has a stock-assessment label and an alternate numbered name (Fisheries and Oceans Canada 2011).\n\n\n\n\n\n\n\n\n\nPID\nLabel\nName\nPMFC management area name\nAlternate pacea ID name\n\n\n\n1\n4B\nStrait of Georgia\npmfc_major_4b\npmfc_major_1\n\n\n3\n3C\nSW Vancouver Island\npmfc_major_3c\npmfc_major_3\n\n\n4\n3D\nNW Vancouver Island\npmfc_major_3d\npmfc_major_4\n\n\n5\n5A\nS Queen Charlotte Sound\npmfc_major_5a\npmfc_major_5\n\n\n6\n5B\nN Queen Charlotte Sound\npmfc_major_5b\npmfc_major_6\n\n\n7\n5C\nS Hecate Strait\npmfc_major_5c\npmfc_major_7\n\n\n8\n5D\nN Hecate Strait\npmfc_major_5d\npmfc_major_8\n\n\n9\n5E\nW Queen Charlotte Islands\npmfc_major_5e\npmfc_major_9\n\n\n\n\nShow codeplot(pmfc_major,\n     main = \"PMFC major areas\"\n)\n\n\n\nPMFC major areas\n\n\n\nIndividual areas can also be plotted directly using their respective pacea ID names. For example, pmfc_major_4b can be plotted to show the Strait of Georgia area.\n\nShow codeplot(pmfc_major_4b)\n\n\n\n19.2.2 Minor areas\nThirty PMFC minor areas are provided and can be viewed as pmfc_minor, plus individual objects named pmfc_minor_1, pmfc_minor_2, and similarly through the available area numbers. The combined object contains the label used by plots and descriptive area names.\n\nShow codeplot(pmfc_minor,\n     main = \"PMFC minor areas\"\n)\n\n\n\nPMFC minor areas\n\n\n\nMinor areas are useful for fisheries analyses that require more detailed management boundaries than the major areas. However, some minor areas cover smaller coastal areas where data resolution may be coarse - analysts should consider the spatial scale of available data when using these boundaries.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.3 Model-Domain and Geographic Areas",
-    "text": "19.3 Model-Domain and Geographic Areas\nSeveral spatial objects within pacea provide reference or model-domain boundaries:\n\n\n\n\n\n\nObject\nDetails\n\n\n\nbc_eez\nBritish Columbia Exclusive Economic Zone\n\n\nbc_coast\nBritish Columbia coastline\n\n\nbccm_eez_poly\nPolygon coverage for BCCM of the Canadian EEZ with a 10km buffer\n\n\nbccm_hotssea_poly\nCombined full BCCM and HOTSSea model domains\n\n\nhotssea_poly\nHOTSSea model domain\n\n\ninshore_poly\nInshore or continental-shelf portion of bccm_eez_poly following the isobath_200m line\n\n\noffshore_poly\nOffshore or deep-seafloor portion of bccm_eez_poly following the isobath_200m line\n\n\nisobath_200m\nApproximate 200 m isobath used for inshore/offshore summaries\n\n\ngrid26\nBCCM hybrid 2 km inshore and 6 km offshore spatial grid\n\n\ngrid26_depth\nBCCM grid with depth information\n\n\n\npfma_area_126_temp*\nTemporary PFMA Area 126 object for testing\n\n\n\nsasquatch*\nDeliberate test polygon used in spatial examples\n\n\n\nThe temporary pfma_area_126_temp and sasquatch areas are not fisheries-management boundaries for operational reporting. They are useful for testing spatial masking and for examples that demonstrate point-versus-polygon grid behaviour.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.4 Restricting Spatial Data",
-    "text": "19.4 Restricting Spatial Data\nThere are two main approaches to using an area:\n\npass area directly to a plotting or analysis function and restrict the result temporarily; or\nuse restrict_to_area() to create a new sf object containing the restricted data.\n\n\n19.4.1 Restricting a plot\nSpatial pacea data (i.e. OISST, BCCM, HOTSSea) can be restricted to a specific area by passing the area argument to the plotting function. The area_outline argument is used to control whether the outline of the restricted area is shown, while the restrict_plot argument controls whether the plot extent is limited to the bounds of the restricted area.\n\nShow codeplot(oisst_month,\n     months = 4:6,\n     years = 2015,\n     area = sasquatch,\n     area_outline = sasquatch,\n     restrict_plot = TRUE,\n)\n\n\n\nOISST plot restricted to the sasquatch area\n\n\n\n\n19.4.2 Creating a restricted object\nrestrict_to_area() applies the same spatial selection outside the plotting method. The restricted object retains the original sf class and time columns. It can then be passed to normal plotting, anomaly calculation, or annual-index functions in pacea.\n\nShow codeoisst_sasquatch &lt;- restrict_to_area(\n     data = oisst_month,\n     area = sasquatch\n)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.5 Area Statistics and Regional Summaries",
-    "text": "19.5 Area Statistics and Regional Summaries\nSpatial areas can be combined with summary functions such as area_mean(). For BCCM data, area_mean() accepts a single spatial layer and can report the mean, median, standard deviation, and sample size across all cells and by inshore/offshore designation. This function is a precursor to the calculate_anomalies() and create_index() workflow for spatially aggregated indices.\n\nShow codepdata &lt;- bccm_surface_temperature_full()\nsingle_month &lt;- pdata[, 1]\n\narea_mean(single_month)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.6 Creating a Custom Area",
-    "text": "19.6 Creating a Custom Area\ncreate_pacea_area() converts a matrix or a tibble of longitude and latitude coordinates into a WGS 84 sf polygon with the pacea_area class. If the first and last coordinates differ, create_pacea_area() closes the polygon by repeating the first coordinate.\n\nShow codemy_area_matrix &lt;- matrix(\n     c(\n          -130, -132, -130, -128,\n          48, 50, 52, 50\n     ),\n     ncol = 2\n)\n\nmy_area_1 &lt;- create_pacea_area(my_area_matrix)\nplot(my_area_1,\n     main = \"My custom area\"\n)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.7 Relevance to Research and Stock Assessments",
-    "text": "19.7 Relevance to Research and Stock Assessments\nSpatial areas and functionality presented here allow environmental and ecological data to be aligned with specific management or ecological regions. Summarising spatially gridded data can facilitate comparisons, aggregation, and interpretation within these defined areas. Furthermore, it enables the integration of multiple data sources and the derivation of indices that can be incorporated into stock assessments.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.8 Data Interpretation and Caveats",
-    "text": "19.8 Data Interpretation and Caveats\n\nPoint-based and polygon-based spatial data use different inclusion rules when retricting to an area.\nCoastal and boundary-adjacent grid cells may appear differently in plots and summaries.\nDifferent spatial products use different resolutions and projections.\nSpatial summaries are not area-weighted unless the workflow explicitly accounts for cell (or ocean surface) area.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
-    "title": "\n19  Spatial Areas\n",
-    "section": "\n19.9 Get the Data, Use the Tools",
-    "text": "19.9 Get the Data, Use the Tools\n\nShow codelibrary(pacea)\n\n# --- spatial area objects\npmfc_major\npmfc_minor\n\n# --- functions\n# mask gridded data to specific area\nrestrict_to_area()\n\n# create a custom spatial area as a pacea_area object\ncreate_pacea_area()\n\n# calculate area mean for a spatial layer\narea_mean()",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
-    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
-    "title": "\n19  Spatial Areas\n",
-    "section": "References",
-    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2011. Pacific Marine Fisheries Commission Major Area Definitions and Groundfish Stock Assessment Context. Fisheries; Oceans Canada. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344239.pdf.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Spatial Areas</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "",
-    "text": "20.1 Introduction\nData Type: Customisable ecosystem-synthesis tools\nTemporal Resolution: User defined\nSpatial Scope: User defined\nDuration: User defined\nSource: pacea ecosystem-summary heatmap functions and vignette\nVignettes: Ecosystem summary heatmaps\nThe ecosystem summary heatmap tool in pacea combines various types of ecosystem information into a common annual, dimensionless format. They are intended for exploratory synthesis and for communicating relationships between climate, oceanographic, lower-trophic, fish, and mammal indicators.\nThe workflow has two stages:\nStandardising each series before plotting allows users to inspect relative patterns across multiple indicators that may differ in scale by orders of magnitude. The tools are exploratory and do not replace a statistical ecosystem model or causal analysis. Expert knowledge should determine whether an indicator is relevant to a stock or species of interest, whether an influence is expected in the same year or the following year (i.e. lag effect, or ‘pre-conditioning’), and whether a lower or higher value should be considered favourable. While\nFor function details, see pacea help files in R:\n?create_index\n?plot_indices",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "",
-    "text": "create_index() converts a supported pacea object into one annual standardised value for each year for the time series.\n\nplot_indices() combines several of those standardised indices into a single heatmap-style figure.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.2 Creating Annual Indices with Tabular Data",
-    "text": "20.2 Creating Annual Indices with Tabular Data\ncreate_index() is a generic function. It dispatches to a method based on the class of the supplied pacea object. The returned object is a tibble of class pacea_standardised_index with:\n\n\nindex: the internal index name;\n\nyear: the year represented by the index;\n\nvalue: the standardised annual value; and\n\nindex_label: a label used in plots.\n\nBy default, the annual values are standardised by subtracting the mean and dividing by the standard deviation across the selected time series. The result is a dimensionless index with a mean of zero and a standard deviation of one (i.e. z-scores). Negative values are below the mean and positive values are above the mean.\nThe function currently supports object classes from pacea for population, recruitment, buoy, zooplankton, and climate or oceanographic objects, including OISST anomalies. Available calculations depend on the object class. For a particular input, check the corresponding method with class(object) and ?create_index.&lt;class&gt;.\n\n20.2.1 Population and zooplankton examples\nA few examples show how the same workflow applies to different ecological population data in pacea:\n\nShow codehake_recruitment_index &lt;- create_index(\n  hake_recruitment,\n  index_name = \"hake_recruitment\",\n  index_label = \"Pacific Hake age-0 recruitment\"\n)\n\nherring_recruitment_sog_index &lt;- create_index(\n  herring_recruitment,\n  herring_region = \"SOG\",\n  index_name = \"herring_recruitment_sog\",\n  index_label = \"Pacific Herring age-2 recruitment in SOG\"\n)\n\nzooplankton_sog_index &lt;- create_index(\n  zooplankton_sog,\n  zooplankton_species_group = \"total_biomass\",\n  index_name = \"zooplankton_total_biomass\",\n  index_label = \"Total zooplankton biomass in SOG\"\n)\n\n\n\n20.2.2 Buoy sea-surface temperature\nFor buoy_sst, create_index() filters one station, calculates monthly anomalies with respect to a climatology, averages the requested months, and standardises the resulting annual series:\n\nShow codehalibut_april_index &lt;- create_index(\n  buoy_sst,\n  months = 4,\n  stn_id = \"Halibut Bank\",\n  index_name = \"halibut_april_sst\",\n  index_label = \"Halibut Bank SST in April\"\n)\n\n\nThe default climatology uses a minimum of 15 daily SST values per month and rejects months with a long run of missing observations. These options can be relaxed or tightened, but the default data-quality criteria are generally recommended:\n\nShow codecreate_index(\n  buoy_sst,\n  months = 5:6,\n  stn_id = \"C46205\",\n  min_days_per_month = 6,\n  max_consecutive_missing_days = 24\n)\n\n\nThe stn_id argument accepts either a station identifier such as C46146 or a common name such as Halibut Bank. Winter averages can wrap through January:\n\nShow codecreate_index(\n  buoy_sst,\n  months = c(11, 12, 1, 2, 3),\n  stn_id = \"Halibut Bank\",\n  index_label = \"Halibut Bank SST, Nov-Mar\"\n)\n\n\nFor consecutive months, the result is assigned to the year containing those months. For December-to-March averages, the year is assigned to the year of January.\n\n20.2.3 Climate and oceanographic indices\nAll tabular indices with class pacea_index can be passed to create_index(). For example, a three-month ONI index can be made from November through January:\n\nShow codeoni_nov_jan_index &lt;- create_index(\n  oni,\n  months = c(11, 12, 1),\n  index_name = \"oni_nov_jan\",\n  index_label = \"ONI, November-January\"\n)\n\npdo_april_september_index &lt;- create_index(\n  pdo,\n  months = 4:9,\n  index_name = \"pdo_apr_sep\",\n  index_label = \"PDO, April-September\"\n)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.3 Creating Annual Indices with Spatial Data",
-    "text": "20.3 Creating Annual Indices with Spatial Data\n\n20.3.1 OISST\nOISST indices represent the mean anomaly over a selected set of months and, when requested, a specific polygon or spatial area. It is useful to inspect the spatial anomaly maps before creating an index.\nIn the following example, calculate the monthly anomalies for OISST across the entire spatial domain, keeping the spatial structure intact. Then create an index across the three months:\n\nShow codeoisst_anomalies &lt;- calculate_anomalies(oisst_month)\n\noisst_eez_apr_jun_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4:6,\n  index_name = \"oisst_apr_to_jun_over_eez\",\n  index_label = \"OISST, April-June over EEZ\"\n)\n\n\nTo create an area-specific index, pass the pre-calculated anomalies into create_index() along with the defined area. Or pass the original data (oisst_month) and area directly into create_index():\n\nShow codeoisst_area_126_apr_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n# Direct approach using oisst_month\noisst_area_126_direct_index &lt;- create_index(\n  oisst_month,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n\nThe direct approach calculates the required anomalies internally. The two-stage approach is often preferable for a spatial analysis because the anomaly maps can be checked before aggregation.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.4 Combining Indices and Plotting",
-    "text": "20.4 Combining Indices and Plotting\nplot_indices() combines any number of objects created by create_index() into a rectangular heatmap. Arguments accept names corresponding to the supplied objects, not the raw data objects.\n\nShow codeplot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  herring_recruitment_sog_index,\n  hake_recruitment_index,\n  years = 1996:2026,\n  gap_after = c(\n    \"halibut_april_index\",\n    \"zooplankton_sog_index\"\n  )\n)\n\n\n\n\n\n\n\nThe first argument becomes the top row and each subsequent argument is placed underneath in the order supplied.\nEach tile shows the standardised anomaly numerically and uses a diverging colour scale. Red indicates above-average conditions and blue indicates below-average conditions unless flip is used.\nKey arguments include for the plot_indices() function:\n\n\nvalue: the plotted value for each tile, either standardised or original depending on the function\n\nyears: restrict the year columns shown;\n\ngap_after: add a small space after selected rows to separate indicator groupings;\n\ngap_size: control the size of those gaps;\n\nheatmap_colours: change the colour palette;\n\nscale_limits: set fixed upper and lower colour limits;\n\nangle_year_labels: rotate crowded year labels;\n\nflip: reverse the colour interpretation for an index;\n\nshift: align an index with a later or earlier response year;\n\nshift_years: choose the number of years to shift; and\n\nreturn_results: return the plotting data alongside the ggplot object.\n\nSee help file for full details on all available arguments.\n\n20.4.1 Plotting climate indices using pacea_index objects\nWhile the plot_indices() function standardises every row and combines multiple variables, there is also the plot.pacea_index() function for visualising a single climate or oceanographic index with a monthly temporal resolution. When the heatmap_style argument is set to TRUE, the function produces a month-by-year heatmap.\n\nShow codeplot(oni,\n  heatmap_style = TRUE,\n  years = 1980:2026,\n  neutral_oni_one_colour = TRUE\n)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.5 Working with Plot Results",
-    "text": "20.5 Working with Plot Results\nWhen the argument return_results = TRUE is supplied to plot_indices(), it returns both the ggplot object and the table used to create it. This is useful for inspecting colours, shifts, flips, and missing values:\n\nShow codesummary_result &lt;- plot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  years = 1996:2026,\n  return_results = TRUE\n)\n\nsummary_result$plot\nsummary_result$results",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.6 Relevance to Research and Stock Assessments",
-    "text": "20.6 Relevance to Research and Stock Assessments\nEcosystem summary heatmaps can:\n\nidentify patterns shared by recruitment and environmental indicators;\ncompare conditions among stock-specific spatial areas;\nshow whether a response follows a one-year or shorter lag;\ncommunicate several indicators in one stock-assessment figure;\nsupport exploratory hypothesis formation; and\ndocument which indicators were considered before formal statistical modelling.\n\n\n20.6.1 Limitations and Caveats\nHeatmap correlations should not be interpreted as causal relationships. Missing years, standardisation windows, spatial masks, lag hypotheses, and sign orientations can all change the displayed pattern.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.7 Additional Data",
-    "text": "20.7 Additional Data\nThe functions can combine data across the population, climate, oceanographic, buoy, zooplankton, and OISST objects distributed by pacea. BCCM and HOTSSea products are not yet fully integrated into the ecosystem-summary index workflow.",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "\n20.8 Use the Tools",
-    "text": "20.8 Use the Tools\n\nShow codelibrary(pacea)\n\n# create a standardised index\ncreate_index()\n\n# plot the selected indices as a heatmap\nplot_indices()\n\n# calculate anomalies for the selected index\ncalculate_anomalies()\n\n# plot a monthly climate or oceanographic index as a heatmap\nplot.pacea_index(..., heatmap_style = TRUE)",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#references",
-    "href": "chapters/synthesis-tools-summaries/heatmaps.html#references",
-    "title": "\n20  Ecosystem Summary Heatmaps\n",
-    "section": "References",
-    "text": "References",
-    "crumbs": [
-      "Data Synthesis, Tools and Summaries",
-      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/vignettes-list.html",
-    "href": "chapters/vignettes-list.html",
-    "title": "Vignettes",
-    "section": "",
-    "text": "This section contains a list of vignettes available in the pacea package.\n\nSpatial & Oceanographic Models\nGridded physical, biogeochemical, and satellite ocean models (sf spatial objects).\n\n\nVignette\nDescription\n\n\n\nOISST\nOISST data and calculations and associated plotting functions.\n\n\nBCCM\nBCCM model results restricted to Canada’s Exclusive Economic Zone, calculations, and associated plotting functions.\n\n\nBCCM full\nBCCM model results over the full model domain, calculations, and associated plotting functions.\n\n\nHOTSSea\nHOTSSea model results and associated plotting functions.\n\n\nEnvironmental & Oceanographic Time Series\nPoint-location, river discharge, and broad-scale climate indices.\n\n\nVignette\nDescription\n\n\n\nClimate indices\nClimatic and oceanographic indices and associated plotting functions.\n\n\nBuoys\nCalculated daily mean sea surface temperatures and associated plotting functions.\n\n\nBuoy anomalies\nCalculating and plotting anomalies of the buoy sea surface temperatures in various ways. (NEW October 2026)\n\n\n\nFraser discharge\nFraser River discharge monthly means and peaks, and associated plotting functions.\n\n\nBiological & Population Data\nSpecies-specific abundance, biomass, and zooplankton estimates.\n\n\nVignette\nDescription\n\n\n\nPopulations\nEstimates of animal populations and associated plotting functions.\n\n\nZooplankton\nZooplankton anomalies for the Strait of Georgia, calculations, and associated plotting functions.\n\n\nSynthesis, Visualization & Spatial Tools\nCross-dataset summaries and spatial extraction utilities.\n\n\nVignette\nDescription\n\n\n\nEcosystem summary heatmaps\nProduce customisable ecosystem summary figures in a heatmap style, tailored to your species and area of interest. (NEW in October 2026)\n\n\n\nSpatial areas\nDetails of spatial areas in pacea and how to easily extract and plot values (such as from OISST and BCCM outputs) restricted to an area, list of predefined areas (lots of fisheries management areas coming soon), and how to create your own area. (NEW in October 2026)",
-    "crumbs": [
-      "Vignettes"
-    ]
-  },
-  {
-    "objectID": "chapters/references.html",
-    "href": "chapters/references.html",
-    "title": "References",
-    "section": "",
-    "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nFisheries and Oceans Canada. 2011. Pacific Marine Fisheries Commission Major Area Definitions and Groundfish Stock Assessment Context. Fisheries; Oceans Canada. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344239.pdf.\n\n\nFisheries and Oceans Canada. 2022. Stock Assessment of Pacific Harbour Seals (Phoca vitulina richardsi) in Canada in 2019. 2022/034. Canadian Science Advisory Secretariat. https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html.\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nNational Oceanic and Atmospheric Administration. 2026. Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. https://www.ncei.noaa.gov/products/optimum-interpolation-sst.\n\n\nOldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025. “HOTSSea v1: A NEMO-Based Physical Hindcast of the Salish Sea (1980–2018) Supporting Ecosystem Model Development.” Geoscientific Model Development 18: 211–37. https://doi.org/10.5194/gmd-18-211-2025.\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
-    "crumbs": [
-      "References"
-    ]
-  },
-  {
     "objectID": "chapters/physical-drivers/fraser-discharge.html",
     "href": "chapters/physical-drivers/fraser-discharge.html",
     "title": "\n15  Fraser River Discharge\n",
@@ -2254,6 +1543,717 @@
     "crumbs": [
       "Physical Drivers",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Fraser River Discharge</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/0ecological-indicators.html",
+    "href": "chapters/ecological-indicators/0ecological-indicators.html",
+    "title": "Ecological Indicators",
+    "section": "",
+    "text": "This section contains biological and population time series data.\n\n\nObject\nData type\nDescription\n\n\n\nPacific hake\nTabular\nPacific hake population\n\n\nPacific herring\nTabular\nPacific herring population\n\n\nHarbour seals\nTabular\nHarbour seals population\n\n\nZooplankton SOG\nTabular\nZooplankton population in the Strait of Georgia",
+    "crumbs": [
+      "Ecological Indicators"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html",
+    "href": "chapters/ecological-indicators/pacific-hake.html",
+    "title": "\n16  Pacific Hake\n",
+    "section": "",
+    "text": "16.1 Introduction\nData Type: Tabular coastwide stock assessment estimates\nTemporal Resolution: Annual\nSpatial Scope: Northeast Pacific, California to British Columbia; coastwide migratory stock\nDuration: 1966–2025\nSource: 2025 Pacific Hake assessment\nVignettes: Population estimates\nPacific Hake (Merluccius productus) are a large, highly migratory groundfish distributed along the west coast of North America. It is managed through the Joint U.S.-Canada Pacific Hake/Whiting Agreement, and assessed as a single coastwide population extending from California to British Columbia (Johnson et al. 2025).\nPacific Hake are important in Northeast Pacific ecosystem dynamics because of their abundance and their role as both predator and prey. Seasonal migration and variable recruitment can produce large interannual changes in biomass and in the proportion of the stock occurring in Canadian waters.\nIn pacea, annual estimates are derived from a Bayesian statistical catch-at-age model fit to commercial catch-at-age data, acoustic survey biomass, an age-1 survey index, and survey and fishery age composition. The stock estimates represent uncertainty in the assessment model and are reported as posterior medians with 95% credible intervals.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#introduction",
+    "href": "chapters/ecological-indicators/pacific-hake.html#introduction",
+    "title": "\n16  Pacific Hake\n",
+    "section": "",
+    "text": "16.1.1 Data objects\n\n\nhake_biomass describes female spawning biomass at the start of each year.\n\nhake_total_biomass_age_1 describes age-1 total biomass for each year.\n\nhake_total_biomass_at_age describes total biomass at each age for each year.\n\nhake_recruitment describes age-0 recruitment for each year.\n\nhake_recruitment_deviations describes deviations from the expected age-0 recruitment for each year.\n\nhake_recruitment_over_2010 describes recruitment relative to the 2010 recruitment for each year.\n\nhake_recruitment_over_R0 describes recruitment relative to the unfished equilibrium recruitment for each year.\n\nFor more details see pacea help files in R:\n\n?hake_biomass\n?hake_total_biomass_age_1\n?hake_recruitment\n?hake_recruitment_deviations\n?hake_recruitment_over_2010\n?hake_recruitment_over_R0",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#view-data",
+    "href": "chapters/ecological-indicators/pacific-hake.html#view-data",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.2 View Data",
+    "text": "16.2 View Data\n\n16.2.1 Spawning biomass\n\nShow codeplot(hake_biomass)\n\n\n\n\n\n\nFigure 16.1: Pacific Hake coastwide female spawning biomass from the most recent stock assessment.\n\n\n\n\nThe dots are annual posterior medians and the shaded region shows 95% credible intervals. The assessment estimates biomass at the start of the year.\n\n16.2.2 Age-1 total biomass\n\nShow codeplot(hake_total_biomass_age_1)\n\n\n\n\n\n\nFigure 16.2: Pacific Hake total age-1 biomass.\n\n\n\n\nhake_total_biomass_age_1 includes both age-1 female and male biomass. Age-1 biomass has been shown to influence recruitment dynamics through cannibalism (Johnson et al. 2025).\n\n16.2.3 Recruitment\n\nShow codeplot(hake_recruitment)\n\n\n\n\n\n\nFigure 16.3: Pacific Hake coastwide age-0 recruitment from the most recent stock assessment.\n\n\n\n\n\nShow codeplot(hake_recruitment_deviations)\n\n\n\n\n\n\nFigure 16.4: Pacific Hake coastwide age-0 recruitment deviations from the most recent stock assessment.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
+    "href": "chapters/ecological-indicators/pacific-hake.html#summary-and-trends",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.3 Summary and Trends",
+    "text": "16.3 Summary and Trends\n\n\n\n\n\n\n\nMetric\nValue\nDescription\n\n\n\n2022 biomass\n0.918 million tonnes\nFemale spawning biomass\n\n\nRecent (2013-2022) biomass trend\ndecreasing\nLatest 10-year linear trend in female spawning biomass posterior medians\n\n\n2022 recruitment\n0.131 billion fish\nAge-0 recruitment\n\n\nRecent (2013-2022) recruitment trend\ndecreasing\nLatest 10-year linear trend in hake recruitment posterior medians\n\n\n\nThese trends describe posterior medians and do not account for uncertainty in every year. A flat or declining fitted trend should not be interpreted as a certainty of change.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/ecological-indicators/pacific-hake.html#relevance-to-research-and-stock-assessments",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.4 Relevance to Research and Stock Assessments",
+    "text": "16.4 Relevance to Research and Stock Assessments\nPacific Hake biomass and recruitment can inform coastwide management, stock status, annual harvest advice, predator-prey relationships, and ecosystem models. Hake recruitment is used to investigate ocean conditions and the drivers of strong and weak year classes (Vestfals et al. 2023), but could also be used as correlates with other species recruitment and abundance patterns, and potentially even ecosystem models.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
+    "href": "chapters/ecological-indicators/pacific-hake.html#data-interpretation-and-caveats",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.5 Data Interpretation and Caveats",
+    "text": "16.5 Data Interpretation and Caveats\n\nHake biomass and recruitment estimates represent the full migratory stock from the U.S. and Canadian waters.\nBiomass and recruitment values are posterior median estimates with 95% credible intervals.\nRecruitment deviations are used to assess the relative strength of individual year classes and should be interpreted in the context of the full stock assessment model.\nRecruitment estimates are influenced by both the stock assessment model and the available data, and should be interpreted with caution, especially for recent years.\nHake survey data have very few observations of age 0 and age 1 fish, making recent recruitment estimates highly uncertain.\nThus, recruitment estimates for the most recent years (~3 years) are highly uncertain because few or no observations inform these cohorts.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
+    "href": "chapters/ecological-indicators/pacific-hake.html#variable-definitions",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.6 Variable Definitions",
+    "text": "16.6 Variable Definitions\n*hake_total_biomass_at_age and hake_total_biomass_age_1 have no credible interval values included\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nStart year or assessment year\nYear\n\n\nlow\n2.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\nmedian\nPosterior median estimate\nMillions or thousands of tonnes of fish\n\n\nhigh\n97.5th percentile of the posterior\nMillions or thousands of tonnes of fish\n\n\n\n\n16.6.1 Units\n\n\n\n\n\n\nObject\nUnits\n\n\n\nhake_biomass\nMillions of tonnes of fish\n\n\nhake_total_biomass_age_1\nThousands of tonnes of fish\n\n\nhake_total_biomass_at_age\nThousands of tonnes of fish\n\n\nhake_recruitment\nBillions of fish\n\n\nhake_recruitment_deviations\nLog-scale recruitment deviation (unitless)\n\n\nhake_recruitment_over_2010\nRecruitment relative to the 2010 recruitment (unitless)\n\n\nhake_recruitment_over_R0\nRecruitment relative to the unfished equilibrium recruitment (unitless)",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#additional-data",
+    "href": "chapters/ecological-indicators/pacific-hake.html#additional-data",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.7 Additional Data",
+    "text": "16.7 Additional Data\nEstimates from the hake stock assessment model change from year to year as new data are incorporated and the model is updated. Estimates from the most recent assesment are included without a year appended to the object name (e.g. hake_recruitment, hake_biomass), whereas estimates from a specific stock assessment can be identified by appending the assessment year to the object name (e.g. hake_recruitment_2023, hake_biomass_2023). Below is a list of available estimates from recent stock assessments.\n\n\nhake_biomass_2023, hake_biomass_2024, hake_biomass_2025\n\n\nhake_total_biomass_age_1_2023, hake_total_biomass_age_1_2024, hake_total_biomass_age_1_2025\n\nhake_total_biomass_at_age_2025\n\nhake_recruitment_2023, hake_recruitment_2024, hake_recruitment_2025\n\n\nhake_recruitment_deviations_2024, hake_recruitment_deviations_2025\n\n\nhake_recruitment_over_2010_2023, hake_recruitment_over_2010_2024, hake_recruitment_over_2010_2025\n\n\nhake_recruitment_over_R0_2023, hake_recruitment_over_R0_2024, hake_recruitment_over_R0_2025\n\n\nFor more information on using estimates from specific stock assessment years, refer to the hake_recruitment help file.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
+    "href": "chapters/ecological-indicators/pacific-hake.html#get-the-data",
+    "title": "\n16  Pacific Hake\n",
+    "section": "\n16.8 Get the Data",
+    "text": "16.8 Get the Data\n\nShow codelibrary(pacea)\n\nhake_biomass\nhake_recruitment\nhake_recruitment_deviations\nhake_total_biomass_age_1",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-hake.html#references",
+    "href": "chapters/ecological-indicators/pacific-hake.html#references",
+    "title": "\n16  Pacific Hake\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Pacific Hake</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html",
+    "href": "chapters/ecological-indicators/pacific-herring.html",
+    "title": "\n17  Pacific Herring\n",
+    "section": "",
+    "text": "17.1 Introduction\nData Type: Tabular regional spawning-biomass and recruitment estimates\nTemporal Resolution: Annual\nSpatial Scope: Five major British Columbia stock-assessment regions\nDuration: Biomass 1951–2023; recruitment 1953–2023\nSource: DFO 2024 Pacific Herring stock-status update\nVignettes: Population estimates\nPacific Herring (Clupea pallasii) is a small pelagic forage fish that supports important ecological interactions and commercial, recreational, and Indigenous fisheries. In British Columbia, herring abundance is assessed within five major stock-assessment regions: Haida Gwaii (HG), Prince Rupert District (PRD), Central Coast (CC), Strait of Georgia (SOG), and West Coast of Vancouver Island (WCVI) (Fisheries and Oceans Canada 2024).\nThe assessment results are generated with a Bayesian statistical catch-age model. pacea stores spawning-biomass estimates and age-2 recruitment estimates from the latest assessment, together with fixed assessment-year versions for reproducible analyses.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#introduction",
+    "href": "chapters/ecological-indicators/pacific-herring.html#introduction",
+    "title": "\n17  Pacific Herring\n",
+    "section": "",
+    "text": "17.1.1 Data objects\n\n\nherring_spawning_biomass contains male and female spawning biomass in thousands of tonnes.\n\nherring_recruitment contains age-2 recruitment estimates in billions of fish.\n\nThe latest assessment projection for 2024 assumes zero catch and is not included in pacea. The values retained here cover the latest status estimates through 2023.\n\n17.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nAbbreviation\nGeneral area\n\n\n\nHaida Gwaii\nHG\nNorth-coast and Haida Gwaii waters\n\n\nPrince Rupert District\nPRD\nPrince Rupert and surrounding northern coast\n\n\nCentral Coast\nCC\nCentral British Columbia coast\n\n\nStrait of Georgia\nSOG\nStrait of Georgia assessment area\n\n\nWest Coast of Vancouver Island\nWCVI\nWest coast of Vancouver Island\n\n\n\nEach region is assessed separately. Temporal correlations, shared environmental forcing, and fish movement do not make the five estimates independent observations.\nFor more details see pacea help files in R:\n\n?herring_spawning_biomass\n?herring_recruitment",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#view-data",
+    "href": "chapters/ecological-indicators/pacific-herring.html#view-data",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.2 View Data",
+    "text": "17.2 View Data\n\n17.2.1 Spawning biomass by region\n\nShow codeplot(herring_spawning_biomass)\n\n\n\n\n\n\nFigure 17.1: Pacific Herring spawning biomass for five major British Columbia stock-assessment regions.\n\n\n\n\nThe default plot shows all five regions, with posterior medians and 90% credible intervals. One region can be selected directly:\n\nShow codeplot(herring_spawning_biomass, region = \"HG\")\n\n\n\n\n\n\nFigure 17.2: Pacific Herring spawning biomass in Haida Gwaii.\n\n\n\n\nThe short region acronym or the full region name can be selected through the plotting arguments. The regional series share a herring assessment framework but should not be combined as independent observations of a coastwide population.\n\n17.2.2 Recruitment\nHerring recruitment is estimated for age-2 fish and is measured in billions of fish:\n\nShow codeplot(herring_recruitment)\n\n\n\n\n\n\nFigure 17.3: Pacific Herring age-2 recruitment for five major British Columbia stock-assessment regions.\n\n\n\n\nRecruitment for one region can be displayed separately:\n\nShow codeplot(herring_recruitment, region = \"SOG\")\n\n\n\n\n\n\nFigure 17.4: Pacific Herring age-2 recruitment in the Strait of Georgia.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
+    "href": "chapters/ecological-indicators/pacific-herring.html#summary-and-trends",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.3 Summary and Trends",
+    "text": "17.3 Summary and Trends\nThe latest status estimates for 2023 illustrate substantial differences among regions:\n\n\n\n\n\n\n\n\n\nRegion\n2023 spawning biomass, thousands of tonnes\n2023 age-2 recruitment, billions of fish\n\n\n\nHG\n3.2 (1.4–7)\n0.046 (0.025–0.087)\n\n\nPRD\n44.7 (26–72.9)\n0.264 (0.07–1.053)\n\n\nCC\n19 (10.8–32.7)\n0.278 (0.166–0.446)\n\n\nSOG\n72.8 (44.4–118.2)\n1.86 (1.258–2.807)\n\n\nWCVI\n41.2 (24.4–67.5)\n0.815 (0.487–1.356)\n\n\n\n\n\nThe table gives posterior median estimates with 90% credible intervals.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/ecological-indicators/pacific-herring.html#relevance-to-research-and-stock-assessments",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.4 Relevance to Research and Stock Assessments",
+    "text": "17.4 Relevance to Research and Stock Assessments\nPacific Herring is a central forage species and a source of direct management advice. Spawning biomass and recruitment inform harvest-control rules, stock status, ecosystem indicators, and predator-prey analyses. Additionally, herring spawning biomass and recruitment can also be used as correlates for other species, stock assessments, and ecosystem models.\nHerring recruitment can be used to compare cohort production with climate, prey, or predator conditions. Spawning biomass can indicate persistent changes in regional spawning stock, while year-specific biomass does not distinguish fishing effects from natural mortality or movement.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
+    "href": "chapters/ecological-indicators/pacific-herring.html#data-interpretation-and-caveats",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.5 Data Interpretation and Caveats",
+    "text": "17.5 Data Interpretation and Caveats\n\nHerring assessment results can change as model configurations and data are updated.\nEstimates for recent years may be revised as new data become available.\nVery recent estimates may be particularly uncertain due to limited data informing the latest cohorts.\nSpawning biomass and recruitment estimates are from Bayesian model posterior medians with 90% credible intervals.\nPosterior medians and credible intervals reflect uncertainty in the model and data, and should be interpreted with caution, especially for recent years.\nMinor herring regions are not fully represented in these stock-assessment objects. Additional regional assessment details should be obtained from the DFO assessment report (Fisheries and Oceans Canada 2024).",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
+    "href": "chapters/ecological-indicators/pacific-herring.html#variable-definitions",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.6 Variable Definitions",
+    "text": "17.6 Variable Definitions\nherring_spawning_biomass and herring_recruitment are measured as thousands of tonnes and billions of fish, respectively.\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the estimate\nYear\n\n\nregion\nOne of five major stock-assessment regions\nRegion code\n\n\nlow\n5th percentile of the posterior\nThousands of tonnes or billions of fish\n\n\nmedian\nPosterior median estimate\nThousands of tonnes or billions of fish\n\n\nhigh\n95th percentile of the posterior\nThousands of tonnes or billions of fish",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#additional-data",
+    "href": "chapters/ecological-indicators/pacific-herring.html#additional-data",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.7 Additional Data",
+    "text": "17.7 Additional Data\nAs herring assessments are updated over time, spawning biomass and recruitment estimates can change. Therefore, pacea preserves the 2023 assessment separately:\n\n\nherring_spawning_biomass_2023 and herring_recruitment_2023 contain the 2023 assessment results.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
+    "href": "chapters/ecological-indicators/pacific-herring.html#get-the-data",
+    "title": "\n17  Pacific Herring\n",
+    "section": "\n17.8 Get the Data",
+    "text": "17.8 Get the Data\n\nShow codelibrary(pacea)\n\nherring_spawning_biomass\nherring_recruitment",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/pacific-herring.html#references",
+    "href": "chapters/ecological-indicators/pacific-herring.html#references",
+    "title": "\n17  Pacific Herring\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Pacific Herring</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html",
+    "href": "chapters/ecological-indicators/harbour-seals.html",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "",
+    "text": "18.1 Introduction\nData Type: Tabular GAM abundance estimates\nTemporal Resolution: Annual-to-subannual\nSpatial Scope: Coastwide across British Columbia including seven harbour-seal regions\nDuration: 1965–2019\nSource: DFO Pacific Harbour Seal stock assessment, Science Advisory Report 2022/034\nVignettes: Population estimates\nPacific Harbour Seals (Phoca vitulina richardsi) are the most abundant pinniped species in the Northeast Pacific and occur in coastal and estuarine waters throughout British Columbia. Population trends are relevant to fish, shellfish, and ecosystem interactions. Abundance estimates are more difficult to derive than a fixed census because seals are counted while hauled out and adjust to environmental and survey conditions.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#introduction",
+    "href": "chapters/ecological-indicators/harbour-seals.html#introduction",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "",
+    "text": "18.1.1 Calculation and Interpretation\nPacific Harbour Seal abundance was estimated by using haul-out counts and aerial surveys in a Generalized Additive Models (GAMs) framework (Fisheries and Oceans Canada 2022). Estimates for regional abundance are corrected for survey coverage, survey timing relative to peak pupping, and the proportion of seals hauled out during surveys.\nThe GAM framework produces smooth trends and confidence intervals. Therefore a smooth estimate should not be interpreted as a direct annual count. In addition, recent regional estimates can become uncertain as data availability or survey coverage changes.\n\n18.1.2 Regional Structure\n\n\n\n\n\n\n\nRegion\nCode\nApproximate location\n\n\n\nStrait of Georgia\nSOG\nMainland and Vancouver Island waters in the Strait of Georgia\n\n\nWest Coast of Vancouver Island\nWCVI\nPacific coast of Vancouver Island\n\n\nQueen Charlotte Strait\nQCS\nNorthern Vancouver Island and adjacent mainland\n\n\nDiscovery Passage\nDP\nDiscovery Passage and adjacent waters\n\n\nCentral Mainland Coast\nCMC\nCentral mainland coast\n\n\nNorthern Mainland Coast\nNMC\nNorthern mainland coast\n\n\nHaida Gwaii\nHG\nHaida Gwaii waters\n\n\nCoastwide\nCoastwide\nSum of region-based estimates\n\n\n\n\nFor more details see pacea help file in R:\n\n?harbour_seals",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#view-data",
+    "href": "chapters/ecological-indicators/harbour-seals.html#view-data",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.2 View Data",
+    "text": "18.2 View Data\n\nShow codeplot(harbour_seals)\n\n\n\n\n\n\nFigure 18.1: Estimated Pacific Harbour Seal abundance across British Columbia regions and coastwide.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#summary-and-trends",
+    "href": "chapters/ecological-indicators/harbour-seals.html#summary-and-trends",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.3 Summary and Trends",
+    "text": "18.3 Summary and Trends\nThe GAM estimates are recorded at a time step of approximately 250 days, rather than at an exact annual interval. The date field should therefore be used instead of converting the estimates to a strict yearly time series.\n\n\n\n\n\n\n\n\n\n\nRegion\nDate range\nEstimated 5-year mean abundance\n95% confidence interval\n\n\n\nSOG\n2014 - 2019\n38,852\n(33,895–44,552)\n\n\nWCVI\n2014 - 2019\n11,738\n(8,440–16,351)\n\n\nQCS\n2014 - 2019\n5,051\n(4,340–5,879)\n\n\nDP\n2014 - 2019\n3,864\n(1,363–10,952)\n\n\nCMC\n2014 - 2019\n4,688\n(3,188–6,908)\n\n\nNMC\n2014 - 2019\n11,286\n(8,054–15,831)\n\n\nHG\n2014 - 2019\n14,933\n(12,833–17,389)\n\n\nCoastwide\n2014 - 2019\n90,410\n(72,113–117,861)\n\n\n\n\n\nRegional estimates are not necessarily independent. Coastwide abundance is calculated from regional estimates, so adding the coastwide series to a regional dataset will duplicate the population estimate.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/ecological-indicators/harbour-seals.html#relevance-to-research-and-stock-assessments",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.4 Relevance to Research and Stock Assessments",
+    "text": "18.4 Relevance to Research and Stock Assessments\nHarbour Seal abundance is relevant to predator-prey dynamics, marine mammal management, and ecosystem models. Seal predation has the potential to influence juvenile fish, salmon, shellfish, and local fisheries, although diet composition and foraging distribution vary among regions and seasons (Fisheries and Oceans Canada 2022).\nThese estimates can support trend comparisons, stock-status summaries, or ecosystem indicators. They should not be treated as a census or as spatially precise abundance within each region. Regional boundaries and survey limitations remain important.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#data-interpretation-and-caveats",
+    "href": "chapters/ecological-indicators/harbour-seals.html#data-interpretation-and-caveats",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.5 Data Interpretation and Caveats",
+    "text": "18.5 Data Interpretation and Caveats\n\nThe GAM estimates are smoothed model outputs rather than direct annual population counts.\nThe time step is approximately 250 days, so the object is not a complete calendar-year series.\nRegional confidence intervals and survey coverage differ by area.\nCoastwide estimates are derived from regional estimates and should not be summed again.\nHaul-out proportions and survey timing affect the relationship between counted seals and total abundance.\nThe assessment is based on surveys from 2015–2019 and should be used within that data context.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#variable-definitions",
+    "href": "chapters/ecological-indicators/harbour-seals.html#variable-definitions",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.6 Variable Definitions",
+    "text": "18.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\ndate\nApproximate date of the GAM abundance estimate\nDate\n\n\nregion\nRegion or coastwide population\nRegion\n\n\nlow\nLower 95% confidence-limit estimate on the log scale after back-transform\nNumber of seals\n\n\nmean\nMean estimated abundance\nNumber of seals\n\n\nhigh\nUpper 95% confidence-limit estimate on the log scale after back-transform\nNumber of seals",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#additional-data",
+    "href": "chapters/ecological-indicators/harbour-seals.html#additional-data",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.7 Additional Data",
+    "text": "18.7 Additional Data\nThe pacea object harbour_seals_data_final_year identifies the final data year used to inform each region. It is useful for distinguishing the last GAM estimate date from the final source observation year.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#get-the-data",
+    "href": "chapters/ecological-indicators/harbour-seals.html#get-the-data",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "\n18.8 Get the Data",
+    "text": "18.8 Get the Data\n\nShow codelibrary(pacea)\n\nharbour_seals\nharbour_seals_data_final_year",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/harbour-seals.html#references",
+    "href": "chapters/ecological-indicators/harbour-seals.html#references",
+    "title": "\n18  Pacific Harbour Seals\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2022. Stock Assessment of Pacific Harbour Seals (Phoca vitulina richardsi) in Canada in 2019. 2022/034. Canadian Science Advisory Secretariat. https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Pacific Harbour Seals</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "",
+    "text": "19.1 Introduction\nData Type: Tabular biomass anomalies for zooplankton taxa\nTemporal Resolution: Annual\nSpatial Scope: Central and northern deep waters of the Strait of Georgia\nDuration: 1996–2025\nSource: DFO State of the Pacific Ocean reports\nVignettes: Zooplankton anomalies in SOG\nZooplankton biomass anomalies describe changes in lower-trophic-level community conditions in the central and northern Strait of Georgia. These data help link regional oceanography and productivity to fish recruitment and ecosystem dynamics (Perry et al. 2021; Young et al. 2023).\nThe zooplankton_sog object in the pacea package extends estimates first calculated by Perry and collaborators through 2018. Kelly Young has subsequently updated the calculations through State of the Pacific Ocean reporting. The current object includes annual anomalies from 1996 through 2025.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#introduction",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "",
+    "text": "19.1.1 Spatial and sampling context\nZooplankton are sampled at approximately 20 standardized stations on monthly surveys, mainly from February through October. Historical sampling is sporadic before 2015, while more recent sampling has greater spatial and temporal coverage.\nThis dataset uses deep trawls from stations where bottom depth exceeds 50 m and vertical net hauls cover at least 70 m. Central and northern Strait of Georgia stations are averaged because they provide the most complete time series (Perry et al. 2021).\nThe dataset represents a regional Strait of Georgia anomaly index, not a province-wide zooplankton estimate and not a species-by-species census.\n\n19.1.2 Calculation of Zooplankton Biomass Anomalies\nFor each species group, seasonal variability is removed by calculating a regional, log-scale biomass anomaly. A multi-year seasonal cycle is calculated as the climatological baseline and monthly conditions are compared against that baseline. Annual anomalies are then averaged within each year (Perry et al. 2021).\nPerry et al. (2021) used 1996–2010 for the historical climatology. The current pacea data use a multi-year climatology extending to the most recent year and include additional processed historical samples. Therefore, numerical values may differ from older publications.\n\n19.1.3 Zooplankton Taxonomic Groups\nThe zooplankton_sog object contains multiple taxonomic groups, each representing a different component of the zooplankton community:\n\nShow codenames(zooplankton_sog %&gt;% select(-year, -number_samples, -volume_filtered))\n\n [1] \"total_biomass\"            \"amphipods_gammarid\"      \n [3] \"amphipods_hyperiid\"       \"benthic_larvae\"          \n [5] \"calanoid_copepods_large\"  \"calanoid_copepods_medium\"\n [7] \"calanoid_copepods_small\"  \"cephalopoda\"             \n [9] \"chaetognatha\"             \"cladocera\"               \n[11] \"ctenophora\"               \"euphausiids\"             \n[13] \"fish\"                     \"larvacea\"                \n[15] \"medusae\"                  \"mysids\"                  \n[17] \"natantia\"                 \"non_calanoid_copeopods\"  \n[19] \"ostracoda\"                \"other\"                   \n[21] \"pelagic_polychaeta\"       \"pteropods\"               \n[23] \"repantia\"                 \"scyphozoa\"               \n[25] \"siphonophorae\"           \n\n\nFor more details see pacea help file in R:\n\n?zooplankton_sog",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#view-data",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.2 View Data",
+    "text": "19.2 View Data\n\n19.2.1 Total biomass\nThe default plot shows total zooplankton biomass anomalies:\n\nShow codeplot(zooplankton_sog)\n\n\n\n\n\n\nFigure 19.1: Annual total zooplankton biomass anomaly in the central and northern Strait of Georgia.\n\n\n\n\n\n19.2.2 Individual species groups\nAnother taxonomic group can be selected with species_group:\n\nShow codeplot(zooplankton_sog, species_group = \"cladocera\")\n\n\n\n\n\n\nFigure 19.2: Annual cladoceran zooplankton biomass anomaly.\n\n\n\n\nThe axis label is selected automatically from zooplankton_sog_axis_names. A custom label can be supplied with the usual plotting ylab argument if needed.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#summary-and-trends",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.3 Summary and Trends",
+    "text": "19.3 Summary and Trends\nThe latest annual total-biomass anomaly is 0.169 \\(\\log_{10}(g\\ m^{-2})\\) in 2025, calculated from 54 samples and 4,916 m³ of filtered water.\nThe latest 10-year trend of total zooplankton anomalies is has increased at a rate of 0.013 \\(\\log_{10}(g\\ m^{-2})\\) per year.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#relevance-to-research-and-stock-assessments",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.4 Relevance to Research and Stock Assessments",
+    "text": "19.4 Relevance to Research and Stock Assessments\nZooplankton biomass anomalies can indicate ecosystem-state changes that affect fish survival, growth, feeding conditions, and population dynamics. Perry et al. (2021) documented relationships between zooplankton variability and marine survival of Chinook and Coho salmon (Perry et al. 2021).\nPotential applications include:\n\nsalmon survival and recruitment models;\necosystem and trophic comparisons;\nmarine heatwave and ocean-climate response analyses;\nseasonal or annual State of the Pacific Ocean reporting; and\ncomparison of prey-community composition with predator or fisheries time series.\n\nAn annual total-biomass anomaly may hide shifts in composition. Group-level analyses are useful because euphausiids, copepods, larvaceans, jellyfish, and other taxa vary in their phenology and have different ecological roles and relationships to fish.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#data-interpretation-and-caveats",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.5 Data Interpretation and Caveats",
+    "text": "19.5 Data Interpretation and Caveats\n\nAnomalies describe departures from a seasonal climatology, not absolute biomass concentrations.\nHistorical sample coverage is less complete than recent surveys.\nData from 2019 onward were not included in the original Perry et al. (2021) study.\nThe current climatology used to calculate anomalies includes the entire span of years available in the dataset and differs from the 1996–2010 historical baseline used in older figures.\nThe central and northern Strait of Georgia are averaged, with emphasis on deep stations below 50 m.\nAnnual values can be affected by sampling frequency, net efficiency, processing, taxonomic revision, and geographic coverage.\nThe number_samples and volume_filtered values provide coverage context but do not eliminate sampling uncertainty.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#variable-definitions",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.6 Variable Definitions",
+    "text": "19.6 Variable Definitions\n\n\n\n\n\n\n\nVariable\nDescription\nUnit\n\n\n\nyear\nYear of the calculated annual anomaly\nYear\n\n\nnumber_samples\nNumber of samples used in annual calculations\nCount\n\n\nvolume_filtered\nTotal volume filtered across tows\nm³\n\n\ntotal_biomass\nTotal zooplankton biomass anomaly\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\nSpecies-group columns*\nAnnual anomaly for a taxonomic or functional group\n\\(\\log_{10}(g\\ m^{-2})\\)\n\n\n\n*the full list of the different taxonomic groups is listed above.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#additional-data",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.7 Additional Data",
+    "text": "19.7 Additional Data\n\n\nzooplankton_sog_axis_names provides standard axis labels and identifies taxa included in the Perry et al. Supplementary Figure S1.\nAnnual snapshots such as zooplankton_sog_2024 and zooplankton_sog_2026 preserve the fixed version used in each State of the Pacific Ocean report.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#get-the-data",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "\n19.8 Get the Data",
+    "text": "19.8 Get the Data\n\nShow codelibrary(pacea)\n\nzooplankton_sog\nzooplankton_sog_axis_names",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/ecological-indicators/zooplankton-sog.html#references",
+    "href": "chapters/ecological-indicators/zooplankton-sog.html#references",
+    "title": "\n19  Zooplankton in the Strait of Georgia\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.",
+    "crumbs": [
+      "Ecological Indicators",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Zooplankton in the Strait of Georgia</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
+    "href": "chapters/synthesis-tools-summaries/0synthesis-tools-summaries.html",
+    "title": "Data Synthesis, Tools and Summaries",
+    "section": "",
+    "text": "This section contains various tools and summaries for synthesizing and visualizing data in pacea.\n\n\nTools\nDescription\n\n\n\nSpatial areas\nDefines the spatial areas used for data synthesis and visualization in pacea\n\n\n\nHeatmaps\nProvides tools for creating heatmaps to visualize data in pacea",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html",
+    "title": "\n20  Spatial Areas\n",
+    "section": "",
+    "text": "20.1 Introduction\nData Type: Spatial objects: polygon, multipolygon, and spatial-grid helper objects\nTemporal Resolution: NA\nSpatial Scope: British Columbia, Pacific Marine Fisheries Commission management areas, BCCM/HOTSSea grids, and user-defined regions\nDuration: NA\nSource: pacea spatial-area objects and simple-features resources\nVignettes: Spatial areas; OISST; BCCM\nThe pacea package includes spatial-area objects for fisheries management, model domains, continental-shelf zones, and plotting context. These objects are sf polygon or multipolygon data frames and have the additional class pacea_area, which enables a customised plot.pacea_area() plotting method.\nSpatial areas are useful for:\nMost objects can be used directly with sf functions because they remain standard simple-features objects. Their pacea_area class adds naming and plotting behaviour but does not prevent ordinary spatial operations.\nFor object and function details, see pacea help files in R:\n?pmfc_major\n?pmfc_minor\n?bc_eez\n?bccm_eez_poly\n?create_pacea_area\n?restrict_to_area",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#introduction",
+    "title": "\n20  Spatial Areas\n",
+    "section": "",
+    "text": "restricting gridded model or satellite data to a biologically relevant or management region;\ncalculating area-level summaries and ecosystem indices;\nmasking survey, OISST, BCCM, or HOTSSea fields;\ndefining repeatable boundaries for stock assessments; and\ncreating a custom study area for an analysis or map.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#pacific-marine-fisheries-commission-areas",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.2 Pacific Marine Fisheries Commission Areas",
+    "text": "20.2 Pacific Marine Fisheries Commission Areas\n\n20.2.1 Major areas\nPacific Marine Fisheries Commission (PMFC) major areas in British Columbia waters are available as a combined pmfc_major object and as individual objects. Each area has a stock-assessment label and an alternate numbered name (Fisheries and Oceans Canada 2011).\n\n\n\n\n\n\n\n\n\nPID\nLabel\nName\nPMFC management area name\nAlternate pacea ID name\n\n\n\n1\n4B\nStrait of Georgia\npmfc_major_4b\npmfc_major_1\n\n\n3\n3C\nSW Vancouver Island\npmfc_major_3c\npmfc_major_3\n\n\n4\n3D\nNW Vancouver Island\npmfc_major_3d\npmfc_major_4\n\n\n5\n5A\nS Queen Charlotte Sound\npmfc_major_5a\npmfc_major_5\n\n\n6\n5B\nN Queen Charlotte Sound\npmfc_major_5b\npmfc_major_6\n\n\n7\n5C\nS Hecate Strait\npmfc_major_5c\npmfc_major_7\n\n\n8\n5D\nN Hecate Strait\npmfc_major_5d\npmfc_major_8\n\n\n9\n5E\nW Queen Charlotte Islands\npmfc_major_5e\npmfc_major_9\n\n\n\n\nShow codeplot(pmfc_major,\n     main = \"PMFC major areas\"\n)\n\n\n\nPMFC major areas\n\n\n\nIndividual areas can also be plotted directly using their respective pacea ID names. For example, pmfc_major_4b can be plotted to show the Strait of Georgia area.\n\nShow codeplot(pmfc_major_4b)\n\n\n\n20.2.2 Minor areas\nThirty PMFC minor areas are provided and can be viewed as pmfc_minor, plus individual objects named pmfc_minor_1, pmfc_minor_2, and similarly through the available area numbers. The combined object contains the label used by plots and descriptive area names.\n\nShow codeplot(pmfc_minor,\n     main = \"PMFC minor areas\"\n)\n\n\n\nPMFC minor areas\n\n\n\nMinor areas are useful for fisheries analyses that require more detailed management boundaries than the major areas. However, some minor areas cover smaller coastal areas where data resolution may be coarse - analysts should consider the spatial scale of available data when using these boundaries.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#model-domain-and-geographic-areas",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.3 Model-Domain and Geographic Areas",
+    "text": "20.3 Model-Domain and Geographic Areas\nSeveral spatial objects within pacea provide reference or model-domain boundaries:\n\n\n\n\n\n\nObject\nDetails\n\n\n\nbc_eez\nBritish Columbia Exclusive Economic Zone\n\n\nbc_coast\nBritish Columbia coastline\n\n\nbccm_eez_poly\nPolygon coverage for BCCM of the Canadian EEZ with a 10km buffer\n\n\nbccm_hotssea_poly\nCombined full BCCM and HOTSSea model domains\n\n\nhotssea_poly\nHOTSSea model domain\n\n\ninshore_poly\nInshore or continental-shelf portion of bccm_eez_poly following the isobath_200m line\n\n\noffshore_poly\nOffshore or deep-seafloor portion of bccm_eez_poly following the isobath_200m line\n\n\nisobath_200m\nApproximate 200 m isobath used for inshore/offshore summaries\n\n\ngrid26\nBCCM hybrid 2 km inshore and 6 km offshore spatial grid\n\n\ngrid26_depth\nBCCM grid with depth information\n\n\n\npfma_area_126_temp*\nTemporary PFMA Area 126 object for testing\n\n\n\nsasquatch*\nDeliberate test polygon used in spatial examples\n\n\n\nThe temporary pfma_area_126_temp and sasquatch areas are not fisheries-management boundaries for operational reporting. They are useful for testing spatial masking and for examples that demonstrate point-versus-polygon grid behaviour.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#restricting-spatial-data",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.4 Restricting Spatial Data",
+    "text": "20.4 Restricting Spatial Data\nThere are two main approaches to using an area:\n\npass area directly to a plotting or analysis function and restrict the result temporarily; or\nuse restrict_to_area() to create a new sf object containing the restricted data.\n\n\n20.4.1 Restricting a plot\nSpatial pacea data (i.e. OISST, BCCM, HOTSSea) can be restricted to a specific area by passing the area argument to the plotting function. The area_outline argument is used to control whether the outline of the restricted area is shown, while the restrict_plot argument controls whether the plot extent is limited to the bounds of the restricted area.\n\nShow codeplot(oisst_month,\n     months = 4:6,\n     years = 2015,\n     area = sasquatch,\n     area_outline = sasquatch,\n     restrict_plot = TRUE,\n)\n\n\n\nOISST plot restricted to the sasquatch area\n\n\n\n\n20.4.2 Creating a restricted object\nrestrict_to_area() applies the same spatial selection outside the plotting method. The restricted object retains the original sf class and time columns. It can then be passed to normal plotting, anomaly calculation, or annual-index functions in pacea.\n\nShow codeoisst_sasquatch &lt;- restrict_to_area(\n     data = oisst_month,\n     area = sasquatch\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#area-statistics-and-regional-summaries",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.5 Area Statistics and Regional Summaries",
+    "text": "20.5 Area Statistics and Regional Summaries\nSpatial areas can be combined with summary functions such as area_mean(). For BCCM data, area_mean() accepts a single spatial layer and can report the mean, median, standard deviation, and sample size across all cells and by inshore/offshore designation. This function is a precursor to the calculate_anomalies() and create_index() workflow for spatially aggregated indices.\n\nShow codepdata &lt;- bccm_surface_temperature_full()\nsingle_month &lt;- pdata[, 1]\n\narea_mean(single_month)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#creating-a-custom-area",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.6 Creating a Custom Area",
+    "text": "20.6 Creating a Custom Area\ncreate_pacea_area() converts a matrix or a tibble of longitude and latitude coordinates into a WGS 84 sf polygon with the pacea_area class. If the first and last coordinates differ, create_pacea_area() closes the polygon by repeating the first coordinate.\n\nShow codemy_area_matrix &lt;- matrix(\n     c(\n          -130, -132, -130, -128,\n          48, 50, 52, 50\n     ),\n     ncol = 2\n)\n\nmy_area_1 &lt;- create_pacea_area(my_area_matrix)\nplot(my_area_1,\n     main = \"My custom area\"\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#relevance-to-research-and-stock-assessments",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.7 Relevance to Research and Stock Assessments",
+    "text": "20.7 Relevance to Research and Stock Assessments\nSpatial areas and functionality presented here allow environmental and ecological data to be aligned with specific management or ecological regions. Summarising spatially gridded data can facilitate comparisons, aggregation, and interpretation within these defined areas. Furthermore, it enables the integration of multiple data sources and the derivation of indices that can be incorporated into stock assessments.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#data-interpretation-and-caveats",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.8 Data Interpretation and Caveats",
+    "text": "20.8 Data Interpretation and Caveats\n\nPoint-based and polygon-based spatial data use different inclusion rules when retricting to an area.\nCoastal and boundary-adjacent grid cells may appear differently in plots and summaries.\nDifferent spatial products use different resolutions and projections.\nSpatial summaries are not area-weighted unless the workflow explicitly accounts for cell (or ocean surface) area.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#get-the-data-use-the-tools",
+    "title": "\n20  Spatial Areas\n",
+    "section": "\n20.9 Get the Data, Use the Tools",
+    "text": "20.9 Get the Data, Use the Tools\n\nShow codelibrary(pacea)\n\n# --- spatial area objects\npmfc_major\npmfc_minor\n\n# --- functions\n# mask gridded data to specific area\nrestrict_to_area()\n\n# create a custom spatial area as a pacea_area object\ncreate_pacea_area()\n\n# calculate area mean for a spatial layer\narea_mean()",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
+    "href": "chapters/synthesis-tools-summaries/spatial-areas.html#references",
+    "title": "\n20  Spatial Areas\n",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\nFisheries and Oceans Canada. 2011. Pacific Marine Fisheries Commission Major Area Definitions and Groundfish Stock Assessment Context. Fisheries; Oceans Canada. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344239.pdf.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Spatial Areas</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "",
+    "text": "21.1 Introduction\nData Type: Customisable ecosystem-synthesis tools\nTemporal Resolution: User defined\nSpatial Scope: User defined\nDuration: User defined\nSource: pacea ecosystem-summary heatmap functions and vignette\nVignettes: Ecosystem summary heatmaps\nThe ecosystem summary heatmap tool in pacea combines various types of ecosystem information into a common annual, dimensionless format. They are intended for exploratory synthesis and for communicating relationships between climate, oceanographic, lower-trophic, fish, and mammal indicators.\nThe workflow has two stages:\nStandardising each series before plotting allows users to inspect relative patterns across multiple indicators that may differ in scale by orders of magnitude. The tools are exploratory and do not replace a statistical ecosystem model or causal analysis. Expert knowledge should determine whether an indicator is relevant to a stock or species of interest, whether an influence is expected in the same year or the following year (i.e. lag effect, or ‘pre-conditioning’), and whether a lower or higher value should be considered favourable. While\nFor function details, see pacea help files in R:\n?create_index\n?plot_indices",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#introduction",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "",
+    "text": "create_index() converts a supported pacea object into one annual standardised value for each year for the time series.\n\nplot_indices() combines several of those standardised indices into a single heatmap-style figure.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-tabular-data",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.2 Creating Annual Indices with Tabular Data",
+    "text": "21.2 Creating Annual Indices with Tabular Data\ncreate_index() is a generic function. It dispatches to a method based on the class of the supplied pacea object. The returned object is a tibble of class pacea_standardised_index with:\n\n\nindex: the internal index name;\n\nyear: the year represented by the index;\n\nvalue: the standardised annual value; and\n\nindex_label: a label used in plots.\n\nBy default, the annual values are standardised by subtracting the mean and dividing by the standard deviation across the selected time series. The result is a dimensionless index with a mean of zero and a standard deviation of one (i.e. z-scores). Negative values are below the mean and positive values are above the mean.\nThe function currently supports object classes from pacea for population, recruitment, buoy, zooplankton, and climate or oceanographic objects, including OISST anomalies. Available calculations depend on the object class. For a particular input, check the corresponding method with class(object) and ?create_index.&lt;class&gt;.\n\n21.2.1 Population and zooplankton examples\nA few examples show how the same workflow applies to different ecological population data in pacea:\n\nShow codehake_recruitment_index &lt;- create_index(\n  hake_recruitment,\n  index_name = \"hake_recruitment\",\n  index_label = \"Pacific Hake age-0 recruitment\"\n)\n\nherring_recruitment_sog_index &lt;- create_index(\n  herring_recruitment,\n  herring_region = \"SOG\",\n  index_name = \"herring_recruitment_sog\",\n  index_label = \"Pacific Herring age-2 recruitment in SOG\"\n)\n\nzooplankton_sog_index &lt;- create_index(\n  zooplankton_sog,\n  zooplankton_species_group = \"total_biomass\",\n  index_name = \"zooplankton_total_biomass\",\n  index_label = \"Total zooplankton biomass in SOG\"\n)\n\n\n\n21.2.2 Buoy sea-surface temperature\nFor buoy_sst, create_index() filters one station, calculates monthly anomalies with respect to a climatology, averages the requested months, and standardises the resulting annual series:\n\nShow codehalibut_april_index &lt;- create_index(\n  buoy_sst,\n  months = 4,\n  stn_id = \"Halibut Bank\",\n  index_name = \"halibut_april_sst\",\n  index_label = \"Halibut Bank SST in April\"\n)\n\n\nThe default climatology uses a minimum of 15 daily SST values per month and rejects months with a long run of missing observations. These options can be relaxed or tightened, but the default data-quality criteria are generally recommended:\n\nShow codecreate_index(\n  buoy_sst,\n  months = 5:6,\n  stn_id = \"C46205\",\n  min_days_per_month = 6,\n  max_consecutive_missing_days = 24\n)\n\n\nThe stn_id argument accepts either a station identifier such as C46146 or a common name such as Halibut Bank. Winter averages can wrap through January:\n\nShow codecreate_index(\n  buoy_sst,\n  months = c(11, 12, 1, 2, 3),\n  stn_id = \"Halibut Bank\",\n  index_label = \"Halibut Bank SST, Nov-Mar\"\n)\n\n\nFor consecutive months, the result is assigned to the year containing those months. For December-to-March averages, the year is assigned to the year of January.\n\n21.2.3 Climate and oceanographic indices\nAll tabular indices with class pacea_index can be passed to create_index(). For example, a three-month ONI index can be made from November through January:\n\nShow codeoni_nov_jan_index &lt;- create_index(\n  oni,\n  months = c(11, 12, 1),\n  index_name = \"oni_nov_jan\",\n  index_label = \"ONI, November-January\"\n)\n\npdo_april_september_index &lt;- create_index(\n  pdo,\n  months = 4:9,\n  index_name = \"pdo_apr_sep\",\n  index_label = \"PDO, April-September\"\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#creating-annual-indices-with-spatial-data",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.3 Creating Annual Indices with Spatial Data",
+    "text": "21.3 Creating Annual Indices with Spatial Data\n\n21.3.1 OISST\nOISST indices represent the mean anomaly over a selected set of months and, when requested, a specific polygon or spatial area. It is useful to inspect the spatial anomaly maps before creating an index.\nIn the following example, calculate the monthly anomalies for OISST across the entire spatial domain, keeping the spatial structure intact. Then create an index across the three months:\n\nShow codeoisst_anomalies &lt;- calculate_anomalies(oisst_month)\n\noisst_eez_apr_jun_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4:6,\n  index_name = \"oisst_apr_to_jun_over_eez\",\n  index_label = \"OISST, April-June over EEZ\"\n)\n\n\nTo create an area-specific index, pass the pre-calculated anomalies into create_index() along with the defined area. Or pass the original data (oisst_month) and area directly into create_index():\n\nShow codeoisst_area_126_apr_index &lt;- create_index(\n  oisst_anomalies,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n# Direct approach using oisst_month\noisst_area_126_direct_index &lt;- create_index(\n  oisst_month,\n  months = 4,\n  area = pfma_area_126_temp,\n  index_name = \"oisst_apr_area_126\",\n  index_label = \"OISST in April over Area 126\"\n)\n\n\nThe direct approach calculates the required anomalies internally. The two-stage approach is often preferable for a spatial analysis because the anomaly maps can be checked before aggregation.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#combining-indices-and-plotting",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.4 Combining Indices and Plotting",
+    "text": "21.4 Combining Indices and Plotting\nplot_indices() combines any number of objects created by create_index() into a rectangular heatmap. Arguments accept names corresponding to the supplied objects, not the raw data objects.\n\nShow codeplot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  herring_recruitment_sog_index,\n  hake_recruitment_index,\n  years = 1996:2026,\n  gap_after = c(\n    \"halibut_april_index\",\n    \"zooplankton_sog_index\"\n  )\n)\n\n\n\n\n\n\n\nThe first argument becomes the top row and each subsequent argument is placed underneath in the order supplied.\nEach tile shows the standardised anomaly numerically and uses a diverging colour scale. Red indicates above-average conditions and blue indicates below-average conditions unless flip is used.\nKey arguments include for the plot_indices() function:\n\n\nvalue: the plotted value for each tile, either standardised or original depending on the function\n\nyears: restrict the year columns shown;\n\ngap_after: add a small space after selected rows to separate indicator groupings;\n\ngap_size: control the size of those gaps;\n\nheatmap_colours: change the colour palette;\n\nscale_limits: set fixed upper and lower colour limits;\n\nangle_year_labels: rotate crowded year labels;\n\nflip: reverse the colour interpretation for an index;\n\nshift: align an index with a later or earlier response year;\n\nshift_years: choose the number of years to shift; and\n\nreturn_results: return the plotting data alongside the ggplot object.\n\nSee help file for full details on all available arguments.\n\n21.4.1 Plotting climate indices using pacea_index objects\nWhile the plot_indices() function standardises every row and combines multiple variables, there is also the plot.pacea_index() function for visualising a single climate or oceanographic index with a monthly temporal resolution. When the heatmap_style argument is set to TRUE, the function produces a month-by-year heatmap.\n\nShow codeplot(oni,\n  heatmap_style = TRUE,\n  years = 1980:2026,\n  neutral_oni_one_colour = TRUE\n)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#working-with-plot-results",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.5 Working with Plot Results",
+    "text": "21.5 Working with Plot Results\nWhen the argument return_results = TRUE is supplied to plot_indices(), it returns both the ggplot object and the table used to create it. This is useful for inspecting colours, shifts, flips, and missing values:\n\nShow codesummary_result &lt;- plot_indices(\n  halibut_april_index,\n  zooplankton_sog_index,\n  years = 1996:2026,\n  return_results = TRUE\n)\n\nsummary_result$plot\nsummary_result$results",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#relevance-to-research-and-stock-assessments",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.6 Relevance to Research and Stock Assessments",
+    "text": "21.6 Relevance to Research and Stock Assessments\nEcosystem summary heatmaps can:\n\nidentify patterns shared by recruitment and environmental indicators;\ncompare conditions among stock-specific spatial areas;\nshow whether a response follows a one-year or shorter lag;\ncommunicate several indicators in one stock-assessment figure;\nsupport exploratory hypothesis formation; and\ndocument which indicators were considered before formal statistical modelling.\n\n\n21.6.1 Limitations and Caveats\nHeatmap correlations should not be interpreted as causal relationships. Missing years, standardisation windows, spatial masks, lag hypotheses, and sign orientations can all change the displayed pattern.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#additional-data",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.7 Additional Data",
+    "text": "21.7 Additional Data\nThe functions can combine data across the population, climate, oceanographic, buoy, zooplankton, and OISST objects distributed by pacea. BCCM and HOTSSea products are not yet fully integrated into the ecosystem-summary index workflow.",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#use-the-tools",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "\n21.8 Use the Tools",
+    "text": "21.8 Use the Tools\n\nShow codelibrary(pacea)\n\n# create a standardised index\ncreate_index()\n\n# plot the selected indices as a heatmap\nplot_indices()\n\n# calculate anomalies for the selected index\ncalculate_anomalies()\n\n# plot a monthly climate or oceanographic index as a heatmap\nplot.pacea_index(..., heatmap_style = TRUE)",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/synthesis-tools-summaries/heatmaps.html#references",
+    "href": "chapters/synthesis-tools-summaries/heatmaps.html#references",
+    "title": "\n21  Ecosystem Summary Heatmaps\n",
+    "section": "References",
+    "text": "References",
+    "crumbs": [
+      "Data Synthesis, Tools and Summaries",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Ecosystem Summary Heatmaps</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/vignettes-list.html",
+    "href": "chapters/vignettes-list.html",
+    "title": "Vignettes",
+    "section": "",
+    "text": "This section contains a list of vignettes available in the pacea package.\n\nSpatial & Oceanographic Models\nGridded physical, biogeochemical, and satellite ocean models (sf spatial objects).\n\n\nVignette\nDescription\n\n\n\nOISST\nOISST data and calculations and associated plotting functions.\n\n\nBCCM\nBCCM model results restricted to Canada’s Exclusive Economic Zone, calculations, and associated plotting functions.\n\n\nBCCM full\nBCCM model results over the full model domain, calculations, and associated plotting functions.\n\n\nHOTSSea\nHOTSSea model results and associated plotting functions.\n\n\nEnvironmental & Oceanographic Time Series\nPoint-location, river discharge, and broad-scale climate indices.\n\n\nVignette\nDescription\n\n\n\nClimate indices\nClimatic and oceanographic indices and associated plotting functions.\n\n\nBuoys\nCalculated daily mean sea surface temperatures and associated plotting functions.\n\n\nBuoy anomalies\nCalculating and plotting anomalies of the buoy sea surface temperatures in various ways. (NEW October 2026)\n\n\n\nFraser discharge\nFraser River discharge monthly means and peaks, and associated plotting functions.\n\n\nBiological & Population Data\nSpecies-specific abundance, biomass, and zooplankton estimates.\n\n\nVignette\nDescription\n\n\n\nPopulations\nEstimates of animal populations and associated plotting functions.\n\n\nZooplankton\nZooplankton anomalies for the Strait of Georgia, calculations, and associated plotting functions.\n\n\nSynthesis, Visualization & Spatial Tools\nCross-dataset summaries and spatial extraction utilities.\n\n\nVignette\nDescription\n\n\n\nEcosystem summary heatmaps\nProduce customisable ecosystem summary figures in a heatmap style, tailored to your species and area of interest. (NEW in October 2026)\n\n\n\nSpatial areas\nDetails of spatial areas in pacea and how to easily extract and plot values (such as from OISST and BCCM outputs) restricted to an area, list of predefined areas (lots of fisheries management areas coming soon), and how to create your own area. (NEW in October 2026)",
+    "crumbs": [
+      "Vignettes"
+    ]
+  },
+  {
+    "objectID": "chapters/references.html",
+    "href": "chapters/references.html",
+    "title": "References",
+    "section": "",
+    "text": "Alexander, Michael A., Ileana Bladé, Matthew Newman, John R. Lanzante, Ngar-Cheung Lau, and James D. Scott. 2002. “The Atmospheric Bridge: The Influence of ENSO Teleconnections on Air–Sea Interaction over the Global Oceans.” Journal of Climate 15 (16): 2205–31. https://doi.org/10.1175/1520-0442(2002)015&lt;2205:TABTIO&gt;2.0.CO;2.\n\n\nAllaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026. Rmarkdown: Dynamic Documents for r. https://github.com/rstudio/rmarkdown.\n\n\nAustralian Bureau of Meteorology. 2026. Southern Oscillation Index (SOI) Since 1876. Http://bom.gov.au.\n\n\nBarnston, Anthony G., Muthuvel Chelliah, and Stanley B. Goldenberg. 1997. “Documentation of a Highly ENSO-Related SST Region in the Equatorial Pacific: Research Note.” Atmosphere-Ocean 35 (3): 367–83. https://doi.org/10.1080/07055900.1997.9649597.\n\n\nBeamish, Richard J., and Donald R. Bouillon. 1993. “Pacific Salmon Production Trends in Relation to Climate.” Canadian Journal of Fisheries and Aquatic Sciences 50 (5): 1002–16. https://doi.org/10.1139/f93-116.\n\n\nBeamish, Richard J., Chrys-Ellen M. Neville, and Alan J. Cass. 1997. “Production of Fraser River Sockeye Salmon (Oncorhynchus Nerka) in Relation to Decadal-Scale Changes in the Climate and the Ocean.” Canadian Journal of Fisheries and Aquatic Sciences 54 (3): 543–54. https://doi.org/10.1139/f96-310.\n\n\nBeamish, Richard J., Donald J. Noakes, Gordon A. McFarlane, Leonid Klyashtorin, V. V. Ivanov, and V. Kurashov. 1999. “The Regime Concept and Natural Trends in the Production of Pacific Salmon.” Canadian Journal of Fisheries and Aquatic Sciences 56 (3): 516–26. https://doi.org/10.1139/f98-200.\n\n\nBiondi, Franco, Alexander Gershunov, and Daniel R. Cayan. 2001. “North Pacific Decadal Climate Variability Since 1661.” Journal of Climate 14 (1): 5–10. https://doi.org/10.1175/1520-0442(2001)014&lt;0005:NPDCVS&gt;2.0.CO;2.\n\n\nBond, Nicholas A., James E. Overland, Michael Spillane, and Phyllis Stabeno. 2003. “Recent Shifts in the State of the North Pacific.” Geophysical Research Letters 30 (23): 2183. https://doi.org/10.1029/2003GL018597.\n\n\nCeballos, Lina I. et al. 2009. “North Pacific Gyre Oscillation Synchronizes Climate Fluctuations in the Eastern and Western Boundary Systems.” Journal of Climate 22 (19): 5163–74. https://doi.org/10.1175/2009JCLI2848.1.\n\n\nChelton, Dudley B., and Russ E. Davis. 1982. “Monthly Mean Sea-Level Variability Along the West Coast of North America.” Journal of Physical Oceanography 12 (8): 757–84. https://doi.org/10.1175/1520-0485(1982)012&lt;0757:MMSLVA&gt;2.0.CO;2.\n\n\nChhak, Kettyah C. et al. 2009. “Forcing of Low-Frequency Ocean Variability in the Northeast Pacific.” Journal of Climate 22 (5): 1255–76.\n\n\nChhak, Kettyah, and Emanuele Di Lorenzo. 2007. “Decadal Variations in the California Current Upwelling Cells.” Geophysical Research Letters 34 (14): L14604. https://doi.org/10.1029/2007GL030203.\n\n\nCummins, Patrick F., and Howard J. Freeland. 2007. “Variability of the North Pacific Current and Its Bifurcation.” Progress in Oceanography 75 (2): 253–65. https://doi.org/10.1016/j.pocean.2007.08.006.\n\n\nDi Lorenzo, Emanuele et al. 2009. “Nutrient and Salinity Decadal Variations in the Central and Eastern North Pacific.” Geophysical Research Letters 36 (14): L14601. https://doi.org/10.1029/2009GL038261.\n\n\nDi Lorenzo, Emanuele et al. 2013. “Synthesis of Pacific Ocean Climate and Ecosystem Dynamics.” Oceanography 26 (4): 68–81. https://doi.org/10.5670/oceanog.2013.76.\n\n\nDi Lorenzo, Emanuele, Niklas Schneider, Kim M. Cobb, et al. 2008. “North Pacific Gyre Oscillation Links Ocean Climate and Ecosystem Change.” Geophysical Research Letters 35 (8): L08607. https://doi.org/10.1029/2007GL032838.\n\n\nEnvironment and Climate Change Canada. 2026a. Historical Hydrometric Data Map Search: Fraser River at Hope (08MF005). Https://wateroffice.ec.gc.ca/map/index_e.html?type=historical&target_station=08MF005.\n\n\nEnvironment and Climate Change Canada. 2026b. National Hydrological Service. Https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/national-hydrological-service.html.\n\n\nFisheries and Oceans Canada. 2011. Pacific Marine Fisheries Commission Major Area Definitions and Groundfish Stock Assessment Context. Fisheries; Oceans Canada. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344239.pdf.\n\n\nFisheries and Oceans Canada. 2022. Stock Assessment of Pacific Harbour Seals (Phoca vitulina richardsi) in Canada in 2019. 2022/034. Canadian Science Advisory Secretariat. https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2022/2022_034-eng.html.\n\n\nFisheries and Oceans Canada. 2024. Stock Status Update with Application of Management Procedures for Pacific Herring (Clupea pallasii) in British Columbia: Status in 2023 and Forecast for 2024. 2024/001. Canadian Science Advisory Secretariat. https://publications.gc.ca/collections/collection_2024/mpo-dfo/fs70-7/Fs70-7-2024-001-eng.pdf.\n\n\nGitHub, and OpenAI. 2024. Copilot: AI-Powered Code Completion. Released. https://github.com/features/copilot.\n\n\nHare, Steven R., and Nathan J. Mantua. 2000. “Empirical Evidence for North Pacific Regime Shifts in 1977 and 1989.” Progress in Oceanography 47 (2–4): 103–45. https://doi.org/10.1016/S0079-6611(00)00033-1.\n\n\nHiggins, R. W., A. Leetmaa, and V. E. Kousky. 2002. “Relationships Between Climate Variability and Winter Temperature Extremes in the United States.” Journal of Climate 15 (13): 1555–72. https://doi.org/10.1175/1520-0442(2002)015&lt;1555:RBCVAW&gt;2.0.CO;2.\n\n\nHuang, Boyin, Chunying Liu, Viva F. Banzon, et al. 2021. “Improvements of the Daily Optimum Interpolation Sea Surface Temperature (Version 2.1).” Journal of Climate 34 (8): 2923–39. https://doi.org/10.1175/JCLI-D-20-0166.1.\n\n\nHuang, Boyin, Peter W. Thorne, Viva F. Banzon, et al. 2017. “Extended Reconstructed Sea Surface Temperature, Version 5 (ERSSTv5): Upgrades, Validations, and Intercomparisons.” Journal of Climate 30 (20): 8179–205. https://doi.org/10.1175/JCLI-D-16-0836.1.\n\n\nHurrell, James, Adam Phillips, and National Center for Atmospheric Research Staff. 2026. The Climate Data Guide: North Pacific (NP) Index by Trenberth and Hurrell; Monthly and Winter. https://climatedataguide.ucar.edu/climate-data/north-pacific-np-index-trenberth-and-hurrell-monthly-and-winter.\n\n\nJohnson, Kelli F., Andrew M. Edwards, Aaron M. Berger, Chris J. Grandin, and Chantel R. Wetzel. 2025. Status of the Pacific Hake (Whiting) Stock in u.s. And Canadian Waters in 2025. Joint Technical Committee of the U.S.; Canada Pacific Hake/Whiting Agreement. https://s3.amazonaws.com/media.fisheries.noaa.gov/2025-02/Status-Pacific-Hake-whiting-US-and-Canadian-waters-2025.pdf.\n\n\nKellogg, Jonathan P., Nathaniel L. Rosenstock, Stephen J. Page, Roy A. S. Hourston, Emmanuel Devred, and Charles G. Hannah. 2021. Realtime Data from Environment and Climate Change Canada Buoys: Temperature QC Algorithm. Fisheries; Oceans Canada; Hakai Institute. https://drive.google.com/file/d/1J6I8PFuDN0Ca-8wdjfmAWRmeylPGn_s4/view.\n\n\nKilduff, D. Patrick et al. 2015. “Changing Central Pacific El Niños Reduce Stability of North American Salmon Survival Rates.” Proceedings of the National Academy of Sciences 112 (35): 10962–66. https://doi.org/10.1073/pnas.1503190112.\n\n\nL’Heureux, Michelle L., Dan C. Collins, and Zeng-Zhen Hu. 2013. “Linear Trends in Sea Surface Temperature of the Tropical Pacific Ocean and Implications for the El Niño–Southern Oscillation.” Climate Dynamics 40 (5–6): 1223–36. https://doi.org/10.1007/s00382-012-1331-2.\n\n\nMalick, Michael J., Sean P. Cox, Franz J. Mueter, Brigitte Dorner, and Randall M. Peterman. 2017. “Effects of the North Pacific Current on the Productivity of 163 Pacific Salmon Stocks.” Fisheries Oceanography 26 (3): 268–81. https://doi.org/10.1111/fog.12190.\n\n\nMantua, Nathan J., Steven R. Hare, Yuan Zhang, John M. Wallace, and Robert C. Francis. 1997. “A Pacific Interdecadal Climate Oscillation with Impacts on Salmon Production.” Bulletin of the American Meteorological Society 78 (6): 1069–79. https://doi.org/10.1175/1520-0477(1997)078&lt;1069:APICOW&gt;2.0.CO;2.\n\n\nMcFarlane, Gordon A., Jacquelynne R. King, and Richard J. Beamish. 2000. “Have There Been Recent Changes in Climate? Ask the Fish.” Progress in Oceanography 47 (2–4): 147–69. https://doi.org/10.1016/S0079-6611(00)00034-3.\n\n\nMinobe, Shoshiro. 1997. “A 50–70 Year Climatic Oscillation over the North Pacific and North America.” Geophysical Research Letters 24 (6): 683–86. https://doi.org/10.1029/97GL00504.\n\n\nNational Oceanic and Atmospheric Administration. 2026. Optimum Interpolation Sea Surface Temperature (OISST), Version 2.1. https://www.ncei.noaa.gov/products/optimum-interpolation-sst.\n\n\nOldford, Greig, Tereza Jarníková, Villy Christensen, and Michael Dunphy. 2025. “HOTSSea v1: A NEMO-Based Physical Hindcast of the Salish Sea (1980–2018) Supporting Ecosystem Model Development.” Geoscientific Model Development 18: 211–37. https://doi.org/10.5194/gmd-18-211-2025.\n\n\nPeña, M. Angelica, Isaac Fine, and Wendy Callendar. 2019. “Interannual Variability in Primary Production and Shelf-Offshore Transport of Nutrients Along the Northeast Pacific Ocean Margin.” Deep-Sea Research Part II: Topical Studies in Oceanography, ahead of print. https://doi.org/10.1016/j.dsr2.2019.104637.\n\n\nPerry, R. Ian, Kelly Young, Moira Galbraith, Peter Chandler, A. Velez-Espino, and S. Baillie. 2021. “Zooplankton Variability in the Strait of Georgia, Canada, and Relationships with the Marine Survivals of Chinook and Coho Salmon.” PLOS ONE 16 (1): e0245941. https://doi.org/10.1371/journal.pone.0245941.\n\n\nR Core Team. 2024. R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/.\n\n\nReynolds, Richard W., Thomas M. Smith, Chunying Liu, Dudley B. Chelton, Kenneth S. Casey, and Michael G. Schlax. 2007. “Daily High-Resolution-Blended Analyses for Sea Surface Temperature.” Journal of Climate 20 (22): 5473–96. https://doi.org/10.1175/2007JCLI1824.1.\n\n\nRoss, Tetjana, and Marie Robert. 2022. “Normal Temperatures Despite Strong Cool Climate Indices and an Emerging Freshening Trend.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2021, edited by J. L. Boldt, E. Joyce, S. Tucker, and S. Gauthier. Canadian Technical Report of Fisheries and Aquatic Sciences 3482. Fisheries; Oceans Canada.\n\n\nSurry, A. Maria, and Jacquelynne R. King. 2015. A New Method for Calculating ALPI: The Aleutian Low Pressure Index. Canadian Technical Report of Fisheries and Aquatic Sciences No. 3135. Fisheries; Oceans Canada.\n\n\nSydeman, William J., Sarah Ann Thompson, John C. Field, et al. 2011. “Does Positioning of the North Pacific Current Affect Downstream Ecosystem Productivity?” Geophysical Research Letters 38 (12): L12606. https://doi.org/10.1029/2011GL047212.\n\n\nThompson, David W. J., and John M. Wallace. 1998. “The Arctic Oscillation Signature in the Wintertime Geopotential Height and Temperature Fields.” Geophysical Research Letters 25 (9): 1297–300. https://doi.org/10.1029/98GL00950.\n\n\nThompson, David W. J., and John M. Wallace. 2001. “Regional Climate Impacts of the Northern Hemisphere Annular Mode.” Science 293 (5527): 85–89. https://doi.org/10.1126/science.1058958.\n\n\nTrenberth, K. E., and J. W. Hurrell. 1994. “Decadal Atmosphere-Ocean Variations in the Pacific.” Climate Dynamics 9: 303–19. https://doi.org/10.1007/BF00204745.\n\n\nTrenberth, Kevin E. 1997. “The Definition of El Niño.” Bulletin of the American Meteorological Society 78 (12): 2771–77. https://doi.org/10.1175/1520-0477(1997)078&lt;2771:TDOENO&gt;2.0.CO;2.\n\n\nTroup, A. J. 1965. “The ’Southern Oscillation’.” Quarterly Journal of the Royal Meteorological Society 91 (390): 490–506. https://doi.org/10.1002/qj.49709139009.\n\n\nVestfals, Cathleen D., Kristin N. Marshall, Nick Tolimieri, et al. 2023. “Stage-Specific Drivers of Pacific Hake (Merluccius Productus) Recruitment in the California Current Ecosystem.” Fisheries Oceanography 32 (4): 352–89. https://doi.org/10.1111/fog.12634.\n\n\nWolter, Klaus, and Michael S. Timlin. 1993. “Monitoring ENSO in COADS with a Seasonally Adjusted Principal Component Index.” Proceedings of the 17th Climate Diagnostics Workshop (Norman, OK), 52–57.\n\n\nWolter, Klaus, and Michael S. Timlin. 1998. “Measuring the Strength of ENSO Events: How Does 1997/98 Rank?” Weather 53 (9): 315–24. https://doi.org/10.1002/j.1477-8696.1998.tb06408.x.\n\n\nWolter, Klaus, and Michael S. Timlin. 2011. “El Niño/Southern Oscillation Behaviour Since 1871 as Diagnosed in an Extended Multivariate ENSO Index (MEI.ext).” International Journal of Climatology 31 (7): 1074–87. https://doi.org/10.1002/joc.2336.\n\n\nXie, Yihui. 2014. “Knitr: A Comprehensive Tool for Reproducible Research in R.” In Implementing Reproducible Computational Research, edited by Victoria Stodden, Friedrich Leisch, and Roger D. Peng. Chapman; Hall/CRC.\n\n\nXie, Yihui. 2015. Dynamic Documents with R and Knitr. 2nd ed. Chapman; Hall/CRC. https://yihui.org/knitr/.\n\n\nXie, Yihui. 2016. Bookdown: Authoring Books and Technical Documents with R Markdown. Chapman; Hall/CRC. https://bookdown.org/yihui/bookdown.\n\n\nXie, Yihui. 2025a. Bookdown: Authoring Books and Technical Documents with r Markdown. https://github.com/rstudio/bookdown.\n\n\nXie, Yihui. 2025b. Knitr: A General-Purpose Package for Dynamic Report Generation in r. https://yihui.org/knitr/.\n\n\nXie, Yihui, J. J. Allaire, and Garrett Grolemund. 2018. R Markdown: The Definitive Guide. Chapman; Hall/CRC. https://yihui.org/rmarkdown/.\n\n\nXie, Yihui, Christophe Dervieux, and Emily Riederer. 2020. R Markdown Cookbook. Chapman; Hall/CRC. https://yihui.org/rmarkdown-cookbook.\n\n\nYoung, Kelly, Moira Galbraith, Akash Sastri, and R. Ian Perry. 2023. “Zooplankton Status and Trends in the Central and Northern Strait of Georgia, 2022.” In State of the Physical, Biological and Selected Fishery Resources of Pacific Canadian Marine Ecosystems in 2022, edited by Jennifer L. Boldt, Emily Joyce, and Strahan Tucker. Canadian Technical Report of Fisheries; Aquatic Sciences 3542. https://www.dfo-mpo.gc.ca/oceans/publications/soto-rceo/2022/pac-technical-report-rapport-technique-eng.html.\n\n\nZhang, Tong, Andrew Hoell, Judith Perlwitz, et al. 2019. “Towards Probabilistic Multivariate ENSO Monitoring.” Geophysical Research Letters 46 (17–18): 10532–40. https://doi.org/10.1029/2019GL083946.",
+    "crumbs": [
+      "References"
     ]
   }
 ]
