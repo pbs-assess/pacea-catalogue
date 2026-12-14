@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Spatial Areas
 
 ```{r setup-spatial-areas, include=FALSE}
@@ -42,8 +54,9 @@ For object and function details, see pacea help files in R:
 ?pmfc_minor
 ?bc_eez
 ?bccm_eez_poly
-?create_pacea_area
 ?restrict_to_area
+?create_pacea_area
+?area_mean
 ```
 
 ## Pacific Marine Fisheries Commission Areas
@@ -109,7 +122,9 @@ Several spatial objects within `pacea` provide reference or model-domain boundar
 | `pfma_area_126_temp`* | Temporary PFMA Area 126 object for testing |
 | `sasquatch`* | Deliberate test polygon used in spatial examples |
 
-The temporary `pfma_area_126_temp` and `sasquatch` areas are not fisheries-management boundaries for operational reporting. They are useful for testing spatial masking and for examples that demonstrate point-versus-polygon grid behaviour.
+<div style="font-size: 0.85em;">
+*The temporary `pfma_area_126_temp` and `sasquatch` areas are not fisheries-management boundaries for operational reporting. They are useful for testing spatial masking and for examples that demonstrate point-versus-polygon grid behaviour.
+</div>
 
 ## Restricting Spatial Data
 

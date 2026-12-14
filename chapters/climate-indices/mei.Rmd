@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Multivariate El Niño-Southern Oscillation Index (MEI)
 
 ```{r setup-mei, include=FALSE}

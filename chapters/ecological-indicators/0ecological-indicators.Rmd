@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Ecological Indicators {.unnumbered}
 
 This section contains biological and population time series data.

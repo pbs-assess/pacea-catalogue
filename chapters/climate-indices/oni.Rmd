@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Oceanic Niño Index (ONI)
 
 ```{r setup-oni, include=FALSE}

@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Aleutian Low Pressure Index (ALPI)
 
 ```{r setup-alpi, include=FALSE}

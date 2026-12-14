@@ -1,3 +1,15 @@
+---
+date: last-modified
+date-format: "[Page last rendered:] MMMM D, YYYY"
+published-title: ""
+---
+
+<style>
+.quarto-title-meta-contents {
+  font-style: italic;
+}
+</style>
+
 # Climate Indices
 
 `pacea` provides climate and atmospheric indices for examining Pacific and global climate variability. The table below summarizes the available objects. Each object has its own help page and uses the built-in `plot()` method.
